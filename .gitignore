@@ -11,3 +11,6 @@ coverage/
 
 # Confidential test statement, kept local only
 docs/*.pdf
+
+# Local agent tooling cache
+.atl/
