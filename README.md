@@ -1,0 +1,125 @@
+# EVM Project Tracker
+
+Herramienta para registrar el avance de las actividades de un proyecto y calcular sus indicadores de Valor Ganado (Earned Value Management, EVM).
+
+## Modelo de métricas EVM
+
+Las métricas no son independientes: cada una se calcula a partir de otras. Esta sección define ese orden, porque de él salen tanto el orden de cálculo como los casos borde.
+
+### Jerarquía y dependencias
+
+```mermaid
+flowchart TD
+    subgraph N0["Nivel 0: datos ingresados"]
+        CUT["Fecha de corte (proyecto)"]
+        DATES["Fecha de inicio y fin"]
+        BAC["BAC"]
+        PCT["% completado"]
+        AC["AC"]
+    end
+
+    subgraph N1["Nivel 1"]
+        PLAN["% planificado"]
+    end
+
+    subgraph N2["Nivel 2: valores"]
+        PV["PV"]
+        EV["EV"]
+    end
+
+    subgraph N3["Nivel 3: variaciones e índices"]
+        CV["CV"]
+        SV["SV"]
+        CPI["CPI"]
+        SPI["SPI"]
+    end
+
+    subgraph N4["Nivel 4"]
+        EAC["EAC"]
+    end
+
+    subgraph N5["Nivel 5"]
+        VAC["VAC"]
+    end
+
+    CUT --> PLAN
+    DATES --> PLAN
+    PLAN --> PV
+    BAC --> PV
+    PCT --> EV
+    BAC --> EV
+    EV --> CV
+    AC --> CV
+    EV --> SV
+    PV --> SV
+    EV --> CPI
+    AC --> CPI
+    EV --> SPI
+    PV --> SPI
+    BAC --> EAC
+    CPI --> EAC
+    BAC --> VAC
+    EAC --> VAC
+```
+
+| Nivel | Métrica | Fórmula | Depende de | Puede no estar disponible |
+|---|---|---|---|---|
+| 0 | BAC, fecha de inicio, fecha de fin, % completado, AC | Ingresados por actividad | — | No |
+| 0 | Fecha de corte | Ingresada por proyecto | — | No |
+| 1 | % planificado | (corte − inicio) / (fin − inicio), limitado entre 0 y 1 | Fechas, fecha de corte | No |
+| 2 | PV — Planned Value | % planificado × BAC | % planificado, BAC | No |
+| 2 | EV — Earned Value | % completado × BAC | % completado, BAC | No |
+| 3 | CV — Cost Variance | EV − AC | EV, AC | No |
+| 3 | SV — Schedule Variance | EV − PV | EV, PV | No |
+| 3 | CPI — Cost Performance Index | EV / AC | EV, AC | Sí, si AC = 0 |
+| 3 | SPI — Schedule Performance Index | EV / PV | EV, PV | Sí, si PV = 0 |
+| 4 | EAC — Estimate at Completion | BAC / CPI | BAC, CPI | Sí, si CPI no está disponible o es 0 |
+| 5 | VAC — Variance at Completion | BAC − EAC | BAC, EAC | Sí, si EAC no está disponible |
+
+La interpretación de costo depende del CPI y la de cronograma del SPI.
+
+### Reglas que salen de la jerarquía
+
+1. **Solo las divisiones pueden fallar.** Las métricas hasta el nivel 2 y las variaciones (CV, SV) son productos y restas: siempre tienen valor. Los únicos puntos de falla son las tres divisiones: CPI, SPI y EAC.
+2. **Lo no disponible se propaga hacia abajo.** Si una métrica no está disponible, tampoco lo están las que dependen de ella. La cadena de costo es CPI → EAC → VAC. El SPI no tiene dependientes.
+3. **Costo y cronograma son ramas separadas.** Un SPI no disponible no afecta al CPI, EAC ni VAC, y viceversa. Solo comparten el EV.
+4. **Un índice en 0 es un valor, no una ausencia.** CPI = 0 significa que se gastó sin lograr avance: se reporta como sobre presupuesto. Lo que deja de estar disponible es el EAC, porque dividiría por 0.
+
+### Situaciones borde
+
+Cada situación es una combinación de valores en los niveles 0 a 2 que corta una rama del grafo.
+
+| Situación | Significado | CPI | EAC y VAC | SPI |
+|---|---|---|---|---|
+| AC = 0 y EV = 0 | La actividad no ha empezado | No disponible | No disponibles | Según PV |
+| AC = 0 y EV > 0 | Hay avance sin costo registrado | No disponible | No disponibles | Según PV |
+| EV = 0 y AC > 0 | Se gastó sin lograr avance | 0 | No disponibles | 0 si PV > 0 |
+| PV = 0 y EV = 0 | Aún no debía empezar y no empezó | Según AC | Según CPI | No disponible |
+| PV = 0 y EV > 0 | Empezó antes de lo planeado | Según AC | Según CPI | No disponible |
+| Proyecto sin actividades | No hay datos | No disponible | No disponibles | No disponible |
+
+PV = 0 ocurre cuando la fecha de corte es anterior o igual a la fecha de inicio de la actividad.
+
+### Representación de lo no disponible
+
+- El API devuelve `null` en la métrica numérica. Nunca devuelve `0`, `Infinity` ni texto en un campo numérico.
+- La interpretación viaja en un campo aparte con un estado propio para este caso, distinto de los estados de bueno, neutro y malo.
+- La interfaz muestra ese estado como "N/A", sin color de alerta.
+
+### Consolidado por proyecto
+
+El proyecto no promedia los indicadores de sus actividades. Suma los valores de los niveles 0 y 2 y vuelve a aplicar la jerarquía desde el nivel 3:
+
+1. BAC, PV, EV y AC del proyecto son la suma de los de sus actividades.
+2. CV, SV, CPI, SPI, EAC y VAC se calculan sobre esas sumas con las mismas fórmulas y las mismas reglas.
+
+Por eso una actividad con métricas no disponibles no rompe el consolidado: aporta sus valores a las sumas. El CPI del proyecto solo deja de estar disponible si el AC total es 0, y el SPI si el PV total es 0.
+
+### Datos inválidos
+
+Estos valores se rechazan al validar la entrada y no llegan al cálculo:
+
+- BAC menor o igual a 0.
+- % completado fuera del rango de 0 a 100.
+- AC negativo.
+- Fecha de fin anterior o igual a la fecha de inicio.
