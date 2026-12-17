@@ -28,32 +28,116 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 - El frontend es una app móvil y se diseña mobile first: las pantallas se piensan para teléfono. El soporte de otros dispositivos se revisa después y no condiciona el diseño.
 - El repositorio se separa en dos carpetas: `frontend` y `backend`. La infraestructura local usa un archivo de Docker Compose que levanta MongoDB.
 - Las tareas se organizan en Jira, en el proyecto "Project Tracker" (clave `KAN`), con una épica por área de trabajo.
+- Los indicadores EVM se calculan en un único lugar: el backend. El frontend no implementa ninguna fórmula EVM: muestra lo que devuelve el API. Por eso los formularios no muestran indicadores antes de guardar: al crear una actividad no aparece el avance planificado, y al actualizar o corregir el avance no aparece cómo quedarán los indicadores.
+- Proyecto y actividades forman un solo agregado: el proyecto es la raíz y las actividades son entidades dentro de él. Viven en el mismo microservicio y en el mismo contexto. No existe una actividad sin proyecto; sí puede existir un proyecto sin actividades.
+- El backend es un único servicio: contiene proyectos, actividades y el cálculo EVM. No se divide en un servicio de lectura y otro de escritura, ni se separa el cálculo en un servicio propio. El frontend es una aplicación aparte que lo consume por REST. El enfoque de microservicios se cumple construyendo ese servicio alrededor de una sola capacidad de negocio, con su propia base de datos y su contrato REST.
+- El acceso a MongoDB usa `mongoose` y `@nestjs/mongoose`. Son las únicas librerías de acceso a datos aprobadas.
+- Cada proyecto es un solo documento de MongoDB, en la colección `projects`: las actividades van dentro como subdocumentos y cada actividad lleva dentro su lista de registros de avance. Solo se guardan los datos ingresados (nivel 0 de la jerarquía de métricas).
+- Las fechas de inicio y fin, de proyecto y de actividad, se guardan como `Date` a medianoche UTC. El API las recibe y las devuelve como texto `AAAA-MM-DD`.
+- El esquema de Mongoose solo define la forma: tipos, campos obligatorios e inmutables. Las reglas de negocio no se repiten ahí: viven en la validación de entrada.
+- El cálculo EVM se escribe como funciones puras, una por nivel de la jerarquía, que reciben datos planos y la fecha de corte. No conocen Mongoose ni NestJS. El consolidado del proyecto suma y vuelve a usar la misma función que deriva los indicadores de una actividad.
+- El contrato del API se escribe primero, en `docs/openapi.yaml` (OpenAPI 3.0). Es la fuente de verdad entre backend y frontend: los dos se construyen contra ese archivo y pueden avanzar en paralelo. Si un endpoint cambia, el archivo cambia en la misma rama `feature/*`.
+- El frontend se organiza por features, divididas por vistas. La navegación usa `expo-router`. Los datos del API se leen y escriben con hooks propios, sin librería. Las gráficas usan `react-native-gifted-charts` con `react-native-svg`. Las pruebas usan `jest-expo`, `jest` y `@testing-library/react-native`. Mientras el backend no exista, el cliente del API puede devolver los ejemplos del contrato, activado por configuración. El detalle está en "Arquitectura del frontend".
+- La lista de proyectos no se pagina en esta entrega. La paginación se plantea después, si queda tiempo.
 
 ### Decisiones pendientes
 
 Estas decisiones aún no están tomadas. No las asumas ni las resuelvas por tu cuenta; pregunta al usuario.
 
-- Cuántos microservicios hay y qué responsabilidad tiene cada uno.
-- Qué librerías se usan en cada capa: acceso a MongoDB, validación, pruebas, gráficas, navegación y estado.
+- Qué librerías se usan en cada capa: validación de entrada del backend y carga de variables de entorno.
 - Cuáles de los puntos valorados se implementan.
+- Cuántos días sin actualizar hacen que una actividad en curso se marque como desactualizada. El diseño usa 5 días solo como ejemplo.
 
 No agregues ninguna dependencia que no esté aprobada por el usuario. Cuando una decisión se tome, se registra en este archivo.
+
+## Arquitectura del frontend
+
+El código vive en `frontend/src`, en tres carpetas con una sola dirección de dependencias:
+
+```
+src/app  →  src/features  →  src/shared
+(rutas)     (vistas)         (lo común)
+```
+
+- `app` solo tiene rutas de Expo Router. Cada archivo de ruta importa una pantalla de una feature y nada más.
+- Una feature importa de `shared`. Las features no se importan entre sí: si dos features necesitan lo mismo, eso baja a `shared`.
+- `shared` no importa de `features` ni de `app`.
+- Cada feature expone sus pantallas por un `index.ts`. `app` importa solo de ese archivo.
+
+Hay tres features y cada vista es una carpeta dentro de la suya:
+
+| Feature | Vistas |
+|---|---|
+| `features/projects` | `project-list`, `create-project`, `edit-project` |
+| `features/project-summary` | la pantalla del resumen y sus vistas `over-time`, `by-activity` y `table` |
+| `features/activities` | `activities-tab`, `create-activity`, `update-progress`, `edit-activity` |
+
+Lo que comparten las vistas de una misma feature va en su carpeta `components`.
+
+`shared` tiene: `api` (cliente HTTP, tipos del contrato y una función por endpoint), `hooks` (`useApiQuery`, `useApiMutation`, `useProjectDetail`), `ui`, `forms`, `format` y `theme`.
+
+Convenciones:
+
+- Un componente por archivo. Las pruebas van junto al archivo que prueban.
+- Las funciones puras (ordenar, filtrar, dar formato) van en archivos propios, sin React.
+- Las pantallas no llaman a `fetch`: usan los hooks, y los hooks reciben la función del API como argumento.
+- Las tres vistas del resumen reciben las mismas props y se registran en `summaryViews.ts`. Una vista nueva es una carpeta nueva y una línea en ese archivo.
+- Cada componente recibe solo los datos que usa.
 
 ## Reglas de dominio
 
 Lee la sección "Modelo de métricas EVM" de `README.md` antes de tocar cualquier cálculo. Resumen de lo que no se negocia:
 
-- Los datos ingresados por actividad son: nombre, BAC, fecha de inicio, fecha de fin, % completado y AC. El proyecto guarda la fecha de corte.
+- Los datos ingresados por actividad son: nombre, BAC, fecha de inicio, fecha de fin, % completado y AC. El proyecto guarda nombre, fecha de inicio y fecha de fin.
+- La fecha de corte no se ingresa ni se guarda: es la fecha actual en el momento de la consulta. La función de cálculo la recibe como parámetro, para que las pruebas usen una fecha fija.
+- El BAC y las fechas de una actividad son su línea base: se ingresan al crearla y no se pueden cambiar después. Si cambian, es otra actividad: se elimina y se crea de nuevo. El nombre sí se puede cambiar.
+- Cada actualización de % completado y AC se guarda como un registro nuevo con su fecha. No se sobrescribe el anterior. El valor vigente de la actividad es el del último registro. Crear una actividad genera su primer registro.
+- Solo se puede corregir el último registro de avance, cuando se digitó mal. Corregir reemplaza sus valores y conserva su fecha.
+- La fecha de última actualización de una actividad es la fecha de su último registro. La pone el sistema, es informativa y no entra en ninguna fórmula.
 - El % planificado se calcula a partir de las fechas y la fecha de corte. No se ingresa a mano. El API lo devuelve como campo calculado.
 - Los indicadores se calculan al leer. No se guardan en la base de datos.
 - Las divisiones (CPI, SPI, EAC) pasan por una única función de división segura. Cuando el divisor es 0, el resultado es `null`.
 - Una métrica no disponible se representa con `null`, nunca con `0`, `Infinity`, `NaN` ni texto. Las métricas que dependen de ella también son `null`.
 - Un índice en 0 es un valor válido y se interpreta como mal desempeño.
 - La interpretación de CPI y SPI viaja en un campo aparte, con un estado propio para "no disponible".
+- El BAC se ingresa por actividad. El proyecto no tiene un presupuesto propio: su BAC es la suma del de sus actividades.
 - El consolidado del proyecto suma BAC, PV, EV y AC de las actividades y recalcula los demás indicadores sobre esas sumas. Nunca promedia índices.
-- Los datos inválidos se rechazan al validar la entrada, con error 400: BAC menor o igual a 0, % completado fuera de 0 a 100, AC negativo, fecha de fin anterior o igual a la de inicio.
+- Los datos inválidos se rechazan al validar la entrada, con error 400: BAC menor o igual a 0, % completado fuera de 0 a 100, AC negativo, fecha de fin anterior o igual a la de inicio (en la actividad o en el proyecto), actividad con fechas fuera del rango de su proyecto.
 
-Si una tarea exige cambiar alguna de estas reglas, detente y consúltalo: `README.md` y este archivo deben cambiar en el mismo Pull Request que el código.
+Si una tarea exige cambiar alguna de estas reglas, detente y consúltalo: `README.md` y este archivo deben cambiar en la misma rama `feature/*` que el código.
+
+## Gráficas y visualización de datos
+
+Antes de crear o cambiar cualquier gráfica, medidor, indicador numérico destacado o pantalla de dashboard, carga la skill `dataviz` y sigue su procedimiento. Aplica a prototipos, artifacts y código del frontend por igual. No elijas el tipo de gráfica ni los colores de memoria.
+
+El tipo de gráfica se elige por el propósito de los datos:
+
+| Propósito | Gráfica |
+|---|---|
+| Comparar categorías | Barras horizontales si hay muchas categorías o nombres largos; columnas verticales si son pocas |
+| Evolución o tendencia en el tiempo | Líneas si hay muchos periodos o la serie es continua; columnas si son pocos periodos discretos |
+| Distribución y frecuencia | Histograma para agrupar valores continuos en rangos; diagrama de caja para medianas y valores atípicos |
+| Composición (partes de un todo) | Barras apiladas; evita gráficos circulares con más de 4 o 5 categorías |
+| Relación y correlación | Dispersión para dos variables numéricas; burbujas para añadir una tercera por tamaño |
+
+Gráficas decididas para este proyecto:
+
+- Evolución frente al plan: gráfica de líneas con el PV planificado acumulado a lo largo de todo el proyecto, calculado desde las fechas y el BAC de cada actividad. El eje va de 0% a 100% del BAC del proyecto. El PV, el EV y el AC se marcan como puntos en la fecha de corte, cada uno con su porcentaje sobre el BAC. No se dibujan líneas de EV ni de AC en esta entrega: el historial de avances se guarda, pero esas líneas no están diseñadas.
+- Comparación por actividad: tres barras horizontales apiladas (PV, EV y AC), donde cada barra es el total del proyecto y cada tramo es una actividad. Debajo va la lista numerada de actividades, que dice a qué actividad corresponde cada tramo; los valores están en la vista "Tabla". Cumple la comparación de PV, EV y AC por actividad que pide el enunciado y muestra cuánto aporta cada actividad al resultado del proyecto.
+- Tabla de actividades: tercera vista del resumen, junto a "En el tiempo" y "Por actividad". Una fila por actividad y una fila final "Proyecto" con el consolidado. Las columnas se reparten en tres grupos de cuatro, sin scroll horizontal: Valores (BAC, PV, EV y AC), Costo (CV, CPI, EAC y VAC) y Cronograma (% planificado, % completado, SV y SPI). CPI y SPI llevan una marca además del número; los valores no disponibles se muestran como N/A. Cumple la tabla de actividades con sus indicadores calculados que pide el enunciado.
+- Estado de CPI y SPI: indicador con el umbral 1 marcado, siempre con texto e icono además del color.
+
+El resumen de un proyecto se mide en pantallas: con cualquiera de sus tres vistas ("En el tiempo", "Por actividad" o "Tabla") cabe completo en una sola pantalla de teléfono (390 × 844), sin scroll. El orden es: estado en una línea, gráfica, CPI y SPI, y las cifras (BAC, EAC, VAC, CV y SV) en filas de números. No se usan tarjetas ni frases explicativas para estos datos.
+
+## Pantalla de actividades
+
+- La pestaña "Actividades" de un proyecto muestra un selector de actividades y, debajo, el detalle de la actividad elegida en la misma pantalla. No hay una pantalla de detalle aparte ni una lista de tarjetas.
+- El selector ordena primero las actividades con problemas y, entre ellas, la que lleva más tiempo sin actualizarse. Las actividades en curso que llevan varios días sin actualizarse llevan una marca con los días.
+- Un botón fijo "Todas" abre la lista completa, con el estado y la antigüedad de cada actividad. "Nueva actividad" está en esa lista.
+- El detalle muestra presupuesto, gastado, completado, la fecha de la última actualización y cuánto avanzó el plan desde entonces, además de los indicadores. Ese avance del plan se calcula con la fecha del último registro de avance.
+- La pestaña es una sola pantalla de teléfono (390 × 844), sin scroll. Los botones "Actualizar avance" y "Editar" van fijos en la parte inferior: no se mueven según el contenido de la actividad.
+- La comparación entre actividades vive en el resumen del proyecto ("Por actividad"), no en esta pestaña.
+- Actualizar no es editar. "Actualizar avance" registra un nuevo avance real y costo real, y es la única acción que cambia la fecha de última actualización. "Editar" corrige: permite cambiar el nombre y corregir el último avance y costo registrados sin cambiar su fecha. Muestra el presupuesto y las fechas solo de lectura, y contiene "Eliminar actividad".
 
 ## Calidad de código
 
@@ -81,7 +165,16 @@ El enunciado exige cero code smells.
 ## API
 
 - REST. Operaciones para crear, editar y eliminar proyectos y actividades.
+- Crear un proyecto no recibe actividades: devuelve el `id` del proyecto y las actividades se crean después, una por petición, con ese `id`. Hay una sola forma de crear una actividad, exista o no el proyecto desde antes.
+- Las actividades se exponen anidadas bajo su proyecto (`/projects/:id/activities`).
+- Actualizar el avance, corregir el último avance y cambiar el nombre de una actividad son operaciones distintas del API: `POST /projects/:id/activities/:activityId/progress-updates` agrega un registro, `PUT /projects/:id/activities/:activityId/progress-updates/:updateId` corrige el último (409 si no es el último) y `PATCH /projects/:id/activities/:activityId` solo acepta el nombre. Solo la primera cambia la fecha de última actualización.
 - Los indicadores se devuelven por actividad y consolidados por proyecto, junto con la interpretación de CPI y SPI.
+- Las escrituras no devuelven indicadores: responden 201 con el `id` o 204 sin cuerpo. Los indicadores se leen con `GET /projects` y `GET /projects/:id`.
+- `GET /projects` devuelve un resumen por proyecto, solo con lo que usan la tarjeta de la lista y los filtros: `id`, nombre, número de actividades, CPI, SPI, EAC y la interpretación. Las demás métricas solo vienen en el detalle.
+- La curva de PV planificado tiene su propio endpoint, `GET /projects/:id/planned-value-curve`: un punto por día, del inicio al fin del proyecto. Depende solo del BAC y de las fechas, no del avance ni de la fecha de hoy. Los valores de hoy vienen en `GET /projects/:id`.
+- `GET /projects/:id` devuelve también lo que las vistas muestran y el frontend no calcula: PV, EV y AC como porcentaje del BAC, el % planificado en la fecha de la última actualización de cada actividad, y los días sin actualizar con su marca de desactualizada.
+- Los errores tienen un cuerpo único: `statusCode` y `message`. Los 400 añaden `errors`, una lista con `field` y `message` por cada campo inválido. Un identificador que no existe o con formato inválido responde 404.
+- El API no redondea para mostrar: el formato de los números lo da el frontend.
 - Si se implementa OpenAPI, queda accesible localmente en `/api-docs` o `/swagger-ui`, y cada endpoint documenta descripción, esquemas de request y response, y códigos de error.
 
 ## Git
@@ -90,10 +183,10 @@ El historial del repositorio es parte de la entrega. Se sigue Gitflow estricto.
 
 - `main` es producción. `develop` es la rama de integración.
 - Cada funcionalidad va en su propia rama `feature/*`, creada desde `develop`.
-- Cada feature entra a `develop` mediante un Pull Request. Nunca se hace commit directo en `develop` ni en `main`.
+- Cada feature entra a `develop` con un merge sin fast-forward (`git merge --no-ff`), para que la rama quede visible en el historial. No se abren Pull Requests: en el proyecto trabaja una sola persona. Nunca se hace commit directo en `develop` ni en `main`.
 - Antes del merge final a `main` existe al menos una rama `release/*`.
 - Los mensajes de commit son descriptivos, en inglés y en imperativo: `Add EVM calculation service`, `Fix CPI edge case when AC is zero`. Mensajes como `fix`, `cambios` o `wip` no son aceptables.
-- No hagas commit, push, merge ni abras Pull Requests sin que el usuario lo pida.
+- Al terminar y verificar una tarea, haz commit en su rama `feature/*`, fusiónala a `develop` y sube ambas. No abras Pull Requests. Las ramas `release/*` y el merge a `main` solo se hacen cuando el usuario lo pide.
 
 ## Registro del proceso con IA
 
