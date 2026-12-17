@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   HttpCode,
   HttpStatus,
   Param,
@@ -9,6 +10,7 @@ import {
 } from '@nestjs/common';
 import type { CreatedId } from '../../application/created-id.js';
 import { CreateActivityUseCase } from '../../application/use-cases/create-activity.use-case.js';
+import { DeleteActivityUseCase } from '../../application/use-cases/delete-activity.use-case.js';
 import { RenameActivityUseCase } from '../../application/use-cases/rename-activity.use-case.js';
 import {
   activityInputSchema,
@@ -25,6 +27,7 @@ export class ActivitiesController {
   constructor(
     private readonly createActivityUseCase: CreateActivityUseCase,
     private readonly renameActivityUseCase: RenameActivityUseCase,
+    private readonly deleteActivityUseCase: DeleteActivityUseCase,
   ) {}
 
   @Post()
@@ -43,5 +46,14 @@ export class ActivitiesController {
     @Body({ schema: activityRenameInputSchema }) input: ActivityRenameInputDto,
   ): Promise<void> {
     return this.renameActivityUseCase.execute(projectId, activityId, input);
+  }
+
+  @Delete(':activityId')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  deleteActivity(
+    @Param('projectId', projectIdPipe) projectId: string,
+    @Param('activityId', activityIdPipe) activityId: string,
+  ): Promise<void> {
+    return this.deleteActivityUseCase.execute(projectId, activityId);
   }
 }
