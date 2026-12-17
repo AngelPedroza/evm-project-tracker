@@ -1,7 +1,7 @@
 import { formatDecimal } from '@/shared/format/formatDecimal';
 import { NOT_AVAILABLE_TEXT } from '@/shared/format/notAvailable';
 
-const PERCENT_SYMBOL = '%';
+export const PERCENT_SYMBOL = '%';
 const DEFAULT_PERCENT_FRACTION_DIGITS = 0;
 
 /** Receives a percentage on the 0 to 100 scale, as the API returns it. */
