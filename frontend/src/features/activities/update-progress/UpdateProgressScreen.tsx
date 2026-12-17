@@ -1,10 +1,8 @@
-import { useState } from 'react';
-
 import * as activitiesApi from '@/shared/api/activitiesApi';
 import type { CreatedId, Id, ProgressInput, ProjectDetail } from '@/shared/api/types';
-import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
 
 import { ActivityFormFallback } from '../components/ActivityFormFallback';
+import { useProjectActivity } from '../components/useProjectActivity';
 
 import { UpdateProgressForm } from './UpdateProgressForm';
 
@@ -25,20 +23,14 @@ export function UpdateProgressScreen({
   fetchProject,
   addProgressUpdate = activitiesApi.addProgressUpdate,
 }: UpdateProgressScreenProps) {
-  const { data: project, error, reload } = useProjectDetail(projectId, fetchProject);
-  const [isActivityGone, setIsActivityGone] = useState(false);
-  const activity = project?.activities.find((candidate) => candidate.id === activityId);
+  const { activity, projectLoad, reloadProject, markActivityGone } = useProjectActivity(
+    projectId,
+    activityId,
+    fetchProject,
+  );
 
-  if (project === null || activity === undefined || isActivityGone) {
-    return (
-      <ActivityFormFallback
-        title={SCREEN_TITLE}
-        projectId={projectId}
-        isProjectLoaded={project !== null}
-        loadError={error}
-        onRetry={reload}
-      />
-    );
+  if (activity === null) {
+    return <ActivityFormFallback title={SCREEN_TITLE} projectId={projectId} {...projectLoad} />;
   }
 
   return (
@@ -47,8 +39,8 @@ export function UpdateProgressScreen({
       projectId={projectId}
       activity={activity}
       addProgressUpdate={addProgressUpdate}
-      onActivityGone={() => setIsActivityGone(true)}
-      onReloadProject={reload}
+      onActivityGone={markActivityGone}
+      onReloadProject={reloadProject}
     />
   );
 }

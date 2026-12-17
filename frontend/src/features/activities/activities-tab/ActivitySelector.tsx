@@ -1,5 +1,3 @@
-import { useCallback, useEffect, useRef } from 'react';
-import type { LayoutChangeEvent, ScrollViewInstance } from 'react-native';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import type { Activity, Id } from '@/shared/api/types';
@@ -9,12 +7,10 @@ import { typography } from '@/shared/theme/typography';
 
 import { ActivityChip, CHIP_HEIGHT, CHIP_TOUCH_SLOP } from './ActivityChip';
 import { ChevronDownIcon } from './ChevronDownIcon';
+import { useScrollToSelectedChip } from './useScrollToSelectedChip';
 
 const SELECTOR_LABEL = 'Actividad';
 const ALL_BUTTON_BORDER_WIDTH = 1;
-/** Space left before the chosen chip, so the previous one still peeks in. */
-const SELECTED_CHIP_PEEK = 36;
-const SCROLL_START = 0;
 
 type ActivitySelectorProps = {
   /** Already in the order the selector shows. */
@@ -32,30 +28,7 @@ export function ActivitySelector({
   onSelect,
   onToggleList,
 }: ActivitySelectorProps) {
-  const scrollRef = useRef<ScrollViewInstance>(null);
-  const chipOffsets = useRef(new Map<Id, number>());
-
-  const scrollToChip = useCallback((offset: number) => {
-    scrollRef.current?.scrollTo({
-      x: Math.max(SCROLL_START, offset - SELECTED_CHIP_PEEK),
-      animated: true,
-    });
-  }, []);
-
-  useEffect(() => {
-    const offset = chipOffsets.current.get(selectedId);
-    if (offset !== undefined) {
-      scrollToChip(offset);
-    }
-  }, [selectedId, scrollToChip]);
-
-  function handleChipLayout(activityId: Id, event: LayoutChangeEvent) {
-    const offset = event.nativeEvent.layout.x;
-    chipOffsets.current.set(activityId, offset);
-    if (activityId === selectedId) {
-      scrollToChip(offset);
-    }
-  }
+  const { scrollRef, handleChipLayout } = useScrollToSelectedChip(selectedId);
 
   return (
     <View style={styles.selector}>

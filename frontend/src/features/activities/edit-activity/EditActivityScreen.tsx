@@ -2,10 +2,10 @@ import { useCallback, useState } from 'react';
 
 import * as activitiesApi from '@/shared/api/activitiesApi';
 import type { ActivityRenameInput, Id, ProgressInput, ProjectDetail } from '@/shared/api/types';
-import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
 import { Toast } from '@/shared/ui/Toast';
 
 import { ActivityFormFallback } from '../components/ActivityFormFallback';
+import { useProjectActivity } from '../components/useProjectActivity';
 
 import { EditActivityForm } from './EditActivityForm';
 
@@ -35,22 +35,16 @@ export function EditActivityScreen({
   correctProgressUpdate = activitiesApi.correctProgressUpdate,
   deleteActivity = activitiesApi.deleteActivity,
 }: EditActivityScreenProps) {
-  const { data: project, error, reload } = useProjectDetail(projectId, fetchProject);
-  const [isActivityGone, setIsActivityGone] = useState(false);
+  const { activity, projectLoad, reloadProject, markActivityGone } = useProjectActivity(
+    projectId,
+    activityId,
+    fetchProject,
+  );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const hideToast = useCallback(() => setToastMessage(null), []);
-  const activity = project?.activities.find((candidate) => candidate.id === activityId);
 
-  if (project === null || activity === undefined || isActivityGone) {
-    return (
-      <ActivityFormFallback
-        title={SCREEN_TITLE}
-        projectId={projectId}
-        isProjectLoaded={project !== null}
-        loadError={error}
-        onRetry={reload}
-      />
-    );
+  if (activity === null) {
+    return <ActivityFormFallback title={SCREEN_TITLE} projectId={projectId} {...projectLoad} />;
   }
 
   // The form is keyed by the last progress update: when a reload brings a newer one, the
@@ -65,8 +59,8 @@ export function EditActivityScreen({
         renameActivity={renameActivity}
         correctProgressUpdate={correctProgressUpdate}
         deleteActivity={deleteActivity}
-        onActivityGone={() => setIsActivityGone(true)}
-        onReloadProject={reload}
+        onActivityGone={markActivityGone}
+        onReloadProject={reloadProject}
         onShowToast={setToastMessage}
       />
       {toastMessage ? <Toast message={toastMessage} onDismiss={hideToast} /> : null}
