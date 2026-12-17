@@ -27,8 +27,8 @@ export function formatDateOnly(date: DateOnly): string {
   return `${dayAndMonth(day, month - FIRST_MONTH_NUMBER)} ${year}`;
 }
 
-/** `2026-12-14T15:30:00.000Z` → `14 dic`, as the day falls on the phone's clock. */
+/** `2026-12-14T15:30:00.000Z` → `14 dic`, in UTC: the same day the API uses as today. */
 export function formatDayAndMonth(dateTime: DateTime): string {
   const date = new Date(dateTime);
-  return dayAndMonth(date.getDate(), date.getMonth());
+  return dayAndMonth(date.getUTCDate(), date.getUTCMonth());
 }

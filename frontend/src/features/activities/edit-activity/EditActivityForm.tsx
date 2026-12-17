@@ -21,7 +21,7 @@ import { TextButton } from '../components/TextButton';
 
 import { ActivityBaseline } from './ActivityBaseline';
 import { DeleteActivityDialog } from './DeleteActivityDialog';
-import { formatLocalDay } from './formatLocalDay';
+import { formatUtcDay } from './formatUtcDay';
 import { editChanges, readEditInput } from './readEditInput';
 import type { EditValues } from './readEditInput';
 
@@ -174,7 +174,7 @@ export function EditActivityForm({
               {LAST_PROGRESS_TITLE}
             </Text>
             <Text style={styles.sectionNote}>
-              {`Del ${formatLocalDay(activity.progressUpdatedAt)}. Corregirlo no cambia esa fecha.`}
+              {`Del ${formatUtcDay(activity.progressUpdatedAt)}. Corregirlo no cambia esa fecha.`}
             </Text>
           </View>
           <ProgressFields
