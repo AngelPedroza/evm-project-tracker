@@ -7,6 +7,7 @@ import type { ProgressValues } from './readProgressInput';
 
 const PERCENT_COMPLETE_LABEL = 'Avance real';
 const ACTUAL_COST_LABEL = 'Costo real';
+const MAX_PERCENT_COMPLETE = 100;
 
 type ProgressFieldsProps = {
   values: ProgressValues;
@@ -27,6 +28,7 @@ export function ProgressFields({ values, onChange, errors, helpTexts = {} }: Pro
         error={errors.percentComplete}
         helpText={helpTexts.percentComplete}
         suffix={PERCENT_SYMBOL}
+        maxValue={MAX_PERCENT_COMPLETE}
       />
       <NumberField
         label={ACTUAL_COST_LABEL}
