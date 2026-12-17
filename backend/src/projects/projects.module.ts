@@ -9,6 +9,7 @@ import { DeleteProjectUseCase } from './application/use-cases/delete-project.use
 import { GetPlannedValueCurveUseCase } from './application/use-cases/get-planned-value-curve.use-case.js';
 import { GetProjectUseCase } from './application/use-cases/get-project.use-case.js';
 import { ListProjectsUseCase } from './application/use-cases/list-projects.use-case.js';
+import { RenameActivityUseCase } from './application/use-cases/rename-activity.use-case.js';
 import { UpdateProjectUseCase } from './application/use-cases/update-project.use-case.js';
 import { ActivitiesController } from './infrastructure/http/activities.controller.js';
 import { httpProviders } from './infrastructure/http/http.providers.js';
@@ -35,6 +36,7 @@ import { SystemClock } from './infrastructure/system-clock.js';
     UpdateProjectUseCase,
     DeleteProjectUseCase,
     CreateActivityUseCase,
+    RenameActivityUseCase,
     { provide: PROJECT_REPOSITORY, useClass: MongooseProjectRepository },
     { provide: ID_GENERATOR, useClass: ObjectIdGenerator },
     { provide: CLOCK, useClass: SystemClock },
