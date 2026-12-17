@@ -4485,3 +4485,63 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 falta arreglar el README para que tenga el como levantar el proyecto y puede ya cerrar las tareas en Jira
 ~~~~
+
+## Prompt 215 — 2026-12-17 10:13:20 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+en el @AI_PROCESS.md corrige el punto 5 a que lo evalue asi
+
+
+
+<pasted_content id="6f75">
+imagina que tengo un proyecto con un BAC de 100k dolares USD
+
+y tiene 2 actividades que cada una valen 50k cada una.
+
+qNecesitamos una API REST que exponga operaciones para crear, editar y eliminar
+proyectos y actividades. Cada actividad debe registrar los siguientes datos:
+- Nombre
+- Presupuesto total planificado (BAC — Budget at Completion)
+- Porcentaje de avance planificado a la fecha de corte
+- Porcentaje de avance real completado
+- Costo real incurrido hasta la fecha (AC — Actual Cost)
+Con esos datos, el sistema debe calcular automáticamente los siguientes indicadores por
+actividad y de forma consolidada por proyecto:
+Indicador Fórmula
+PV — Planned Value % planificado × BAC
+EV — Earned Value % completado × BAC
+CV — Cost Variance EV − AC
+SV — Schedule Variance EV − PV
+CPI — Cost Performance Index EV / AC
+SPI — Schedule Performance Index EV / PV
+EAC — Estimate at Completion BAC / CPI
+VAC — Variance at Completion BAC − EAC
+El API también debe retornar la interpretación de CPI y SPI: si el proyecto está bajo
+presupuesto o sobre presupuesto, adelantado o atrasado. Un CPI mayor a 1 indica
+2
+eficiencia en costos; menor a 1 indica que se está gastando más de lo que se avanza. El
+SPI funciona con la misma lógica pero sobre el cronograma.
+
+Supongamos que el proyecto dura todo el mes de enero del 2027, y hoy es 17, que valores tendra cada valor si estuviera en los 2 quartiles medios a dia de hoy
+
+Asumí lo siguiente para que el ejemplo sea concreto: las dos actividades duran todo enero con avance lineal. Al 17 de enero, el avance planificado de cada una es 17/31 = 54,84 %. Interpreté "los 2 cuartiles medios" como el avance real: la Actividad 1 va en el punto medio del 2.º cuartil (37,5 %) y la Actividad 2 en el punto medio del 3.º (62,5 %). El costo real (AC) no viene en el enunciado, así que puse valores de ejemplo: $22.000 para A1 y $28.000 para A2.
+
+Indicador    Actividad 1    Actividad 2    Proyecto
+BAC    50.000    50.000    100.000
+% planificado    54,84 %    54,84 %    54,84 %
+% real    37,5 %    62,5 %    50 %
+AC    22.000    28.000    50.000
+PV    27.419,35    27.419,35    54.838,71
+EV    18.750    31.250    50.000
+CV = EV − AC    −3.250    +3.250    0
+SV = EV − PV    −8.669,35    +3.830,65    −4.838,71
+CPI = EV / AC    0,852    1,116    1,000
+SPI = EV / PV    0,684    1,140    0,912
+EAC = BAC / CPI    58.666,67    44.800    100.000
+VAC = BAC − EAC    −8.666,67    +5.200    0
+Costo    Sobre presupuesto    Bajo presupuesto    En presupuesto
+Cronograma    Atrasado    Adelantado    Atrasado
+</pasted_content id="6f75">
+~~~~
