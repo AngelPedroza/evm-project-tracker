@@ -21,7 +21,7 @@ Obligatorio según el enunciado. No se sustituye ninguna pieza.
 | Frontend | React Native |
 | API | REST, con enfoque de microservicios |
 
-Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, pipeline CI/CD en Azure DevOps o Jenkins con secretos en Vault, y Jira. Docker ya se decidió: se incluye.
+Valorado por el enunciado: OpenAPI/Swagger, Docker y Jira ya se incluyen. Pendiente de decidir si se incluye el pipeline CI/CD en Azure DevOps o Jenkins con secretos en Vault.
 
 ### Decisiones tomadas
 
@@ -45,6 +45,7 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 - Cuando dos escrituras chocan sobre el mismo proyecto, queda la que se guardó primero. La otra no se reintenta en el servidor: el API responde 409 y el cliente vuelve a leer el proyecto y reenvía el cambio. Se prefiere la consistencia sobre la disponibilidad.
 - No se marca ninguna actividad como desactualizada: esa función no entra en esta entrega. El API devuelve los días desde el último avance solo como dato informativo, sin umbral ni marca.
 - La fecha de corte es el día actual en UTC, igual que las fechas guardadas. No se ajusta a la hora local: en Colombia, después de las 7 p. m., el API ya calcula con la fecha del día siguiente. Se deja así por sencillez. El frontend muestra en UTC toda fecha que sale de una hora del sistema (el día del último avance y el "hoy" del calendario), para que toda la app hable del mismo día que el API.
+- La documentación del API usa `@nestjs/swagger` y sirve el contrato tal como está escrito en `docs/openapi.yaml`, sin generarlo desde decoradores: Swagger UI en `/api-docs` y el documento en `/api-docs-json` y `/api-docs-yaml`. El YAML se lee con `js-yaml`. La imagen de Docker del backend lleva una copia de ese archivo.
 - Backend y frontend usan las mismas herramientas de calidad: oxlint con análisis de tipos (`oxlint-tsgolint`) como linter, y prettier como formateador (`npm run lint` y `npm run format`). El frontend añade el plugin `react` de oxlint y `oxlint-plugin-react-native` (estilos sin usar, colores literales, estilos en línea y texto fuera de `<Text>`). Prettier usa comillas simples y coma final en los dos; el frontend formatea a 100 columnas y el backend a 80.
 - La moneda es el dólar estadounidense (USD). El API guarda y devuelve los montos como números, sin campo de moneda. Los campos de dinero de los formularios (presupuesto y costo real) muestran `USD` a la izquierda; el resto de la app escribe los montos con `$` y los separadores de Colombia (`$24.000`).
 - Los campos de número solo aceptan dígitos y un punto decimal (`1250.5`); cualquier otra tecla se ignora. La coma que escriben algunos teclados como tecla decimal se convierte en ese punto. Al salir del campo, el número se muestra con los separadores de Colombia (`1.250,5`), como en el resto de la app.
@@ -158,7 +159,7 @@ El enunciado exige cero code smells.
 - `GET /projects/:id` devuelve también lo que las vistas muestran y el frontend no calcula: PV, EV y AC como porcentaje del BAC (del proyecto y de cada actividad), el % planificado en la fecha de la última actualización de cada actividad y los días sin actualizar.
 - Los errores tienen un cuerpo único: `statusCode` y `message`. Los 400 añaden `errors`, una lista con `field` y `message` por cada campo inválido. Un identificador que no existe o con formato inválido responde 404.
 - El API no redondea para mostrar: el formato de los números lo da el frontend.
-- Si se implementa OpenAPI, queda accesible localmente en `/api-docs` o `/swagger-ui`, y cada endpoint documenta descripción, esquemas de request y response, y códigos de error.
+- La documentación OpenAPI queda accesible localmente en `/api-docs`, y cada endpoint documenta descripción, esquemas de request y response, y códigos de error. Se escribe en `docs/openapi.yaml`, no en decoradores del código.
 
 ## Git
 

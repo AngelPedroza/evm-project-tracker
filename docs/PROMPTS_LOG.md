@@ -3853,6 +3853,30 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 please continue
 ~~~~
 
+## Prompt 170 — 2026-12-17 07:22:59 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+si, usa @nestjs/swagger con el openapi.yaml
+~~~~
+
+## Prompt 171 — 2026-12-17 07:23:34 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Que linter estas usando?
+~~~~
+
+## Prompt 172 — 2026-12-17 07:24:34 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Agrega Biome a el frontend
+~~~~
+
 ## Prompt 170 — 2026-12-17 07:26:18 -0500
 
 Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
@@ -3976,4 +4000,12 @@ secretos gestionados en Vault, y que organices tus tareas en Jira
 </pasted_content id="6f75">
 
 "
+~~~~
+
+## Prompt 184 — 2026-12-17 08:12:49 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+si, aprueba js-yaml y mergea swagger
 ~~~~

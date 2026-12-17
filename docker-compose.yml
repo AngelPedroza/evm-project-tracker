@@ -18,7 +18,11 @@ services:
       retries: 10
 
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      # The API serves docs/openapi.yaml at /api-docs: the image copies it from here.
+      additional_contexts:
+        contract: ./docs
     container_name: evm-project-tracker-backend
     ports:
       - "3000:3000"
