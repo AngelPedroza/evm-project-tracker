@@ -16,22 +16,23 @@ Usé dos modelos:
 
 - **Claude Fable 5.2** en la conversación principal, del 16 de diciembre al 17 en la madrugada: investigación de EVM, diseño de pantallas, contratos del API y plan de tareas.
 - **Claude Opus 5.5** para ejecutar. Lo pedí cuando el plan estuvo listo:
-
   > los proximos agentes mandalos con opus porque fable, ya planifico todo y deberia solo ser ejecutar
 
   (prompt 111). Desde la mañana del 17 la conversación principal también usó Opus 5.5.
 
 Dentro de Claude Code usé estas piezas:
 
-| Pieza | Para qué |
-|---|---|
-| Subagentes | Ejecutar las tareas en paralelo, cada una en su rama y su worktree. |
-| Context7 (MCP) | Consultar la documentación vigente de cada librería antes de usarla. |
-| Claude in Chrome | Crear y mover las tareas de Jira, y revisar ejemplos de otras apps en la web. |
-| Artifact | Diseñar las pantallas en un lienzo antes de programar. |
-| Skills `dataviz` y `frontend-design` | Elegir las gráficas y sus colores, y diseñar las pantallas. |
-| Engram | Memoria entre sesiones, para no perder las decisiones cuando la conversación se compacta. |
-| Emulador de Android | Recorrer la app real, con el backend real, y tomar capturas. |
+
+| Pieza                                | Para qué                                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------------- |
+| Subagentes                           | Ejecutar las tareas en paralelo, cada una en su rama y su worktree.                       |
+| Context7 (MCP)                       | Consultar la documentación vigente de cada librería antes de usarla.                      |
+| Claude in Chrome                     | Crear y mover las tareas de Jira, y revisar ejemplos de otras apps en la web.             |
+| Artifact                             | Diseñar las pantallas en un lienzo antes de programar.                                    |
+| Skills `dataviz` y `frontend-design` | Elegir las gráficas y sus colores, y diseñar las pantallas.                               |
+| Engram                               | Memoria entre sesiones, para no perder las decisiones cuando la conversación se compacta. |
+| Emulador de Android                  | Recorrer la app real, con el backend real, y tomar capturas.                              |
+
 
 ## 2. Prompts enviados
 
@@ -166,12 +167,12 @@ La implementación la hicieron los subagentes. Estas son las decisiones de esa e
 
 Para no verificar el cálculo con la misma IA que lo escribió, abrí otra sesión de Claude Code sin el contexto del proyecto, solo con el EVM del enunciado. Este fue el prompt:
 
-~~~~
-imagina que tengo un proyecto con un BAC de 100k dolares USD
+```
+Imagina que tengo un proyecto con un BAC de 100k dolares USD
 
 y tiene 2 actividades que cada una valen 50k cada una.
 
-qNecesitamos una API REST que exponga operaciones para crear, editar y eliminar
+Necesitamos una API REST que exponga operaciones para crear, editar y eliminar
 proyectos y actividades. Cada actividad debe registrar los siguientes datos:
 - Nombre
 - Presupuesto total planificado (BAC — Budget at Completion)
@@ -196,26 +197,28 @@ eficiencia en costos; menor a 1 indica que se está gastando más de lo que se a
 SPI funciona con la misma lógica pero sobre el cronograma.
 
 Supongamos que el proyecto dura todo el mes de enero del 2027, y hoy es 17, que valores tendra cada valor si estuviera en los 2 quartiles medios a dia de hoy
-~~~~
+```
 
-La sesión asumió que las dos actividades duran todo enero con avance lineal, y que al 17 de enero el avance planificado es 17/31 = 54,84 %. Interpretó "los 2 cuartiles medios" como el avance real: la Actividad 1 en el punto medio del segundo cuartil (37,5 %) y la Actividad 2 en el del tercero (62,5 %). Como el enunciado no da el costo real, puso $22.000 para la Actividad 1 y $28.000 para la Actividad 2. Su resultado:
+La sesión asumió que las dos actividades duran todo enero con avance lineal, y que al 17 de enero el avance planificado es 17/31 = 54,84 %. Interpretó "los 2 cuartiles medios" como el avance real: la Actividad 1 en el punto medio del segundo cuartil (37,5 %) y la Actividad 2 en el del tercero (62,5 %). Como el enunciado no da el costo real, puso $22.000 para la Actividad 1 y$28.000 para la Actividad 2. Su resultado:
 
-| Indicador | Actividad 1 | Actividad 2 | Proyecto |
-|---|---|---|---|
-| BAC | 50.000 | 50.000 | 100.000 |
-| % planificado | 54,84 % | 54,84 % | 54,84 % |
-| % real | 37,5 % | 62,5 % | 50 % |
-| AC | 22.000 | 28.000 | 50.000 |
-| PV | 27.419,35 | 27.419,35 | 54.838,71 |
-| EV | 18.750 | 31.250 | 50.000 |
-| CV = EV − AC | −3.250 | +3.250 | 0 |
-| SV = EV − PV | −8.669,35 | +3.830,65 | −4.838,71 |
-| CPI = EV / AC | 0,852 | 1,116 | 1,000 |
-| SPI = EV / PV | 0,684 | 1,140 | 0,912 |
-| EAC = BAC / CPI | 58.666,67 | 44.800 | 100.000 |
-| VAC = BAC − EAC | −8.666,67 | +5.200 | 0 |
-| Costo | Sobre presupuesto | Bajo presupuesto | En presupuesto |
-| Cronograma | Atrasado | Adelantado | Atrasado |
+
+| Indicador       | Actividad 1       | Actividad 2      | Proyecto       |
+| --------------- | ----------------- | ---------------- | -------------- |
+| BAC             | 50.000            | 50.000           | 100.000        |
+| % planificado   | 54,84 %           | 54,84 %          | 54,84 %        |
+| % real          | 37,5 %            | 62,5 %           | 50 %           |
+| AC              | 22.000            | 28.000           | 50.000         |
+| PV              | 27.419,35         | 27.419,35        | 54.838,71      |
+| EV              | 18.750            | 31.250           | 50.000         |
+| CV = EV − AC    | −3.250            | +3.250           | 0              |
+| SV = EV − PV    | −8.669,35         | +3.830,65        | −4.838,71      |
+| CPI = EV / AC   | 0,852             | 1,116            | 1,000          |
+| SPI = EV / PV   | 0,684             | 1,140            | 0,912          |
+| EAC = BAC / CPI | 58.666,67         | 44.800           | 100.000        |
+| VAC = BAC − EAC | −8.666,67         | +5.200           | 0              |
+| Costo           | Sobre presupuesto | Bajo presupuesto | En presupuesto |
+| Cronograma      | Atrasado          | Adelantado       | Atrasado       |
+
 
 ### Cómo lo evalué
 
@@ -225,17 +228,19 @@ La sesión asumió que las dos actividades duran todo enero con avance lineal, y
 
 EV, AC, CV, CPI, EAC, VAC y las interpretaciones de costo y cronograma coinciden exactamente, en las dos actividades y en el proyecto. PV, SV y SPI difieren:
 
-| Indicador | Caso externo | Backend |
-|---|---|---|
-| % planificado | 54,84 % (17/31) | 53,33 % (16/30) |
-| PV de cada actividad | 27.419,35 | 26.666,67 |
-| SV de la Actividad 1 | −8.669,35 | −7.916,67 |
-| SV de la Actividad 2 | +3.830,65 | +4.583,33 |
-| SPI de la Actividad 1 | 0,684 | 0,703 |
-| SPI de la Actividad 2 | 1,140 | 1,172 |
-| PV del proyecto | 54.838,71 | 53.333,33 |
-| SV del proyecto | −4.838,71 | −3.333,33 |
-| SPI del proyecto | 0,912 | 0,938 |
+
+| Indicador             | Caso externo    | Backend         |
+| --------------------- | --------------- | --------------- |
+| % planificado         | 54,84 % (17/31) | 53,33 % (16/30) |
+| PV de cada actividad  | 27.419,35       | 26.666,67       |
+| SV de la Actividad 1  | −8.669,35       | −7.916,67       |
+| SV de la Actividad 2  | +3.830,65       | +4.583,33       |
+| SPI de la Actividad 1 | 0,684           | 0,703           |
+| SPI de la Actividad 2 | 1,140           | 1,172           |
+| PV del proyecto       | 54.838,71       | 53.333,33       |
+| SV del proyecto       | −4.838,71       | −3.333,33       |
+| SPI del proyecto      | 0,912           | 0,938           |
+
 
 **Por qué difieren.** No es una fórmula distinta: es cómo se cuentan los días. El caso externo cuenta el 17 como día transcurrido, de 31 días. El modelo del README mide el tiempo entre fechas: (corte − inicio) / (fin − inicio). Del 1 al 17 de enero hay 16 días, y del 1 al 31 hay 30. Con el mismo % planificado los tres indicadores coinciden: por ejemplo, el SPI de la Actividad 1 es 18.750 / 26.666,67 = 0,703. La consecuencia de la regla del README: el plan de una actividad llega al 100 % al empezar su último día, no al terminarlo.
 
@@ -255,6 +260,7 @@ EV, AC, CV, CPI, EAC, VAC y las interpretaciones de costo y cronograma coinciden
 
 La IA también hizo cuentas a mano sobre la app corriendo en el emulador, contra el backend real, con el 17 de diciembre de 2026 como fecha de corte, y me las reportó:
 
+
 | Dato                                                                                   | Cálculo                          | Resultado en pantalla |
 | -------------------------------------------------------------------------------------- | -------------------------------- | --------------------- |
 | PV de una actividad de 5.000, del 7 al 28 dic                                          | 5.000 × 10 / 21                  | 2.381 (48%)           |
@@ -265,6 +271,7 @@ La IA también hizo cuentas a mano sobre la app corriendo en el emulador, contra
 | CPI y SPI de ese proyecto (EV 1.300, AC 1.400)                                         | 1.300 / 1.400 y 1.300 / 2.664    | 0,93 y 0,49           |
 | EAC de ese proyecto                                                                    | 10.000 / 0,9286                  | 10.769                |
 | % gastado de una actividad con costo 2.300 y presupuesto 2.000                         | 2.300 / 2.000                    | 115%                  |
+
 
 ## 6. Decisión de arquitectura que tomé de forma independiente
 
