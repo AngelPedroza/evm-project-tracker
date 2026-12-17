@@ -41,7 +41,7 @@ Luego, desde `backend`:
 npm run start:dev
 ```
 
-El servidor se reinicia solo cuando cambia un archivo.
+El servidor se reinicia solo cuando cambia un archivo. La documentación del API queda en `http://localhost:3000/api-docs`: es Swagger UI sobre el contrato `docs/openapi.yaml`, tal como está escrito.
 
 ## Pruebas unitarias
 

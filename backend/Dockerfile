@@ -13,6 +13,9 @@ WORKDIR /app
 COPY --from=build /app/package.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
+# Swagger UI serves the contract, which the code reads three folders above
+# dist/api-docs: /docs in the image. Compose passes the docs folder as `contract`.
+COPY --from=contract openapi.yaml /docs/openapi.yaml
 USER node
 EXPOSE 3000
 CMD ["node", "dist/main.js"]

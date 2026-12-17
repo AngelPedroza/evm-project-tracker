@@ -152,7 +152,9 @@ En el emulador, la app llega al backend por `http://10.0.2.2:3000`: es la direcc
 `docker-compose.yml` define dos servicios, cada uno en su contenedor:
 
 - `mongodb`: la base de datos.
-- `backend`: el API, construido con `backend/Dockerfile`. Llega a la base por la red de Docker, en `mongodb://mongodb:27017/evm_project_tracker`, y publica el puerto 3000.
+- `backend`: el API, construido con `backend/Dockerfile`. Llega a la base por la red de Docker, en `mongodb://mongodb:27017/evm_project_tracker`, y publica el puerto 3000. La imagen lleva una copia de `docs/openapi.yaml`, que Compose le pasa como un segundo contexto de construcción, para servir la documentación.
+
+Con el API corriendo, en contenedor o con `make backend`, la documentación está en `http://localhost:3000/api-docs` (Swagger UI). El contrato también se descarga en `/api-docs-json` y `/api-docs-yaml`.
 
 La app móvil no va en un contenedor: es el cliente del API y corre en el teléfono o en el emulador.
 
