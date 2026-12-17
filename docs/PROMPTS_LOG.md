@@ -2240,3 +2240,12 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 <worktree><worktreePath>/Users/angel.pedroza/Documents/Personal_Projects/Interview/trycore/evm-project-tracker/.claude/worktrees/agent-ade3a4be788a1cdad</worktreePath><worktreeBranch>worktree-agent-ade3a4be788a1cdad</worktreeBranch></worktree>
 </task-notification>
 ~~~~
+
+## Prompt 123 — 2026-12-16 20:40:46 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Días para marcar una actividad como desactualizada. - esta no es una feature que vayamos a agregar, ignoralo
+Librería de calendario (KAN-18) - Que opciones tenemos?
+~~~~
