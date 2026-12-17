@@ -52,6 +52,14 @@ Y sobre dónde vive la fórmula:
 
 ### 4.3 Otras correcciones mías a la IA
 
+**Condición de carrera en los casos de uso de escritura.** La IA propuso que cada caso de uso cargara el proyecto, lo cambiara en memoria y lo guardara entero. Le señalé el error:
+
+> ahi el caso de uso esta mal planteado porque solicitudes diferentes pueden generar problemas de carrera, las transacciones deben ser atomicas
+
+La IA reconoció el fallo: dos peticiones simultáneas sobre el mismo proyecto harían que la segunda pisara a la primera. Planteó dos salidas: hacer de cada escritura una sola operación de MongoDB, o mantener cargar, cambiar y guardar con control de versión. Elegí la segunda porque conserva las reglas en el agregado.
+
+**Orden de construcción del backend.** Propuse construir endpoints antes que casos de uso. La IA me corrigió: el endpoint depende del caso de uso, y el caso de uso depende del puerto del repositorio, no de Mongoose. Acepté el orden: carpetas, entidades, puertos, casos de uso y, en paralelo, Mongoose y endpoints.
+
 Pendiente de redactar con el detalle de `docs/PROMPTS_LOG.md`: la gráfica solo de barras que rechacé a favor de una de líneas, el rediseño visual de las pantallas y la pestaña de actividades.
 
 ## 5. Cómo verifiqué que los cálculos son correctos

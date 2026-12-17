@@ -34,8 +34,9 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 - El acceso a MongoDB usa `mongoose` y `@nestjs/mongoose`. Son las únicas librerías de acceso a datos aprobadas.
 - Cada proyecto es un solo documento de MongoDB, en la colección `projects`: las actividades van dentro como subdocumentos y cada actividad lleva dentro su lista de registros de avance. Solo se guardan los datos ingresados (nivel 0 de la jerarquía de métricas).
 - Las fechas de inicio y fin, de proyecto y de actividad, se guardan como `Date` a medianoche UTC. El API las recibe y las devuelve como texto `AAAA-MM-DD`.
-- El esquema de Mongoose solo define la forma: tipos, campos obligatorios e inmutables. Las reglas de negocio no se repiten ahí: viven en la validación de entrada.
-- El cálculo EVM se escribe como funciones puras, una por nivel de la jerarquía, que reciben datos planos y la fecha de corte. No conocen Mongoose ni NestJS. El consolidado del proyecto suma y vuelve a usar la misma función que deriva los indicadores de una actividad.
+- El esquema de Mongoose solo define la forma: tipos, campos obligatorios e inmutables. Las reglas de negocio no se repiten ahí. La validación de forma (obligatorios, tipos y rangos de un campo) vive en los DTO de entrada. Las reglas que necesitan el estado del proyecto viven en el agregado.
+- El cálculo EVM se escribe como funciones puras, una por nivel de la jerarquía, que reciben datos planos y la fecha de corte. No conocen Mongoose ni NestJS. El consolidado del proyecto suma y vuelve a usar la misma función que deriva los indicadores de una actividad. Hay un solo punto de entrada: `project.evaluate(cutoff)`. Todo indicador que devuelve el API sale de ahí.
+- El backend sigue DDD y arquitectura hexagonal, con un caso de uso por endpoint. El detalle está en "Arquitectura del backend".
 - El contrato del API se escribe primero, en `docs/openapi.yaml` (OpenAPI 3.0). Es la fuente de verdad entre backend y frontend: los dos se construyen contra ese archivo y pueden avanzar en paralelo. Si un endpoint cambia, el archivo cambia en la misma rama `feature/*`.
 - El frontend se organiza por features, divididas por vistas. La navegación usa `expo-router`. Los datos del API se leen y escriben con hooks propios, sin librería. Las gráficas usan `react-native-gifted-charts` con `react-native-svg`. Las pruebas usan `jest-expo`, `jest` y `@testing-library/react-native`. Mientras el backend no exista, el cliente del API puede devolver los ejemplos del contrato, activado por configuración. El detalle está en "Arquitectura del frontend".
 - La lista de proyectos no se pagina en esta entrega. La paginación se plantea después, si queda tiempo.
@@ -45,10 +46,39 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 Estas decisiones aún no están tomadas. No las asumas ni las resuelvas por tu cuenta; pregunta al usuario.
 
 - Qué librerías se usan en cada capa: validación de entrada del backend y carga de variables de entorno.
+- Qué responde el API cuando una escritura agota sus reintentos por conflicto de versión, y cuántos reintentos hace.
 - Cuáles de los puntos valorados se implementan.
 - Cuántos días sin actualizar hacen que una actividad en curso se marque como desactualizada. El diseño usa 5 días solo como ejemplo.
 
 No agregues ninguna dependencia que no esté aprobada por el usuario. Cuando una decisión se tome, se registra en este archivo.
+
+## Arquitectura del backend
+
+El código vive en `backend/src/projects`, en tres capas con una sola dirección de dependencias:
+
+```
+infrastructure  →  application  →  domain
+(HTTP y MongoDB)   (casos de uso)   (entidades y cálculo)
+```
+
+| Capa | Carpeta | Contenido |
+|---|---|---|
+| Dominio | `domain/` | Entidades `Project`, `Activity` y `ProgressUpdate`, errores de negocio y el cálculo EVM en `domain/evm/`. No importa NestJS ni Mongoose. |
+| Aplicación | `application/` | Un caso de uso por endpoint en `use-cases/` y los puertos en `ports/`: `ProjectRepository`, `Clock` e `IdGenerator`. No importa nada de `infrastructure`. |
+| Infraestructura | `infrastructure/` | `http/` (controladores, DTO, presentadores y filtro de errores) y `persistence/` (esquemas de Mongoose, mapeador y repositorio). |
+
+Reglas:
+
+- `Project` es la raíz del agregado. Todo cambio a una actividad o a un avance entra por un método de `Project`.
+- El BAC y las fechas de una actividad son de solo lectura en la entidad.
+- Las entidades no generan su `id`: lo reciben del puerto `IdGenerator`.
+- Un caso de uso es una clase con un método `execute`. Carga el agregado, le pide el cambio o la evaluación y guarda. No tiene fórmulas ni reglas.
+- El cálculo tiene un solo punto de entrada, `project.evaluate(cutoff)`, y otro para la curva, `project.plannedValueCurve()`. Las entidades no tienen fórmulas: eligen sus datos y delegan en las funciones puras de `domain/evm/`. Las piezas de `domain/evm/internal/` no se importan desde fuera de `domain/evm/`.
+- La fecha de corte la da el puerto `Clock`. El dominio nunca lee la fecha del sistema.
+- Las entidades no salen de la capa de aplicación. Los casos de uso de lectura devuelven una evaluación en datos planos y un presentador la convierte en la respuesta del contrato.
+- El dominio lanza errores propios. Un filtro los traduce a 400, 404 o 409. El dominio no conoce HTTP.
+- Las escrituras cargan, cambian y guardan con control de versión: el repositorio guarda solo si nadie cambió el proyecto desde que se cargó. Si hubo un cambio, el caso de uso repite la operación completa. Así dos peticiones simultáneas no se pisan.
+- Los casos de uso se prueban con un repositorio en memoria y un reloj fijo. El repositorio de Mongoose y los endpoints se prueban contra una base MongoDB real.
 
 ## Arquitectura del frontend
 
