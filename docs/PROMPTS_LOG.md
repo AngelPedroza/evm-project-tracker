@@ -4009,3 +4009,82 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 si, aprueba js-yaml y mergea swagger
 ~~~~
+
+## Prompt 188 — 2026-12-17 08:27:02 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+explicame como entender la estructura de carpetas de NestJS como si fuera un Junior Developer
+~~~~
+
+## Prompt 189 — 2026-12-17 08:31:27 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Que pasa si no pongo el usecase en esa lista de providers?
+~~~~
+
+## Prompt 190 — 2026-12-17 08:36:09 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+No entiendo esta linea en este usecase
+
+
+
+<pasted_content id="6f75">
+async execute(projectId: string): Promise<ProjectPlannedValueCurve> {
+    const project = await this.repository.getById(projectId);
+
+    return {
+      projectId: project.id,
+      startDate: project.startDate,
+      endDate: project.endDate,
+      ...project.plannedValueCurve(),
+    };
+</pasted_content id="6f75">
+
+
+aqui se supone que el repo es el mongoose conectado a mongo, pero ese repo no tiene ea funcion, porque puede llamarla?
+~~~~
+
+## Prompt 191 — 2026-12-17 08:39:37 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+explícame el mapper toDomain y toPersistence
+~~~~
+
+## Prompt 192 — 2026-12-17 08:42:49 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+levante el proyecto con zed usando f5 y use el make para levantar el frontend pero no se conecta el backend, porque?
+~~~~
+
+## Prompt 193 — 2026-12-17 08:44:20 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Pero entonces el backend deberia mandar un graceful shutdown si no sepuede conectar a el mongo, no quedarse vivo
+~~~~
+
+## Prompt 194 — 2026-12-17 08:46:14 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+<task-notification>
+<task-id>buycsqx3b</task-id>
+<tool-use-id>toolu_01Gka6krpWnX2cT7MeYMkwSE</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-angel-pedroza-Documents-Personal-Projects-Interview-trycore-evm-project-tracker/0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20/tasks/buycsqx3b.output</output-file>
+<status>completed</status>
+<summary>Background command "Start MongoDB and wait for the API started by Zed to connect and listen on port 3000" completed (exit code 0)</summary>
+</task-notification>
+~~~~
