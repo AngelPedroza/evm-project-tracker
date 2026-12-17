@@ -40,13 +40,13 @@ export function ActivityProgressBars({
       label: PLANNED_LABEL,
       percent: plannedPercent,
       value: plannedValue,
-      color: colors.seriesPlanned,
+      color: colors.chartPlannedValue,
     },
     {
       label: COMPLETED_LABEL,
       percent: percentComplete,
       value: earnedValue,
-      color: colors.seriesEarned,
+      color: colors.chartEarnedValue,
     },
   ];
 

@@ -5,6 +5,22 @@ import type { ProjectDetail } from '@/shared/api/types';
 
 import { ProjectSummaryScreen } from './ProjectSummaryScreen';
 
+/** The chart library keeps animation timers running after a test: the screen test does not draw it. */
+jest.mock('react-native-gifted-charts', () => ({ LineChart: () => null }));
+
+/** The "En el tiempo" view reads the curve on its own: here it gets the contract's example. */
+jest.mock('@/shared/api/projectsApi', () => ({
+  ...jest.requireActual<typeof import('@/shared/api/projectsApi')>('@/shared/api/projectsApi'),
+  getPlannedValueCurve: jest.fn(() =>
+    Promise.resolve(
+      jest.requireActual<typeof import('@/shared/api/sampleData')>('@/shared/api/sampleData')
+        .samplePlannedValueCurve,
+    ),
+  ),
+}));
+
+const OVER_TIME_LABEL = /Avance acumulado como porcentaje del presupuesto/;
+
 /** The contract's example project with no cost recorded: AC is 0, so CPI, EAC and VAC are not available. */
 const projectWithoutCost: ProjectDetail = {
   ...sampleProjectDetail,
@@ -38,15 +54,11 @@ describe('ProjectSummaryScreen', () => {
 
   it('swaps the view when another option of the selector is pressed', async () => {
     await renderSummaryOf(sampleProjectDetail);
-    expect(
-      await screen.findByLabelText('Avance acumulado como porcentaje del presupuesto'),
-    ).toBeOnTheScreen();
+    expect(await screen.findByLabelText(OVER_TIME_LABEL)).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Tabla' }));
 
     expect(screen.getByLabelText('Indicadores por actividad y del proyecto')).toBeOnTheScreen();
-    expect(
-      screen.queryByLabelText('Avance acumulado como porcentaje del presupuesto'),
-    ).not.toBeOnTheScreen();
+    expect(screen.queryByLabelText(OVER_TIME_LABEL)).not.toBeOnTheScreen();
   });
 });

@@ -39,7 +39,8 @@
   "jest": {
     "preset": "jest-expo",
     "moduleNameMapper": {
-      "^@/(.*)$": "<rootDir>/src/$1"
+      "^@/(.*)$": "<rootDir>/src/$1",
+      "^react-native-gifted-charts$": "<rootDir>/node_modules/react-native-gifted-charts/src/index.tsx"
     }
   }
 }
