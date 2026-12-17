@@ -1022,3 +1022,59 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 Por favor no lances PRs, solo nosotros vamos a trabajar en esto no worries. Ve mergeando pero manteniendo el git glow
 ~~~~
+
+## Prompt 87 — 2026-12-16 19:53:45 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Ahora vamos a pensar en la arquitectura del backend, por el momento para mi es DDD y hexagonal, pero tiene mucos flujos de calculos que posiblemente puedan ser use_cases ya que en algunos necesitamos calcular actividades y sus agregados y en otros solo actividades o 1 de ellas
+~~~~
+
+## Prompt 88 — 2026-12-16 19:55:58 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+supongamos que vamso 1 por endpoint, como se veria esa estrcutura siguiendo el contrato que ya hicimos
+~~~~
+
+## Prompt 89 — 2026-12-16 19:58:51 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Claro en el crud es evidente y sencillo pero en la parte de lectura es donde el caso de uso repite mucho codigo no?
+~~~~
+
+## Prompt 90 — 2026-12-16 20:00:14 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+claro creo que es mejor dejar un solo punto donde se hagan los calculos, ya que asi reducimos la posibilidad de errores, siguiendo esa idea como se veria el backend, muestramelo otra vez
+~~~~
+
+## Prompt 91 — 2026-12-16 20:01:43 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+como crearias las entidades y como estas entrarian a comunicar la informacion a travez del caso de uso? como los calculos serian parte de las mismas entidades?
+~~~~
+
+## Prompt 92 — 2026-12-16 20:03:54 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+ahi el caso de uso esta mal planteado porque solicitudes diferentes pueden generar problemas de carrera, las transacciones deben ser atomicas, es aislamiento por el momento no nos debe preocupar
+~~~~
+
+## Prompt 93 — 2026-12-16 20:08:30 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Si tienes razon la B seria la mejor en este caso, crea por favor las tareas de cada uno de estos flujos con las dependencias de lo que ya este creado, un caso de uso depende de las entidades y los repos, y se entregan a los endpoints, corrigeme si me equivoco, asi que el orden para crear el proyecto seria carpetas, entidades, que son unicas, despues endpoints, despues mongoose, depsues conectamos con los casos de uso y cada uno seria una tarea.
+~~~~
