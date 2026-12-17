@@ -128,6 +128,22 @@ Estos valores se rechazan al validar la entrada y no llegan al cálculo:
 - Fecha de fin anterior o igual a la fecha de inicio, en la actividad o en el proyecto.
 - Actividad con fecha de inicio o de fin fuera del rango de fechas de su proyecto.
 
+## Ejecutar en local
+
+El `Makefile` de la raíz reúne los comandos. `make` sin argumentos los lista. Hace falta Docker en ejecución y, para el frontend, el SDK de Android con un emulador creado.
+
+| Comando | Qué hace |
+|---|---|
+| `make install` | Instala las dependencias de backend y frontend, y crea los `.env` que falten a partir de los `.env.example`. |
+| `make backend` | Levanta MongoDB, espera a que esté listo y arranca el API en el puerto 3000. Se reinicia al guardar un archivo. |
+| `make backend-debug` | Igual, con el depurador en el puerto 9229, para conectarse desde Zed. |
+| `make frontend` | Arranca el emulador si no está corriendo, espera a que inicie y abre la app con Expo. |
+| `make stop` | Detiene MongoDB, conservando los datos, y apaga el emulador. |
+
+`make backend` y `make frontend` se quedan en primer plano: corre cada uno en su propia terminal y detenlo con Ctrl+C. El emulador por defecto es `Pixel_5_API_34`; otro se elige con `make frontend AVD=<nombre>`.
+
+En el emulador, la app llega al backend por `http://10.0.2.2:3000`: es la dirección de la computadora vista desde el emulador. Va en `EXPO_PUBLIC_API_URL`, en `frontend/.env`.
+
 ## Base de datos local
 
 MongoDB corre en un contenedor de Docker. Hace falta tener Docker en ejecución.
