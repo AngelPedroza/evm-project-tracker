@@ -34,7 +34,6 @@ const sampleActivities: Activity[] = [
     plannedPercent: 100,
     plannedPercentAtLastUpdate: 100,
     daysSinceProgressUpdate: 15,
-    isStale: false,
     metrics: {
       bac: 2000,
       pv: 2000,
@@ -62,7 +61,6 @@ const sampleActivities: Activity[] = [
     plannedPercent: 50,
     plannedPercentAtLastUpdate: 46.67,
     daysSinceProgressUpdate: 2,
-    isStale: false,
     metrics: {
       bac: 10000,
       pv: 5000,
@@ -90,7 +88,6 @@ const sampleActivities: Activity[] = [
     plannedPercent: 20,
     plannedPercentAtLastUpdate: 2,
     daysSinceProgressUpdate: 9,
-    isStale: true,
     metrics: {
       bac: 8000,
       pv: 1600,
@@ -118,7 +115,6 @@ const sampleActivities: Activity[] = [
     plannedPercent: 0,
     plannedPercentAtLastUpdate: 0,
     daysSinceProgressUpdate: 9,
-    isStale: false,
     metrics: {
       bac: 4000,
       pv: 0,

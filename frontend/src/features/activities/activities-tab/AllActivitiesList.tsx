@@ -6,13 +6,10 @@ import { radius, spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
 
 import { AllActivitiesRow } from './AllActivitiesRow';
-import { ClockIcon } from './ClockIcon';
 import { PlusIcon } from './PlusIcon';
 
 const LIST_LABEL = 'Actividades del proyecto';
 const CLOSE_LABEL = 'Cerrar la lista';
-/** The number of days is not written: the API decides when an activity is stale. */
-const STALE_KEY_TEXT = 'En curso y sin actualizar hace varios días.';
 const NEW_ACTIVITY_LABEL = 'Nueva actividad';
 const NEW_ACTIVITY_MIN_HEIGHT = 52;
 const MENU_BORDER_WIDTH = 1;
@@ -38,8 +35,6 @@ export function AllActivitiesList({
   onCreate,
   onClose,
 }: AllActivitiesListProps) {
-  const hasStaleActivities = activities.some((activity) => activity.isStale);
-
   return (
     <View style={StyleSheet.absoluteFill}>
       <Pressable
@@ -56,19 +51,12 @@ export function AllActivitiesList({
                 key={activity.id}
                 name={activity.name}
                 status={activity.status}
-                isStale={activity.isStale}
                 daysSinceProgressUpdate={activity.daysSinceProgressUpdate}
                 isSelected={activity.id === selectedId}
                 onPress={() => onSelect(activity.id)}
               />
             ))}
           </ScrollView>
-          {hasStaleActivities ? (
-            <View style={styles.staleKey}>
-              <ClockIcon color={colors.textSecondary} />
-              <Text style={styles.staleKeyText}>{STALE_KEY_TEXT}</Text>
-            </View>
-          ) : null}
           <Pressable style={styles.newActivity} accessibilityRole="menuitem" onPress={onCreate}>
             <PlusIcon />
             <Text style={styles.newActivityLabel}>{NEW_ACTIVITY_LABEL}</Text>
@@ -100,19 +88,6 @@ const styles = StyleSheet.create({
   rows: {
     flexGrow: 0,
     flexShrink: 1,
-  },
-  staleKey: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.sm,
-    paddingHorizontal: spacing.lg,
-  },
-  staleKeyText: {
-    ...typography.caption,
-    flexShrink: 1,
-    color: colors.textSecondary,
   },
   newActivity: {
     minHeight: NEW_ACTIVITY_MIN_HEIGHT,
