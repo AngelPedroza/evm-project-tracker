@@ -1,5 +1,6 @@
 import type { EvaluatedProject } from '../../../application/evaluated-project.js';
 import type { Status } from '../../../domain/evm/evaluate-activity.js';
+import { presentStatus } from './indicators.presenter.js';
 
 /** `ProjectSummary` of the contract: only what the project list uses. */
 export interface ProjectSummaryResponse {
@@ -24,6 +25,6 @@ export function presentProjectSummary(
     cpi: metrics.cpi,
     spi: metrics.spi,
     eac: metrics.eac,
-    status: { cost: status.cost, schedule: status.schedule },
+    status: presentStatus(status),
   };
 }

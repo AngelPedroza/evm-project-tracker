@@ -4,6 +4,7 @@ import { CLOCK } from './application/ports/clock.js';
 import { ID_GENERATOR } from './application/ports/id-generator.js';
 import { PROJECT_REPOSITORY } from './application/ports/project-repository.js';
 import { GetPlannedValueCurveUseCase } from './application/use-cases/get-planned-value-curve.use-case.js';
+import { GetProjectUseCase } from './application/use-cases/get-project.use-case.js';
 import { ListProjectsUseCase } from './application/use-cases/list-projects.use-case.js';
 import { httpProviders } from './infrastructure/http/http.providers.js';
 import { ProjectsController } from './infrastructure/http/projects.controller.js';
@@ -23,6 +24,7 @@ import { SystemClock } from './infrastructure/system-clock.js';
   providers: [
     ...httpProviders,
     ListProjectsUseCase,
+    GetProjectUseCase,
     GetPlannedValueCurveUseCase,
     { provide: PROJECT_REPOSITORY, useClass: MongooseProjectRepository },
     { provide: ID_GENERATOR, useClass: ObjectIdGenerator },
