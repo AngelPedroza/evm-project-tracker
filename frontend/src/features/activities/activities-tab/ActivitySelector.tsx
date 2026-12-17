@@ -72,8 +72,6 @@ export function ActivitySelector({
             key={activity.id}
             name={activity.name}
             status={activity.status}
-            isStale={activity.isStale}
-            daysSinceProgressUpdate={activity.daysSinceProgressUpdate}
             isSelected={activity.id === selectedId}
             onPress={() => onSelect(activity.id)}
             onLayout={(event) => handleChipLayout(activity.id, event)}

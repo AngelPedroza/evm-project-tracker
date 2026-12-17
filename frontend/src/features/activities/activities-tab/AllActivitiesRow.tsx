@@ -7,7 +7,6 @@ import { typography } from '@/shared/theme/typography';
 
 import { activityHealth } from './activityHealth';
 import { activityStatusText } from './activityStatusText';
-import { ClockIcon } from './ClockIcon';
 import { formatDaysAgo } from './formatDaysAgo';
 import { StatusDot } from './StatusDot';
 import { healthTone } from './statusTone';
@@ -18,7 +17,6 @@ const AGE_FONT_WEIGHT_REGULAR = '400';
 type AllActivitiesRowProps = {
   name: string;
   status: Status;
-  isStale: boolean;
   daysSinceProgressUpdate: number;
   isSelected: boolean;
   onPress: () => void;
@@ -27,7 +25,6 @@ type AllActivitiesRowProps = {
 export function AllActivitiesRow({
   name,
   status,
-  isStale,
   daysSinceProgressUpdate,
   isSelected,
   onPress,
@@ -50,14 +47,7 @@ export function AllActivitiesRow({
           {activityStatusText(status)}
         </Text>
       </View>
-      {isStale ? (
-        <View style={styles.staleAge}>
-          <ClockIcon color={colors.text} />
-          <Text style={styles.staleAgeText}>{age}</Text>
-        </View>
-      ) : (
-        <Text style={styles.age}>{age}</Text>
-      )}
+      <Text style={styles.age}>{age}</Text>
     </Pressable>
   );
 }
@@ -86,15 +76,6 @@ const styles = StyleSheet.create({
   status: {
     ...typography.caption,
     color: colors.textSecondary,
-  },
-  staleAge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-  },
-  staleAgeText: {
-    ...typography.status,
-    color: colors.text,
   },
   age: {
     ...typography.status,
