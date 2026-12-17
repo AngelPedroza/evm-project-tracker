@@ -1,0 +1,734 @@
+openapi: 3.0.3
+info:
+  title: EVM Project Tracker API
+  version: 1.0.0
+  description: |
+    Contrato entre el backend y el frontend. Gestiona proyectos y actividades y
+    devuelve sus indicadores de Valor Ganado (EVM).
+
+    Reglas generales:
+
+    - Los indicadores se calculan al leer, con la fecha actual como fecha de corte. No se guardan.
+    - Las escrituras no devuelven indicadores: responden 201 con el `id` o 204 sin cuerpo.
+      Para ver el resultado, la app vuelve a leer con `GET /projects` o `GET /projects/{projectId}`.
+    - Una métrica no disponible es `null`. Nunca es `0`, `Infinity`, `NaN` ni texto.
+    - Las fechas de inicio y fin viajan como texto `AAAA-MM-DD`. Los porcentajes van de 0 a 100.
+    - El API no redondea: el formato de los números lo da el frontend.
+    - Un identificador que no existe o con formato inválido responde 404.
+servers:
+  - url: http://localhost:3000
+    description: Entorno local
+tags:
+  - name: Projects
+    description: Proyectos y sus indicadores consolidados
+  - name: Activities
+    description: Actividades de un proyecto
+  - name: Progress updates
+    description: Registros de avance de una actividad
+
+paths:
+  /projects:
+    get:
+      tags: [Projects]
+      operationId: listProjects
+      summary: Lista los proyectos en forma resumida
+      description: |
+        Devuelve solo lo que usan la tarjeta de la lista y los filtros. Ordena primero
+        el proyecto creado más recientemente. Sin proyectos devuelve una lista vacía.
+      responses:
+        '200':
+          description: Lista de proyectos. Puede estar vacía.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProjectSummary'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags: [Projects]
+      operationId: createProject
+      summary: Crea un proyecto sin actividades
+      description: Las actividades se crean después, una por petición, con el `id` devuelto.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '400':
+          $ref: '#/components/responses/ValidationFailed'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /projects/{projectId}:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+    get:
+      tags: [Projects]
+      operationId: getProject
+      summary: Devuelve un proyecto con sus actividades e indicadores
+      description: |
+        Trae el consolidado del proyecto y los indicadores de cada actividad, calculados
+        a la fecha de hoy (`cutoffDate`). El consolidado suma BAC, PV, EV y AC de las
+        actividades y recalcula los demás indicadores sobre esas sumas.
+      responses:
+        '200':
+          description: Detalle del proyecto.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    put:
+      tags: [Projects]
+      operationId: updateProject
+      summary: Cambia el nombre y las fechas de un proyecto
+      description: |
+        No toca las actividades. Responde 400 si alguna actividad queda fuera del
+        nuevo rango de fechas.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '400':
+          $ref: '#/components/responses/ValidationFailed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [Projects]
+      operationId: deleteProject
+      summary: Elimina un proyecto con todas sus actividades
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /projects/{projectId}/planned-value-curve:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+    get:
+      tags: [Projects]
+      operationId: getPlannedValueCurve
+      summary: Devuelve la curva de PV planificado, un punto por día
+      description: |
+        Va del inicio al fin del proyecto. Depende solo del BAC y de las fechas de las
+        actividades: no usa el avance, el costo ni la fecha de hoy. Sin actividades,
+        `points` es una lista vacía.
+      responses:
+        '200':
+          description: Curva de PV planificado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlannedValueCurve'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /projects/{projectId}/activities:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+    post:
+      tags: [Activities]
+      operationId: createActivity
+      summary: Crea una actividad dentro de un proyecto
+      description: |
+        Genera el primer registro de avance de la actividad. El BAC y las fechas son su
+        línea base: ningún endpoint los cambia después.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivityInput'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '400':
+          $ref: '#/components/responses/ValidationFailed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /projects/{projectId}/activities/{activityId}:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+      - $ref: '#/components/parameters/ActivityId'
+    patch:
+      tags: [Activities]
+      operationId: renameActivity
+      summary: Cambia el nombre de una actividad
+      description: Solo acepta `name`. Cualquier otro campo responde 400.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivityRenameInput'
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '400':
+          $ref: '#/components/responses/ValidationFailed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [Activities]
+      operationId: deleteActivity
+      summary: Elimina una actividad con su historial de avances
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /projects/{projectId}/activities/{activityId}/progress-updates:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+      - $ref: '#/components/parameters/ActivityId'
+    post:
+      tags: [Progress updates]
+      operationId: addProgressUpdate
+      summary: Registra un nuevo avance de una actividad
+      description: |
+        Agrega un registro con la fecha actual. No sobrescribe el anterior. Es la única
+        operación que cambia la fecha de última actualización de la actividad.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressInput'
+      responses:
+        '201':
+          $ref: '#/components/responses/Created'
+        '400':
+          $ref: '#/components/responses/ValidationFailed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /projects/{projectId}/activities/{activityId}/progress-updates/{updateId}:
+    parameters:
+      - $ref: '#/components/parameters/ProjectId'
+      - $ref: '#/components/parameters/ActivityId'
+      - name: updateId
+        in: path
+        required: true
+        description: Identificador del registro de avance. Es `lastProgressUpdateId` en el detalle del proyecto.
+        schema:
+          $ref: '#/components/schemas/Id'
+    put:
+      tags: [Progress updates]
+      operationId: correctProgressUpdate
+      summary: Corrige el último avance registrado
+      description: |
+        Reemplaza los valores del registro y conserva su fecha. Solo se puede corregir
+        el último registro de la actividad.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressInput'
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '400':
+          $ref: '#/components/responses/ValidationFailed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: El registro existe pero no es el último de la actividad.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                statusCode: 409
+                message: Only the latest progress update can be corrected
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  parameters:
+    ProjectId:
+      name: projectId
+      in: path
+      required: true
+      description: Identificador del proyecto.
+      schema:
+        $ref: '#/components/schemas/Id'
+    ActivityId:
+      name: activityId
+      in: path
+      required: true
+      description: Identificador de la actividad.
+      schema:
+        $ref: '#/components/schemas/Id'
+
+  responses:
+    Created:
+      description: Creado. Devuelve el identificador del recurso nuevo.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreatedId'
+    NoContent:
+      description: Hecho. Sin cuerpo.
+    ValidationFailed:
+      description: Datos inválidos. `errors` trae una entrada por cada campo inválido.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+          example:
+            statusCode: 400
+            message: Validation failed
+            errors:
+              - field: name
+                message: name should not be empty
+              - field: endDate
+                message: endDate must be after startDate
+    NotFound:
+      description: El recurso no existe o el identificador tiene un formato inválido.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            statusCode: 404
+            message: Project not found
+    InternalError:
+      description: Fallo inesperado del servidor.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            statusCode: 500
+            message: Internal server error
+
+  schemas:
+    Id:
+      type: string
+      description: Identificador generado por el servidor.
+      example: 665f1c2e9b1d4a0012ab34cd
+    DateOnly:
+      type: string
+      format: date
+      description: Fecha sin hora, con formato AAAA-MM-DD.
+      example: '2026-11-01'
+
+    CreatedId:
+      type: object
+      required: [id]
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+
+    Error:
+      type: object
+      required: [statusCode, message]
+      properties:
+        statusCode:
+          type: integer
+          example: 404
+        message:
+          type: string
+          example: Project not found
+    ValidationError:
+      type: object
+      required: [statusCode, message, errors]
+      properties:
+        statusCode:
+          type: integer
+          example: 400
+        message:
+          type: string
+          example: Validation failed
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field:
+                type: string
+                description: Nombre del campo del cuerpo que no es válido.
+                example: endDate
+              message:
+                type: string
+                example: endDate must be after startDate
+
+    ProjectInput:
+      type: object
+      required: [name, startDate, endDate]
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          example: Portal de clientes
+        startDate:
+          $ref: '#/components/schemas/DateOnly'
+        endDate:
+          allOf:
+            - $ref: '#/components/schemas/DateOnly'
+          description: Posterior a `startDate`.
+          example: '2027-01-30'
+
+    ActivityInput:
+      type: object
+      required: [name, bac, startDate, endDate, percentComplete, actualCost]
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          example: API de proyectos
+        bac:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          description: Presupuesto de la actividad. Mayor que 0. No se puede cambiar después.
+          example: 10000
+        startDate:
+          allOf:
+            - $ref: '#/components/schemas/DateOnly'
+          description: Dentro del rango del proyecto. No se puede cambiar después.
+          example: '2026-11-16'
+        endDate:
+          allOf:
+            - $ref: '#/components/schemas/DateOnly'
+          description: Posterior a `startDate` y dentro del rango del proyecto. No se puede cambiar después.
+          example: '2027-01-15'
+        percentComplete:
+          $ref: '#/components/schemas/PercentComplete'
+        actualCost:
+          $ref: '#/components/schemas/ActualCost'
+
+    ActivityRenameInput:
+      type: object
+      required: [name]
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          example: API de proyectos y actividades
+
+    ProgressInput:
+      type: object
+      required: [percentComplete, actualCost]
+      additionalProperties: false
+      properties:
+        percentComplete:
+          $ref: '#/components/schemas/PercentComplete'
+        actualCost:
+          $ref: '#/components/schemas/ActualCost'
+
+    PercentComplete:
+      type: number
+      minimum: 0
+      maximum: 100
+      description: Avance real, de 0 a 100.
+      example: 40
+    ActualCost:
+      type: number
+      minimum: 0
+      description: Costo real acumulado (AC). No puede ser negativo.
+      example: 6000
+
+    CostStatus:
+      type: string
+      enum: [UNDER_BUDGET, ON_BUDGET, OVER_BUDGET, NOT_AVAILABLE]
+      description: |
+        Interpretación del CPI. Mayor que 1: `UNDER_BUDGET`. Igual a 1: `ON_BUDGET`.
+        Menor que 1: `OVER_BUDGET`. `null`: `NOT_AVAILABLE`.
+    ScheduleStatus:
+      type: string
+      enum: [AHEAD, ON_SCHEDULE, BEHIND, NOT_AVAILABLE]
+      description: |
+        Interpretación del SPI. Mayor que 1: `AHEAD`. Igual a 1: `ON_SCHEDULE`.
+        Menor que 1: `BEHIND`. `null`: `NOT_AVAILABLE`.
+    Status:
+      type: object
+      required: [cost, schedule]
+      properties:
+        cost:
+          $ref: '#/components/schemas/CostStatus'
+        schedule:
+          $ref: '#/components/schemas/ScheduleStatus'
+
+    Metrics:
+      type: object
+      required: [bac, pv, ev, ac, cv, sv, cpi, spi, eac, vac]
+      properties:
+        bac:
+          type: number
+          description: Presupuesto total.
+          example: 24000
+        pv:
+          type: number
+          description: Valor planificado. % planificado × BAC.
+          example: 8600
+        ev:
+          type: number
+          description: Valor ganado. % completado × BAC.
+          example: 6000
+        ac:
+          type: number
+          description: Costo real.
+          example: 8300
+        cv:
+          type: number
+          description: Variación de costo. EV − AC.
+          example: -2300
+        sv:
+          type: number
+          description: Variación de cronograma. EV − PV.
+          example: -2600
+        cpi:
+          type: number
+          nullable: true
+          description: Índice de costo. EV / AC. `null` si AC es 0.
+          example: 0.7229
+        spi:
+          type: number
+          nullable: true
+          description: Índice de cronograma. EV / PV. `null` si PV es 0.
+          example: 0.6977
+        eac:
+          type: number
+          nullable: true
+          description: Estimación al terminar. BAC / CPI. `null` si el CPI es `null` o 0.
+          example: 33200
+        vac:
+          type: number
+          nullable: true
+          description: Variación al terminar. BAC − EAC. `null` si el EAC es `null`.
+          example: -9200
+
+    ProjectSummary:
+      type: object
+      required: [id, name, activityCount, cpi, spi, eac, status]
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          example: Portal de clientes
+        activityCount:
+          type: integer
+          minimum: 0
+          example: 4
+        cpi:
+          type: number
+          nullable: true
+          example: 0.7229
+        spi:
+          type: number
+          nullable: true
+          example: 0.6977
+        eac:
+          type: number
+          nullable: true
+          example: 33200
+        status:
+          $ref: '#/components/schemas/Status'
+
+    ProjectDetail:
+      type: object
+      required: [id, name, startDate, endDate, cutoffDate, metrics, percentOfBac, status, activities]
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          example: Portal de clientes
+        startDate:
+          $ref: '#/components/schemas/DateOnly'
+        endDate:
+          allOf:
+            - $ref: '#/components/schemas/DateOnly'
+          example: '2027-01-30'
+        cutoffDate:
+          allOf:
+            - $ref: '#/components/schemas/DateOnly'
+          description: Fecha con la que se calcularon los indicadores. Es la fecha de la consulta.
+          example: '2026-12-16'
+        metrics:
+          $ref: '#/components/schemas/Metrics'
+        percentOfBac:
+          type: object
+          description: PV, EV y AC del proyecto como porcentaje de su BAC. `null` si el BAC es 0 (proyecto sin actividades).
+          required: [pv, ev, ac]
+          properties:
+            pv:
+              type: number
+              nullable: true
+              example: 35.83
+            ev:
+              type: number
+              nullable: true
+              example: 25
+            ac:
+              type: number
+              nullable: true
+              example: 34.58
+        status:
+          $ref: '#/components/schemas/Status'
+        activities:
+          type: array
+          description: Puede estar vacía.
+          items:
+            $ref: '#/components/schemas/Activity'
+
+    Activity:
+      type: object
+      required:
+        - id
+        - name
+        - bac
+        - startDate
+        - endDate
+        - percentComplete
+        - actualCost
+        - progressUpdatedAt
+        - lastProgressUpdateId
+        - plannedPercent
+        - plannedPercentAtLastUpdate
+        - daysSinceProgressUpdate
+        - isStale
+        - metrics
+        - status
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          example: API de proyectos
+        bac:
+          type: number
+          example: 10000
+        startDate:
+          allOf:
+            - $ref: '#/components/schemas/DateOnly'
+          example: '2026-11-16'
+        endDate:
+          allOf:
+            - $ref: '#/components/schemas/DateOnly'
+          example: '2027-01-15'
+        percentComplete:
+          type: number
+          description: Avance real vigente. Es el del último registro de avance.
+          example: 40
+        actualCost:
+          type: number
+          description: Costo real vigente. Es el del último registro de avance.
+          example: 6000
+        progressUpdatedAt:
+          type: string
+          format: date-time
+          description: Fecha del último registro de avance. Corregirlo no la cambia.
+          example: '2026-12-14T15:30:00.000Z'
+        lastProgressUpdateId:
+          allOf:
+            - $ref: '#/components/schemas/Id'
+          description: Identificador del último registro de avance. Se usa para corregirlo.
+          example: 665f1c2e9b1d4a0012ab34e7
+        plannedPercent:
+          type: number
+          description: "% planificado a la fecha de corte, de 0 a 100."
+          example: 50
+        plannedPercentAtLastUpdate:
+          type: number
+          description: "% planificado en la fecha del último registro de avance, de 0 a 100."
+          example: 46.67
+        daysSinceProgressUpdate:
+          type: integer
+          minimum: 0
+          description: Días completos desde el último registro de avance.
+          example: 2
+        isStale:
+          type: boolean
+          description: La actividad está en curso y lleva varios días sin actualizarse.
+          example: false
+        metrics:
+          allOf:
+            - $ref: '#/components/schemas/Metrics'
+          example:
+            bac: 10000
+            pv: 5000
+            ev: 4000
+            ac: 6000
+            cv: -2000
+            sv: -1000
+            cpi: 0.6667
+            spi: 0.8
+            eac: 15000
+            vac: -5000
+        status:
+          $ref: '#/components/schemas/Status'
+
+    PlannedValueCurve:
+      type: object
+      required: [projectId, startDate, endDate, bac, points]
+      properties:
+        projectId:
+          $ref: '#/components/schemas/Id'
+        startDate:
+          $ref: '#/components/schemas/DateOnly'
+        endDate:
+          allOf:
+            - $ref: '#/components/schemas/DateOnly'
+          example: '2027-01-30'
+        bac:
+          type: number
+          description: BAC del proyecto. Suma del BAC de sus actividades.
+          example: 24000
+        points:
+          type: array
+          description: Un punto por día, del inicio al fin del proyecto. Vacía si no hay actividades.
+          items:
+            type: object
+            required: [date, pv, percentOfBac]
+            properties:
+              date:
+                allOf:
+                  - $ref: '#/components/schemas/DateOnly'
+                example: '2026-12-16'
+              pv:
+                type: number
+                description: PV planificado acumulado en ese día.
+                example: 8600
+              percentOfBac:
+                type: number
+                description: PV de ese día como porcentaje del BAC del proyecto.
+                example: 35.83
