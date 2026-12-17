@@ -18,6 +18,10 @@ import {
 
 const DUPLICATE_KEY_ERROR_CODE = 11000;
 
+// `createdAt` comes from the schema timestamps. Two projects created in the
+// same millisecond keep the order of their ids, which also grow over time.
+const NEWEST_FIRST = { createdAt: 'desc', _id: 'desc' } as const;
+
 type ProjectModel = Model<
   ProjectSchemaClass,
   object,
@@ -39,7 +43,7 @@ export class MongooseProjectRepository implements ProjectRepository {
   ) {}
 
   async findAll(): Promise<Project[]> {
-    const documents = await this.projectModel.find();
+    const documents = await this.projectModel.find().sort(NEWEST_FIRST);
     return documents.map((document) => this.handOut(document));
   }
 

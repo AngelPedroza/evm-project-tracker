@@ -15,10 +15,12 @@ export class InMemoryProjectRepository implements ProjectRepository {
   private readonly storedProjects = new Map<string, StoredProject>();
   private readonly loadedVersions = new WeakMap<Project, number>();
 
+  // A Map keeps the order in which each id was first saved, which is the
+  // creation order: reversing it puts the most recently created first.
   findAll(): Promise<Project[]> {
-    const projects = [...this.storedProjects.values()].map((stored) =>
-      this.handOut(stored),
-    );
+    const projects = [...this.storedProjects.values()]
+      .reverse()
+      .map((stored) => this.handOut(stored));
     return Promise.resolve(projects);
   }
 

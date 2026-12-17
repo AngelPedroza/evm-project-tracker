@@ -3,7 +3,9 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { CLOCK } from './application/ports/clock.js';
 import { ID_GENERATOR } from './application/ports/id-generator.js';
 import { PROJECT_REPOSITORY } from './application/ports/project-repository.js';
+import { ListProjectsUseCase } from './application/use-cases/list-projects.use-case.js';
 import { httpProviders } from './infrastructure/http/http.providers.js';
+import { ProjectsController } from './infrastructure/http/projects.controller.js';
 import { ObjectIdGenerator } from './infrastructure/object-id.generator.js';
 import { MongooseProjectRepository } from './infrastructure/persistence/mongoose-project.repository.js';
 import {
@@ -16,8 +18,10 @@ import { SystemClock } from './infrastructure/system-clock.js';
   imports: [
     MongooseModule.forFeature([{ name: Project.name, schema: ProjectSchema }]),
   ],
+  controllers: [ProjectsController],
   providers: [
     ...httpProviders,
+    ListProjectsUseCase,
     { provide: PROJECT_REPOSITORY, useClass: MongooseProjectRepository },
     { provide: ID_GENERATOR, useClass: ObjectIdGenerator },
     { provide: CLOCK, useClass: SystemClock },
