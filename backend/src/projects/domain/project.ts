@@ -1,6 +1,15 @@
 import { Activity } from './activity.js';
 import { assertEndsAfterStart } from './date-range.js';
 import { ActivityNotFound, ActivityOutOfProjectRange } from './errors.js';
+import type { ActivityInput } from './evm/evaluate-activity.js';
+import {
+  evaluateProject,
+  type ProjectEvaluation,
+} from './evm/evaluate-project.js';
+import {
+  plannedValueCurve,
+  type PlannedValuePoint,
+} from './evm/planned-value-curve.js';
 import { ProgressUpdate } from './progress-update.js';
 
 export interface ProjectState {
@@ -88,6 +97,18 @@ export class Project {
     );
   }
 
+  evaluate(cutoff: Date): ProjectEvaluation {
+    return evaluateProject(this.activityList.map(toActivityInput), cutoff);
+  }
+
+  plannedValueCurve(): PlannedValuePoint[] {
+    return plannedValueCurve(
+      this.activityList.map(toActivityInput),
+      this.currentStartDate,
+      this.currentEndDate,
+    );
+  }
+
   private findActivity(activityId: string): Activity {
     const activity = this.activityList.find(
       (candidate) => candidate.id === activityId,
@@ -97,6 +118,22 @@ export class Project {
     }
     return activity;
   }
+}
+
+function toActivityInput(activity: Activity): ActivityInput {
+  const { currentProgress } = activity;
+
+  return {
+    id: activity.id,
+    name: activity.name,
+    bac: activity.bac,
+    startDate: activity.startDate,
+    endDate: activity.endDate,
+    percentComplete: currentProgress.percentComplete,
+    actualCost: currentProgress.actualCost,
+    lastUpdateId: currentProgress.id,
+    lastUpdatedAt: currentProgress.recordedAt,
+  };
 }
 
 function assertActivitiesInRange(
