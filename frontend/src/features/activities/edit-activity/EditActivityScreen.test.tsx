@@ -52,7 +52,7 @@ describe('EditActivityScreen', () => {
     const writes = fakeWrites();
     await renderEditActivity(writes);
 
-    await fireEvent.changeText(await screen.findByLabelText('Costo real'), '5.000');
+    await fireEvent.changeText(await screen.findByLabelText('Costo real'), '5000');
     await fireEvent.press(screen.getByRole('button', { name: 'Guardar' }));
 
     expect(writes.correctProgressUpdate).toHaveBeenCalledWith(
