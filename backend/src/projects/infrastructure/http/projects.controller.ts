@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
@@ -10,6 +11,7 @@ import {
 } from '@nestjs/common';
 import type { CreatedId } from '../../application/created-id.js';
 import { CreateProjectUseCase } from '../../application/use-cases/create-project.use-case.js';
+import { DeleteProjectUseCase } from '../../application/use-cases/delete-project.use-case.js';
 import { GetPlannedValueCurveUseCase } from '../../application/use-cases/get-planned-value-curve.use-case.js';
 import { GetProjectUseCase } from '../../application/use-cases/get-project.use-case.js';
 import { ListProjectsUseCase } from '../../application/use-cases/list-projects.use-case.js';
@@ -40,6 +42,7 @@ export class ProjectsController {
     private readonly getPlannedValueCurveUseCase: GetPlannedValueCurveUseCase,
     private readonly createProjectUseCase: CreateProjectUseCase,
     private readonly updateProjectUseCase: UpdateProjectUseCase,
+    private readonly deleteProjectUseCase: DeleteProjectUseCase,
   ) {}
 
   @Get()
@@ -70,6 +73,14 @@ export class ProjectsController {
     @Body({ schema: projectInputSchema }) input: ProjectInputBody,
   ): Promise<void> {
     return this.updateProjectUseCase.execute(projectId, input);
+  }
+
+  @Delete(':projectId')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  deleteProject(
+    @Param('projectId', projectIdPipe) projectId: string,
+  ): Promise<void> {
+    return this.deleteProjectUseCase.execute(projectId);
   }
 
   @Get(':projectId/planned-value-curve')
