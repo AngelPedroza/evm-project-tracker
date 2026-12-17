@@ -1,0 +1,63 @@
+// Debug configurations for Zed. Open the repository root in Zed and pick one in the
+// debug panel. The first one starts MongoDB itself; the others need it running:
+// `make db`.
+[
+  {
+    "label": "Backend: compilar y depurar el API",
+    "adapter": "JavaScript",
+    "type": "node",
+    "request": "launch",
+    "build": {
+      "command": "make",
+      "args": ["db", "backend-build"]
+    },
+    "cwd": "$ZED_WORKTREE_ROOT/backend",
+    "program": "$ZED_WORKTREE_ROOT/backend/dist/main.js",
+    "sourceMaps": true,
+    "outFiles": ["$ZED_WORKTREE_ROOT/backend/dist/**/*.js"],
+    "skipFiles": ["<node_internals>/**"]
+  },
+  {
+    "label": "Backend: conectarse a npm run start:debug",
+    "adapter": "JavaScript",
+    "type": "node",
+    "request": "attach",
+    "port": 9229,
+    "restart": true,
+    "cwd": "$ZED_WORKTREE_ROOT/backend",
+    "sourceMaps": true,
+    "outFiles": ["$ZED_WORKTREE_ROOT/backend/dist/**/*.js"],
+    "skipFiles": ["<node_internals>/**"]
+  },
+  {
+    "label": "Backend: depurar la prueba unitaria abierta",
+    "adapter": "JavaScript",
+    "type": "node",
+    "request": "launch",
+    "cwd": "$ZED_WORKTREE_ROOT/backend",
+    "program": "$ZED_WORKTREE_ROOT/backend/node_modules/vitest/vitest.mjs",
+    "args": ["run", "$ZED_STEM", "--no-file-parallelism", "--test-timeout=0"],
+    "autoAttachChildProcesses": true,
+    "smartStep": true,
+    "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+  },
+  {
+    "label": "Backend: depurar la prueba e2e abierta",
+    "adapter": "JavaScript",
+    "type": "node",
+    "request": "launch",
+    "cwd": "$ZED_WORKTREE_ROOT/backend",
+    "program": "$ZED_WORKTREE_ROOT/backend/node_modules/vitest/vitest.mjs",
+    "args": [
+      "run",
+      "--config",
+      "./vitest.config.e2e.ts",
+      "$ZED_STEM",
+      "--no-file-parallelism",
+      "--test-timeout=0"
+    ],
+    "autoAttachChildProcesses": true,
+    "smartStep": true,
+    "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+  }
+]

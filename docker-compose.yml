@@ -1,0 +1,42 @@
+# The whole solution: `docker compose up -d --build`. MongoDB alone, for local
+# development: `docker compose up -d mongodb`.
+services:
+  mongodb:
+    image: mongo:8
+    container_name: evm-project-tracker-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: evm_project_tracker
+    volumes:
+      - mongodb-data:/data/db
+      - ./infra/mongo-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      # The API serves docs/openapi.yaml at /api-docs: the image copies it from here.
+      additional_contexts:
+        contract: ./docs
+    container_name: evm-project-tracker-backend
+    ports:
+      - "3000:3000"
+    environment:
+      # Inside the Docker network the database answers by its service name.
+      MONGODB_URI: mongodb://mongodb:27017/evm_project_tracker
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:3000/projects"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mongodb-data:

@@ -1,0 +1,10 @@
+{
+  "path": ["src"],
+  "format": ["typescript", "tsx"],
+  "minTokens": 50,
+  "minLines": 5,
+  "threshold": 0,
+  "ignore": ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts"],
+  "ignorePattern": ["import[^;]+;"],
+  "reporters": ["console"]
+}
