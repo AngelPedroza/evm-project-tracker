@@ -1,7 +1,7 @@
 export const MINUS_SIGN = '−';
 
-const DECIMAL_SEPARATOR = ',';
-const THOUSANDS_SEPARATOR = '.';
+export const DECIMAL_SEPARATOR = ',';
+export const THOUSANDS_SEPARATOR = '.';
 const THOUSANDS_GROUP = /\B(?=(\d{3})+(?!\d))/g;
 
 /** Rounds for display only and writes the number the way the UI does: `1.234,56`. */

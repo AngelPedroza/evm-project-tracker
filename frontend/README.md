@@ -70,6 +70,13 @@ Las pruebas van junto al archivo que prueban, con el sufijo `.test.ts` o `.test.
 |---|---|
 | Navegación | `expo-router` |
 | Gráficas | `react-native-gifted-charts`, con `react-native-svg` |
+| Calendario de los campos de fecha | `react-native-calendars` |
 | Pruebas | `jest-expo`, `jest` y `@testing-library/react-native` |
 
 La versión de `react-dom` está fijada en `overrides` de `package.json` para que coincida con la de `react`: Expo Router la trae de forma indirecta.
+
+## Calendario
+
+`react-native-calendars` solo dibuja la cuadrícula de días del calendario común (`src/shared/forms/CalendarDialog.tsx`). Cada día lo pinta `CalendarDay`. Lo demás es propio: el encabezado con la fecha elegida, las flechas, la lista de meses, la leyenda y los botones "Cancelar" y "Aceptar". Los nombres en español se configuran una sola vez en `src/shared/forms/calendarLocale.ts`.
+
+Las fechas viajan como texto `AAAA-MM-DD`, igual que en el API. `DateField` nunca entrega un `Date` al formulario.
