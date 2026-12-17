@@ -4,6 +4,7 @@ import { CLOCK } from './application/ports/clock.js';
 import { ID_GENERATOR } from './application/ports/id-generator.js';
 import { PROJECT_REPOSITORY } from './application/ports/project-repository.js';
 import { AddProgressUpdateUseCase } from './application/use-cases/add-progress-update.use-case.js';
+import { CorrectProgressUpdateUseCase } from './application/use-cases/correct-progress-update.use-case.js';
 import { CreateActivityUseCase } from './application/use-cases/create-activity.use-case.js';
 import { CreateProjectUseCase } from './application/use-cases/create-project.use-case.js';
 import { DeleteActivityUseCase } from './application/use-cases/delete-activity.use-case.js';
@@ -46,6 +47,7 @@ import { SystemClock } from './infrastructure/system-clock.js';
     RenameActivityUseCase,
     DeleteActivityUseCase,
     AddProgressUpdateUseCase,
+    CorrectProgressUpdateUseCase,
     { provide: PROJECT_REPOSITORY, useClass: MongooseProjectRepository },
     { provide: ID_GENERATOR, useClass: ObjectIdGenerator },
     { provide: CLOCK, useClass: SystemClock },
