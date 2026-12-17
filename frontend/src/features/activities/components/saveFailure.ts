@@ -11,52 +11,44 @@ const NO_CONNECTION_MESSAGE = 'Sin conexión. Tus valores siguen aquí: inténta
 const PROJECT_CHANGED_MESSAGE =
   'El proyecto cambió mientras guardabas. Ya tienes los datos nuevos: inténtalo de nuevo.';
 
-/** How a form shows a write the API did not accept. */
-export type SaveFailure =
+/** What a form does with each kind of failed write. */
+export type SaveFailureView = {
   /** 400: a message under each rejected field. */
-  | { kind: 'invalidFields'; messages: FieldErrorMessages }
+  showFieldErrors: (messages: FieldErrorMessages) => void;
   /** 404: the project or the activity no longer exists. */
-  | { kind: 'notFound' }
+  showNotFound: () => void;
   /** 409: someone else saved first. The form reads the project again and the user retries. */
-  | { kind: 'projectChanged' }
-  | { kind: 'noConnection' }
-  /** Any other error, or a 400 on a field the form does not show. */
-  | { kind: 'failed' };
+  reloadProject: () => void;
+  /** Any other failure. The form keeps what the user typed. */
+  showToast: (message: string) => void;
+};
 
-function invalidFieldsOrFailed(error: ApiError): SaveFailure {
-  const messages = rejectedFieldMessages(error.errors);
-  return Object.keys(messages).length > 0
-    ? { kind: 'invalidFields', messages }
-    : { kind: 'failed' };
-}
-
-export function classifySaveError(error: ApiError): SaveFailure {
+/**
+ * Shows a write the API did not accept. `failedMessage` is the toast for an unexpected
+ * error, and for a 400 on a field the form does not show.
+ */
+export function showSaveFailure(
+  error: ApiError,
+  failedMessage: string,
+  view: SaveFailureView,
+): void {
   if (error.isNetworkError) {
-    return { kind: 'noConnection' };
+    view.showToast(NO_CONNECTION_MESSAGE);
+    return;
   }
-  switch (error.statusCode) {
-    case BAD_REQUEST_STATUS_CODE:
-      return invalidFieldsOrFailed(error);
-    case NOT_FOUND_STATUS_CODE:
-      return { kind: 'notFound' };
-    case CONFLICT_STATUS_CODE:
-      return { kind: 'projectChanged' };
-    default:
-      return { kind: 'failed' };
+  const fieldMessages = rejectedFieldMessages(error.errors);
+  if (error.statusCode === BAD_REQUEST_STATUS_CODE && Object.keys(fieldMessages).length > 0) {
+    view.showFieldErrors(fieldMessages);
+    return;
   }
-}
-
-/** The failures a form shows as a toast, keeping what the user typed. */
-type ToastFailureKind = Exclude<SaveFailure['kind'], 'invalidFields' | 'notFound'>;
-
-/** The toast text of a failure. `failedMessage` names what could not be saved. */
-export function failureToastMessage(kind: ToastFailureKind, failedMessage: string): string {
-  switch (kind) {
-    case 'projectChanged':
-      return PROJECT_CHANGED_MESSAGE;
-    case 'noConnection':
-      return NO_CONNECTION_MESSAGE;
-    default:
-      return failedMessage;
+  if (error.statusCode === NOT_FOUND_STATUS_CODE) {
+    view.showNotFound();
+    return;
   }
+  if (error.statusCode === CONFLICT_STATUS_CODE) {
+    view.reloadProject();
+    view.showToast(PROJECT_CHANGED_MESSAGE);
+    return;
+  }
+  view.showToast(failedMessage);
 }

@@ -15,8 +15,7 @@ import { FormLayout } from '../components/FormLayout';
 import { hasChanges } from '../components/hasChanges';
 import { ProjectLoadState } from '../components/ProjectLoadState';
 import { ProjectNotFoundState } from '../components/ProjectNotFoundState';
-import { classifySaveError, failureToastMessage } from '../components/saveFailure';
-import type { SaveFailure } from '../components/saveFailure';
+import { showSaveFailure } from '../components/saveFailure';
 import { TextButton } from '../components/TextButton';
 
 import { FirstActivityIntro } from './FirstActivityIntro';
@@ -99,21 +98,6 @@ export function CreateActivityScreen({
     });
   }
 
-  function showFailure(failure: SaveFailure) {
-    if (failure.kind === 'invalidFields') {
-      setErrors(failure.messages);
-      return;
-    }
-    if (failure.kind === 'notFound') {
-      setIsProjectGone(true);
-      return;
-    }
-    if (failure.kind === 'projectChanged') {
-      reload();
-    }
-    setToastMessage(failureToastMessage(failure.kind, CREATE_FAILED_MESSAGE));
-  }
-
   async function create() {
     Keyboard.dismiss();
     const reading = readActivityInput(values);
@@ -124,9 +108,14 @@ export function CreateActivityScreen({
     const result = await submit(projectId, reading.input);
     if (result.succeeded) {
       showCreatedActivity(result.data.id);
-    } else {
-      showFailure(classifySaveError(result.error));
+      return;
     }
+    showSaveFailure(result.error, CREATE_FAILED_MESSAGE, {
+      showFieldErrors: setErrors,
+      showNotFound: () => setIsProjectGone(true),
+      reloadProject: reload,
+      showToast: setToastMessage,
+    });
   }
 
   const frame = { title: SCREEN_TITLE, onClose: close, toastMessage, onToastDismiss: hideToast };
