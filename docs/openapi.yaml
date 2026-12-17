@@ -647,7 +647,6 @@ components:
         - plannedPercent
         - plannedPercentAtLastUpdate
         - daysSinceProgressUpdate
-        - isStale
         - metrics
         - status
       properties:
@@ -698,10 +697,6 @@ components:
           minimum: 0
           description: Días completos desde el último registro de avance.
           example: 2
-        isStale:
-          type: boolean
-          description: La actividad está en curso y lleva varios días sin actualizarse.
-          example: false
         metrics:
           allOf:
             - $ref: '#/components/schemas/Metrics'

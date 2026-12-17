@@ -42,6 +42,7 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 - El contrato del API se escribe primero, en `docs/openapi.yaml` (OpenAPI 3.0). Es la fuente de verdad entre backend y frontend: los dos se construyen contra ese archivo y pueden avanzar en paralelo. Si un endpoint cambia, el archivo cambia en la misma rama `feature/*`.
 - El frontend se organiza por features, divididas por vistas. La navegación usa `expo-router`. Los datos del API se leen y escriben con hooks propios, sin librería. Las gráficas usan `react-native-gifted-charts` con `react-native-svg`. Las pruebas usan `jest-expo`, `jest` y `@testing-library/react-native`. Mientras el backend no exista, el cliente del API puede devolver los ejemplos del contrato, activado por configuración. El detalle está en `.claude/rules/frontend-architecture.md`.
 - Cuando dos escrituras chocan sobre el mismo proyecto, queda la que se guardó primero. La otra no se reintenta en el servidor: el API responde 409 y el cliente vuelve a leer el proyecto y reenvía el cambio. Se prefiere la consistencia sobre la disponibilidad.
+- No se marca ninguna actividad como desactualizada: esa función no entra en esta entrega. El API devuelve los días desde el último avance solo como dato informativo, sin umbral ni marca.
 - La lista de proyectos no se pagina en esta entrega. La paginación se plantea después, si queda tiempo.
 
 ### Decisiones pendientes
@@ -49,7 +50,6 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 Estas decisiones aún no están tomadas. No las asumas ni las resuelvas por tu cuenta; pregunta al usuario.
 
 - Cuáles de los puntos valorados se implementan.
-- Cuántos días sin actualizar hacen que una actividad en curso se marque como desactualizada. El diseño usa 5 días solo como ejemplo.
 
 No agregues ninguna dependencia que no esté aprobada por el usuario. Cuando una decisión se tome, se registra en este archivo.
 
@@ -109,7 +109,7 @@ El resumen de un proyecto se mide en pantallas: con cualquiera de sus tres vista
 ## Pantalla de actividades
 
 - La pestaña "Actividades" de un proyecto muestra un selector de actividades y, debajo, el detalle de la actividad elegida en la misma pantalla. No hay una pantalla de detalle aparte ni una lista de tarjetas.
-- El selector ordena primero las actividades con problemas y, entre ellas, la que lleva más tiempo sin actualizarse. Las actividades en curso que llevan varios días sin actualizarse llevan una marca con los días.
+- El selector ordena primero las actividades con problemas y, entre ellas, la que lleva más tiempo sin actualizarse.
 - Un botón fijo "Todas" abre la lista completa, con el estado y la antigüedad de cada actividad. "Nueva actividad" está en esa lista.
 - El detalle muestra presupuesto, gastado, completado, la fecha de la última actualización y cuánto avanzó el plan desde entonces, además de los indicadores. Ese avance del plan se calcula con la fecha del último registro de avance.
 - La pestaña es una sola pantalla de teléfono (390 × 844), sin scroll. Los botones "Actualizar avance" y "Editar" van fijos en la parte inferior: no se mueven según el contenido de la actividad.
@@ -149,7 +149,7 @@ El enunciado exige cero code smells.
 - Las escrituras no devuelven indicadores: responden 201 con el `id` o 204 sin cuerpo. Los indicadores se leen con `GET /projects` y `GET /projects/:id`.
 - `GET /projects` devuelve un resumen por proyecto, solo con lo que usan la tarjeta de la lista y los filtros: `id`, nombre, número de actividades, CPI, SPI, EAC y la interpretación. Las demás métricas solo vienen en el detalle.
 - La curva de PV planificado tiene su propio endpoint, `GET /projects/:id/planned-value-curve`: un punto por día, del inicio al fin del proyecto. Depende solo del BAC y de las fechas, no del avance ni de la fecha de hoy. Los valores de hoy vienen en `GET /projects/:id`.
-- `GET /projects/:id` devuelve también lo que las vistas muestran y el frontend no calcula: PV, EV y AC como porcentaje del BAC, el % planificado en la fecha de la última actualización de cada actividad, y los días sin actualizar con su marca de desactualizada.
+- `GET /projects/:id` devuelve también lo que las vistas muestran y el frontend no calcula: PV, EV y AC como porcentaje del BAC, el % planificado en la fecha de la última actualización de cada actividad y los días sin actualizar.
 - Los errores tienen un cuerpo único: `statusCode` y `message`. Los 400 añaden `errors`, una lista con `field` y `message` por cada campo inválido. Un identificador que no existe o con formato inválido responde 404.
 - El API no redondea para mostrar: el formato de los números lo da el frontend.
 - Si se implementa OpenAPI, queda accesible localmente en `/api-docs` o `/swagger-ui`, y cada endpoint documenta descripción, esquemas de request y response, y códigos de error.
