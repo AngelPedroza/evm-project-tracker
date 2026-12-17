@@ -21,12 +21,13 @@ Obligatorio según el enunciado. No se sustituye ninguna pieza.
 | Frontend | React Native |
 | API | REST, con enfoque de microservicios |
 
-Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, Docker, pipeline CI/CD en Azure DevOps o Jenkins con secretos en Vault, y Jira.
+Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, pipeline CI/CD en Azure DevOps o Jenkins con secretos en Vault, y Jira. Docker ya se decidió: se incluye.
 
 ### Decisiones tomadas
 
 - El frontend es una app móvil y se diseña mobile first: las pantallas se piensan para teléfono. El soporte de otros dispositivos se revisa después y no condiciona el diseño.
-- El repositorio se separa en dos carpetas: `frontend` y `backend`. La infraestructura local usa un archivo de Docker Compose que levanta MongoDB.
+- El repositorio se separa en dos carpetas: `frontend` y `backend`. El `docker-compose.yml` de la raíz levanta MongoDB y el backend.
+- La solución corre en contenedores Docker: `docker compose up -d --build` (o `make up`) levanta MongoDB y el backend, cada uno en su contenedor. Se comunican por la red de Docker: el backend llega a la base por el nombre del servicio, `mongodb`. La app móvil no va en un contenedor: es el cliente, corre en el teléfono o en el emulador y en producción se instala como APK. En desarrollo, `make db` levanta solo MongoDB y el backend corre en la máquina.
 - Las tareas se organizan en Jira, en el proyecto "Project Tracker" (clave `KAN`), con una épica por área de trabajo.
 - Los indicadores EVM se calculan en un único lugar: el backend. El frontend no implementa ninguna fórmula EVM: muestra lo que devuelve el API. Por eso los formularios no muestran indicadores antes de guardar: al crear una actividad no aparece el avance planificado, y al actualizar o corregir el avance no aparece cómo quedarán los indicadores.
 - Proyecto y actividades forman un solo agregado: el proyecto es la raíz y las actividades son entidades dentro de él. Viven en el mismo microservicio y en el mismo contexto. No existe una actividad sin proyecto; sí puede existir un proyecto sin actividades.

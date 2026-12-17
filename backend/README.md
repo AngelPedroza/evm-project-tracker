@@ -32,7 +32,7 @@ Se leen del archivo `.env` y se validan al arrancar. Si falta `MONGODB_URI` o no
 MongoDB tiene que estar corriendo. Desde la raíz del repositorio:
 
 ```bash
-docker compose up -d
+docker compose up -d mongodb
 ```
 
 Luego, desde `backend`:

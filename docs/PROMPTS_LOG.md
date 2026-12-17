@@ -3957,3 +3957,23 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 explicame ahora si expo que es y como se relaciona con react native, deja un makefile en el root que me permita levantar todo con esos comandos facilmente, po rejemplo, para iniciar el frontend debo iniciar el emulador, eso seria el comando para local, pero para produccion no, y ambos srvicios deben ejecutarse en contenedores de docker que se comuniquen entre ellos como ultimo entregable
 ~~~~
+
+## Prompt 183 — 2026-12-17 08:07:51 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+lo que pasa es que halamos de una arquitetcura por microservicios, el frontend claro es la app mobil y el backend le sirve la informacion, pero en los rquerimientos dice que debe vivir en un contenedor de docker
+
+"
+
+<pasted_content id="6f75">
+Para esta prueba el stack es obligatorio: Node.js con NestJS y TypeScript (o C#) en el
+backend, MongoDB como base de datos y React Native en el frontend. El API debe ser
+REST y diseñarse con un enfoque de microservicios. Valoramos que la solución corra en
+contenedores Docker, que tenga un pipeline CI/CD en Azure DevOps o Jenkins con los
+secretos gestionados en Vault, y que organices tus tareas en Jira
+</pasted_content id="6f75">
+
+"
+~~~~
