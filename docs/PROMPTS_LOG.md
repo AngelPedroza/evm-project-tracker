@@ -1094,3 +1094,19 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 Los tests no deseo que se creen muchos por el momento, solo los minimos
 ~~~~
+
+## Prompt 96 — 2026-12-16 20:19:13 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Listo actualicemso Jira, agrega la tarea del backend de dejar documentado con un endpoint de docs como indican los requerimientos
+~~~~
+
+## Prompt 97 — 2026-12-16 20:20:42 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Agrega estas reglas de arquitectura y como queremos que se vea el backend en una regla especifica para claude, cuando se este ejecutando tareas de backend respete esas reglas, lo mismo para la arqitectura planeada para el frontend, en el frontend agregal ala regla de que se verifica usando el artifact
+~~~~
