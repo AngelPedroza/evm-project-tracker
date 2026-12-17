@@ -8,7 +8,7 @@ import {
 } from './evm/evaluate-project.js';
 import {
   plannedValueCurve,
-  type PlannedValuePoint,
+  type PlannedValueCurve,
 } from './evm/planned-value-curve.js';
 import { ProgressUpdate } from './progress-update.js';
 
@@ -101,7 +101,7 @@ export class Project {
     return evaluateProject(this.activityList.map(toActivityInput), cutoff);
   }
 
-  plannedValueCurve(): PlannedValuePoint[] {
+  plannedValueCurve(): PlannedValueCurve {
     return plannedValueCurve(
       this.activityList.map(toActivityInput),
       this.currentStartDate,

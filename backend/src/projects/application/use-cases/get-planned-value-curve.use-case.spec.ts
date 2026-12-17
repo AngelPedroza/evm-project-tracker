@@ -24,6 +24,7 @@ describe('GetPlannedValueCurveUseCase', () => {
     const curve = await useCase.execute(PROJECT_ID);
 
     expect(curve.projectId).toBe(PROJECT_ID);
+    expect(curve.bac).toBe(10000);
     expect(curve.points).toHaveLength(DAYS_FROM_START_TO_END);
     expect(curve.points[0]).toMatchObject({ date: PROJECT_START, pv: 0 });
     expect(curve.points.at(-1)).toMatchObject({ date: PROJECT_END, pv: 10000 });

@@ -29,14 +29,19 @@ const ACTIVITIES = [
 
 describe('plannedValueCurve', () => {
   it('returns one point per day with the cumulative planned value', () => {
-    const curve = plannedValueCurve(ACTIVITIES, PROJECT_START, PROJECT_END);
-    const cutoffPoint = curve.find(
+    const { bac, points } = plannedValueCurve(
+      ACTIVITIES,
+      PROJECT_START,
+      PROJECT_END,
+    );
+    const cutoffPoint = points.find(
       (point) => point.date.getTime() === CUTOFF_TIME,
     );
-    const lastPoint = curve[curve.length - 1];
+    const lastPoint = points[points.length - 1];
 
-    expect(curve).toHaveLength(91);
-    expect(curve[0].pv).toBe(0);
+    expect(bac).toBe(24000);
+    expect(points).toHaveLength(91);
+    expect(points[0].pv).toBe(0);
     expect(cutoffPoint?.pv).toBeCloseTo(8600, DECIMALS);
     expect(cutoffPoint?.percentOfBac).toBeCloseTo(35.83, DECIMALS);
     expect(lastPoint.pv).toBeCloseTo(24000, DECIMALS);

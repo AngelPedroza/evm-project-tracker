@@ -1,15 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { PlannedValuePoint } from '../../domain/evm/planned-value-curve.js';
+import type { PlannedValueCurve } from '../../domain/evm/planned-value-curve.js';
 import {
   PROJECT_REPOSITORY,
   type ProjectRepository,
 } from '../ports/project-repository.js';
 
-export interface ProjectPlannedValueCurve {
+export interface ProjectPlannedValueCurve extends PlannedValueCurve {
   projectId: string;
   startDate: Date;
   endDate: Date;
-  points: PlannedValuePoint[];
 }
 
 @Injectable()
@@ -26,7 +25,7 @@ export class GetPlannedValueCurveUseCase {
       projectId: project.id,
       startDate: project.startDate,
       endDate: project.endDate,
-      points: project.plannedValueCurve(),
+      ...project.plannedValueCurve(),
     };
   }
 }
