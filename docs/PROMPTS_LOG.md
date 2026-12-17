@@ -4545,3 +4545,19 @@ Costo    Sobre presupuesto    Bajo presupuesto    En presupuesto
 Cronograma    Atrasado    Adelantado    Atrasado
 </pasted_content id="6f75">
 ~~~~
+
+## Prompt 216 — 2026-12-17 10:19:39 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+si detenlos y dame el comando del coverage
+~~~~
+
+## Prompt 217 — 2026-12-17 10:19:57 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+crea la rama release y mergea a main
+~~~~
