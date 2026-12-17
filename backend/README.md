@@ -1,6 +1,8 @@
 # Backend
 
-API del proyecto, construida con NestJS y TypeScript. Tiene el entorno listo: configuración, conexión a MongoDB, estructura de carpetas y pruebas. Los endpoints de proyectos, actividades e indicadores EVM se agregan en tareas posteriores.
+API del proyecto, construida con NestJS, TypeScript y MongoDB. Gestiona proyectos, actividades y registros de avance, y calcula los indicadores EVM al leer.
+
+Para levantarla junto con la app, sigue "Cómo levantar el proyecto" en el [`README.md`](../README.md) de la raíz.
 
 Las reglas del repositorio están en [`AGENTS.md`](../AGENTS.md), en la raíz.
 

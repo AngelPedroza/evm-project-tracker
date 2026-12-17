@@ -1,6 +1,8 @@
 # Frontend
 
-App móvil de EVM Project Tracker. Es un proyecto base de React Native creado con Expo y TypeScript: tiene el entorno listo (navegación, pruebas y estructura de carpetas) y una pantalla inicial vacía. Se diseña mobile first, pensando en teléfonos.
+App móvil de EVM Project Tracker, hecha con React Native, Expo y TypeScript. Lista, crea y edita proyectos y actividades, registra su avance y muestra los indicadores EVM que calcula el API. Se diseña mobile first, pensando en teléfonos.
+
+Para levantarla junto con el backend, sigue "Cómo levantar el proyecto" en el [`README.md`](../README.md) de la raíz.
 
 ## Requisitos
 

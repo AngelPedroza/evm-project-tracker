@@ -4434,3 +4434,54 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 No creo que sea necesario arreglarlos, ya igual se nos acabo el tiempo, deja en el make el comando para ver efectivamente la cobertura de los elementos de dominio
 ~~~~
+
+## Prompt 211 — 2026-12-17 09:55:19 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Vamos a escribir el AI_process con evidencia asi que te voy a dictar lo que tengo yo y tu me corriges
+
+
+
+<pasted_content id="6f75">
+Este documento es tan importante para nosotros como el código. Debe estar en el
+repositorio e incluir lo siguiente:
+● Las herramientas de IA que usaste y por qué elegiste esas.
+● Todos los prompts que enviaste, copiados textualmente y en orden cronológico —
+no los resumas ni los parafrasees.
+● Cómo aprendiste EVM: qué le preguntaste a la IA, cómo validaste que entendiste
+las fórmulas antes de implementarlas.
+● Dos decisiones donde no seguiste lo que la IA te sugirió, explicando qué propuso y
+por qué tomaste un camino diferente. Cómo verificaste que los cálculos son
+correctos — no solo que el código funciona, sino que los números tienen sentido.
+● Una decisión de arquitectura que tomaste de forma independiente.
+● Una reflexión honesta sobre qué harías diferente si repitieras el ejercicio.
+</pasted_content id="6f75">
+~~~~
+
+## Prompt 212 — 2026-12-17 10:01:53 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Bueno, para responder las preguntas, ¿por qué utilizar las herramientas de IA? Actualmente, para poder trabajar a múltiples flujos uso Orca, pero en este momento la única herramienta de inteligencia artificial, principalmente porque me ha ayudado mucho a codear y planificar, es Claude Code. He llegado a utilizar herramientas a la par con codecs y otras herramientas que puedan ayudarme en otros tipos de trabajos, pero principalmente he elegido Claude Code, para poder trabajar correctamente en código y pues siento que tiene mejor performance en este aspecto. Todos los prompts que envié están dentro del prompts logs md. Para la pregunta de cómo aprendí qué es el evm, básicamente empecé con una exploración por parte de la IA. Ya con esa exploración comprendí la idea general y fui desarrollando esta parte de dominio de qué era y cómo se hacían los cálculos y cómo llegaba desde actividades hasta proyectos. Me fui iterando con preguntas y método socrático con la inteligencia artificial. Para justamente implementarlas adecuadamente y verificarlas, lo que hice fue crear en otro chat, en otro bot, casos de ejemplo que pudieran no tener el contexto del proyecto y sí el único EVM con los cálculos y demás verificados. Y esos los ejecuté dentro de la aplicación para verificar que todos los datos realmente coincidieran, me dieran los valores correctos que pues ya había verificado previamente y calculado. Dos decisiones donde no seguía la IA. Bueno, en primer lugar no seguía la IA en decisiones principalmente en sugerencias de cómo organizar o mostrar la información. Tal vez realmente no compactaba la data y necesitaba más información de cómo fuera algo realmente óptimo para el UI. Por otro lado, tal vez la accesibilidad de los estilos no eran los correctos o los suficientemente adecuados para que cualquier persona pudiera utilizar la plataforma o estuviera utilizando estilos semejantes, que es un principio del desarrollo UX que tiene que ser lo suficientemente semejante para que la curva de aprendizaje no sea alta. Por el lado del backend, tuvo problemas en el momento de desarrollar la automicidad de las ejecuciones a guardar en base de datos. Estaba realizando diferentes pasos que podían generar problemas al momento de realizar lecturas o cambios y buenas prácticas en el uso del backend. También estuvo planteándome diferentes arquitecturas de software, pero por la parte de los requerimientos y demás, yo tomé la decisión de dejarlo solo como un servicio de frontend en backend, ambos como servicios apartes, precisamente por la forma en la que realmente está planteado el proyecto. El proyecto está hecho en DDD y arquitectura limpia, utilizando casos de uso. ¿Por qué lo realicé de esta manera? Realmente todo lo que conlleva la aplicación es el dominio. Nos estamos enfocando principalmente en realizar métricas y mostrar información que son métricas de negocio. Y los datos más pequeños, o sea los calculados, provienen de una entidad inicial que son actividades y los proyectos dependen de las actividades, que sería un agregado. Por lo tanto, DDD sentía que era el que realmente iba a mostrar la complejidad del proyecto. Si hubiera sido un poquito más simple, un CRUD sencillo, cosas de estilo, posiblemente solo una arquitectura hexagonal hubiera sido suficiente, pero debido a estas diferentes dependencias de cálculos, decidí que va a transmitirlas a través de un dominio era lo ideal. Bueno, ahí creo que ya respondí la parte de la información de la arquitectura. ¿Y qué haría diferente en este ejercicio? Bueno, en este ejercicio probablemente lo que hubiera hecho distinto es planificar un poco mejor la estructura de cómo iba a mostrar la información. Decidí dejar toda la información precalculada en la respuesta de los endpoints, y esa respuesta de los endpoints me parece que deja un contrato muy grande, bastante complejo de comprender, que posiblemente pueda dividir la responsabilidad o simplificar más ese contrato. Tal vez con un poco más de tiempo o en otro momento, lo hice por facilidad del uso de la IA. Dejé toda esa parte del cálculo como responsabilidad del backend, pero posiblemente eso generó que los contratos de los endpoints sean demasiado complejos y grandes. Entonces realmente cambiaría eso al momento de mejorar el ejercicio, simplificar esos contratos un poco más y ver qué responsabilidad realmente haría sentido que tuviera el frontend.
+~~~~
+
+## Prompt 213 — 2026-12-17 10:06:41 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+"otro chat, otro bot"  esporque uso claude code dentro de Orca. pero trabaje siempre en este chat dejando ejecucion a sub-agentes
+
+El resto de correcciones me parecen correctas pero eres muy estricto jaja
+~~~~
+
+## Prompt 214 — 2026-12-17 10:07:48 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+falta arreglar el README para que tenga el como levantar el proyecto y puede ya cerrar las tareas en Jira
+~~~~

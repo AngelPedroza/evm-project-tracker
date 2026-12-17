@@ -2,6 +2,96 @@
 
 Herramienta para registrar el avance de las actividades de un proyecto y calcular sus indicadores de Valor Ganado (Earned Value Management, EVM).
 
+## Cómo levantar el proyecto
+
+### Requisitos
+
+- Docker, en ejecución.
+- Node.js 24 y npm 11.
+- `make`.
+- Para la app: Android Studio con el SDK de Android y un emulador creado. El `Makefile` busca el SDK en `~/Library/Android/sdk`, la ruta de macOS; en otro sistema se indica con `ANDROID_HOME`. Usa el emulador `Pixel_5_API_34`; otro se elige con `make frontend AVD=<nombre>`.
+
+### Pasos
+
+Desde la raíz del repositorio:
+
+1. `make install`: instala las dependencias de backend y frontend, y crea `backend/.env` y `frontend/.env` a partir de los `.env.example`. Los valores de ejemplo sirven tal cual para correr en local con el emulador de Android.
+2. `make up`: levanta MongoDB y el API en contenedores de Docker y espera a que estén listos. El API queda en `http://localhost:3000` y su documentación en `http://localhost:3000/api-docs`.
+3. `make frontend`: arranca el emulador si no está corriendo, espera a que inicie y abre la app con Expo. Se queda en primer plano y se detiene con Ctrl+C.
+4. `make stop`: al terminar, detiene los contenedores, conservando los datos, y apaga el emulador.
+
+Para desarrollar el backend se usa `make backend` en lugar de `make up`: levanta solo MongoDB en Docker y corre el API en la máquina, que se reinicia al guardar un archivo. Los dos usan el puerto 3000, así que se usa uno u otro.
+
+### Configuración de la app
+
+La app lee dos variables de `frontend/.env`. Expo las lee al arrancar el servidor de desarrollo: después de cambiarlas hay que reiniciar `make frontend`.
+
+| Variable | Valor de ejemplo | Para qué |
+|---|---|---|
+| `EXPO_PUBLIC_API_URL` | `http://10.0.2.2:3000` | Dirección del API. `10.0.2.2` es la computadora vista desde el emulador de Android. En un teléfono físico va la dirección de la computadora en la red local. |
+| `EXPO_PUBLIC_USE_SAMPLE_DATA` | `false` | Con `true`, la app muestra los datos de ejemplo del contrato y no llama al API. |
+
+### Pruebas
+
+| Qué | Comando |
+|---|---|
+| Pruebas unitarias del backend y cobertura de la capa de dominio | `make coverage` |
+| Pruebas e2e del backend, contra MongoDB (levantado con `make db` o `make up`) | `npm --prefix backend run test:e2e` |
+| Pruebas del frontend | `npm --prefix frontend test` |
+| Linter y código repetido | `npm --prefix backend run lint` y `npm --prefix frontend run lint` |
+| Tipos, incluidas las pruebas | `npm --prefix backend run typecheck` y `npm --prefix frontend run typecheck` |
+
+El detalle de cada proyecto está en [`backend/README.md`](backend/README.md) y [`frontend/README.md`](frontend/README.md).
+
+## Comandos del Makefile
+
+El `Makefile` de la raíz reúne los comandos. `make` sin argumentos los lista.
+
+| Comando | Qué hace |
+|---|---|
+| `make install` | Instala las dependencias de backend y frontend, y crea los `.env` que falten a partir de los `.env.example`. |
+| `make backend` | Levanta MongoDB, espera a que esté listo y arranca el API en el puerto 3000. Se reinicia al guardar un archivo. |
+| `make backend-debug` | Igual, con el depurador en el puerto 9229, para conectarse desde Zed. |
+| `make coverage` | Corre las pruebas unitarias del backend y muestra la cobertura de la capa de dominio (`src/projects/domain`), archivo por archivo. Falla si alguna cifra baja del 80%. El detalle, línea por línea, queda en `backend/coverage/index.html`. |
+| `make frontend` | Arranca el emulador si no está corriendo, espera a que inicie y abre la app con Expo. |
+| `make up` | Levanta en contenedores de Docker MongoDB y el backend, construido con el código actual. Es la forma de correr la solución completa sin instalar Node. |
+| `make stop` | Detiene los contenedores, conservando los datos, y apaga el emulador. |
+
+`make backend` y `make frontend` se quedan en primer plano: corre cada uno en su propia terminal y detenlo con Ctrl+C. `make frontend` funciona con `make backend` o con `make up`.
+
+## Contenedores
+
+`docker-compose.yml` define dos servicios, cada uno en su contenedor:
+
+- `mongodb`: la base de datos.
+- `backend`: el API, construido con `backend/Dockerfile`. Llega a la base por la red de Docker, en `mongodb://mongodb:27017/evm_project_tracker`, y publica el puerto 3000. La imagen lleva una copia de `docs/openapi.yaml`, que Compose le pasa como un segundo contexto de construcción, para servir la documentación.
+
+Con el API corriendo, en contenedor o con `make backend`, la documentación está en `http://localhost:3000/api-docs` (Swagger UI). El contrato también se descarga en `/api-docs-json` y `/api-docs-yaml`.
+
+La app móvil no va en un contenedor: es el cliente del API y corre en el teléfono o en el emulador.
+
+| Acción | Comando |
+|---|---|
+| Levantar la solución completa | `docker compose up -d --build` |
+| Levantar solo MongoDB, para desarrollar | `docker compose up -d mongodb` |
+| Ver si está listo | `docker compose ps` (la columna de estado dice `healthy`) |
+| Detener y conservar los datos | `docker compose down` |
+| Detener y borrar los datos | `docker compose down -v` |
+
+- Desde la computadora, MongoDB escucha en `mongodb://localhost:27017`. La base de datos se llama `evm_project_tracker`.
+- La primera vez que arranca con el volumen vacío ejecuta `infra/mongo-init/01-create-collections.js`, que crea la colección `projects`. Es la única colección: cada proyecto es un documento con sus actividades y sus registros de avance adentro.
+- Los datos viven en el volumen `mongodb-data`, así que sobreviven a reiniciar el contenedor.
+- Es un entorno local, sin usuario ni contraseña. No sirve para producción.
+
+## Documentos del repositorio
+
+| Archivo | Contenido |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | Reglas del repositorio y decisiones tomadas. |
+| [`AI_PROCESS.md`](AI_PROCESS.md) | Cómo se usó la IA en el ejercicio. |
+| [`docs/openapi.yaml`](docs/openapi.yaml) | Contrato del API. Con el API corriendo se ve en `/api-docs`. |
+| [`docs/PROMPTS_LOG.md`](docs/PROMPTS_LOG.md) | Los prompts enviados a la IA, textuales y en orden. |
+
 ## Modelo de métricas EVM
 
 Las métricas no son independientes: cada una se calcula a partir de otras. Esta sección define ese orden, porque de él salen tanto el orden de cálculo como los casos borde.
@@ -129,47 +219,3 @@ Estos valores se rechazan al validar la entrada y no llegan al cálculo:
 - AC negativo.
 - Fecha de fin anterior o igual a la fecha de inicio, en la actividad o en el proyecto.
 - Actividad con fecha de inicio o de fin fuera del rango de fechas de su proyecto.
-
-## Ejecutar en local
-
-El `Makefile` de la raíz reúne los comandos. `make` sin argumentos los lista. Hace falta Docker en ejecución y, para el frontend, el SDK de Android con un emulador creado.
-
-| Comando | Qué hace |
-|---|---|
-| `make install` | Instala las dependencias de backend y frontend, y crea los `.env` que falten a partir de los `.env.example`. |
-| `make backend` | Levanta MongoDB, espera a que esté listo y arranca el API en el puerto 3000. Se reinicia al guardar un archivo. |
-| `make backend-debug` | Igual, con el depurador en el puerto 9229, para conectarse desde Zed. |
-| `make coverage` | Corre las pruebas unitarias del backend y muestra la cobertura de la capa de dominio (`src/projects/domain`), archivo por archivo. Falla si alguna cifra baja del 80%. El detalle, línea por línea, queda en `backend/coverage/index.html`. |
-| `make frontend` | Arranca el emulador si no está corriendo, espera a que inicie y abre la app con Expo. |
-| `make up` | Levanta en contenedores de Docker MongoDB y el backend, construido con el código actual. Es la forma de correr la solución completa sin instalar Node. |
-| `make stop` | Detiene los contenedores, conservando los datos, y apaga el emulador. |
-
-Para desarrollar se usa `make backend`; para correr la solución en contenedores, `make up`. Los dos sirven el API en el puerto 3000, así que se usa uno u otro. `make frontend` funciona con cualquiera de los dos.
-
-`make backend` y `make frontend` se quedan en primer plano: corre cada uno en su propia terminal y detenlo con Ctrl+C. El emulador por defecto es `Pixel_5_API_34`; otro se elige con `make frontend AVD=<nombre>`.
-
-En el emulador, la app llega al backend por `http://10.0.2.2:3000`: es la dirección de la computadora vista desde el emulador. Va en `EXPO_PUBLIC_API_URL`, en `frontend/.env`.
-
-## Contenedores
-
-`docker-compose.yml` define dos servicios, cada uno en su contenedor:
-
-- `mongodb`: la base de datos.
-- `backend`: el API, construido con `backend/Dockerfile`. Llega a la base por la red de Docker, en `mongodb://mongodb:27017/evm_project_tracker`, y publica el puerto 3000. La imagen lleva una copia de `docs/openapi.yaml`, que Compose le pasa como un segundo contexto de construcción, para servir la documentación.
-
-Con el API corriendo, en contenedor o con `make backend`, la documentación está en `http://localhost:3000/api-docs` (Swagger UI). El contrato también se descarga en `/api-docs-json` y `/api-docs-yaml`.
-
-La app móvil no va en un contenedor: es el cliente del API y corre en el teléfono o en el emulador.
-
-| Acción | Comando |
-|---|---|
-| Levantar la solución completa | `docker compose up -d --build` |
-| Levantar solo MongoDB, para desarrollar | `docker compose up -d mongodb` |
-| Ver si está listo | `docker compose ps` (la columna de estado dice `healthy`) |
-| Detener y conservar los datos | `docker compose down` |
-| Detener y borrar los datos | `docker compose down -v` |
-
-- Desde la computadora, MongoDB escucha en `mongodb://localhost:27017`. La base de datos se llama `evm_project_tracker`.
-- La primera vez que arranca con el volumen vacío ejecuta `infra/mongo-init/01-create-collections.js`, que crea la colección `projects`. Es la única colección: cada proyecto es un documento con sus actividades y sus registros de avance adentro.
-- Los datos viven en el volumen `mongodb-data`, así que sobreviven a reiniciar el contenedor.
-- Es un entorno local, sin usuario ni contraseña. No sirve para producción.
