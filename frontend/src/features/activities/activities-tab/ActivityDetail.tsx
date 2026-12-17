@@ -62,10 +62,10 @@ export function ActivityDetail({ activity }: ActivityDetailProps) {
         plannedPercent={activity.plannedPercent}
       />
       <ActivityProgressBars
-        plannedPercent={activity.plannedPercent}
-        percentComplete={activity.percentComplete}
+        percentOfBac={activity.percentOfBac}
         plannedValue={metrics.pv}
         earnedValue={metrics.ev}
+        actualCost={activity.actualCost}
       />
       <View style={[styles.section, styles.indexes]}>
         <IndexGauge
