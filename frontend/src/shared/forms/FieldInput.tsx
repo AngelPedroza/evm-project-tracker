@@ -11,6 +11,8 @@ type FieldInputProps = {
   onChangeText: (text: string) => void;
   isInvalid: boolean;
   keyboardType?: KeyboardTypeOptions;
+  /** Label of the button that closes a numeric keyboard, shown in a bar above it on iOS. */
+  closeKeyboardLabel?: string;
   /** What the box shows while it is not being edited. By default, the value itself. */
   formatWhenBlurred?: (text: string) => string;
 };
@@ -22,6 +24,7 @@ export function FieldInput({
   onChangeText,
   isInvalid,
   keyboardType,
+  closeKeyboardLabel,
   formatWhenBlurred,
 }: FieldInputProps) {
   const [isFocused, setIsFocused] = useState(false);
@@ -40,6 +43,7 @@ export function FieldInput({
       onFocus={() => setIsFocused(true)}
       onBlur={() => setIsFocused(false)}
       keyboardType={keyboardType}
+      inputAccessoryViewButtonLabel={closeKeyboardLabel}
       accessibilityLabel={label}
       cursorColor={colors.accent}
       selectionColor={colors.accent}

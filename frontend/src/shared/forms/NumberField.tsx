@@ -1,8 +1,11 @@
+import { decimalKeyToComma } from '@/shared/forms/decimalKeyToComma';
 import { FieldFrame } from '@/shared/forms/FieldFrame';
 import { FieldInput } from '@/shared/forms/FieldInput';
 import { formatNumberText } from '@/shared/forms/formatNumberText';
 
 const NUMBER_KEYBOARD = 'decimal-pad';
+/** The numeric keyboard of iOS has no key to close it: this adds a bar with one. */
+const CLOSE_KEYBOARD_LABEL = 'Listo';
 
 type NumberFieldProps = {
   label: string;
@@ -33,9 +36,10 @@ export function NumberField({
       <FieldInput
         label={label}
         value={value}
-        onChangeText={onChangeText}
+        onChangeText={(text) => onChangeText(decimalKeyToComma(text))}
         isInvalid={Boolean(error)}
         keyboardType={NUMBER_KEYBOARD}
+        closeKeyboardLabel={CLOSE_KEYBOARD_LABEL}
         formatWhenBlurred={(text) => formatNumberText(text, { prefix, suffix })}
       />
     </FieldFrame>
