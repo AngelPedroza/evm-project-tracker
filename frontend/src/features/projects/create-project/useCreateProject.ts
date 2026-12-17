@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
 
 import type { CreatedId, ProjectInput } from '@/shared/api/types';
 import { fieldErrorsByName } from '@/shared/forms/fieldErrors';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
+import { useToastMessage } from '@/shared/hooks/useToastMessage';
 
 import { hasFieldErrors } from '../components/apiErrorKinds';
 import { readProjectForm } from '../components/projectFormValues';
@@ -25,8 +25,7 @@ export function useCreateProject(
 ) {
   const router = useRouter();
   const creation = useApiMutation(saveProject);
-  const [failureMessage, setFailureMessage] = useState<string | null>(null);
-  const hideFailure = useCallback(() => setFailureMessage(null), []);
+  const { message: failureMessage, show: showFailure, hide: hideFailure } = useToastMessage();
 
   async function create() {
     const reading = readProjectForm(form.values);
@@ -46,7 +45,7 @@ export function useCreateProject(
       form.setErrors(fieldErrorsByName(result.error.errors));
       return;
     }
-    setFailureMessage(CREATE_FAILED_MESSAGE);
+    showFailure(CREATE_FAILED_MESSAGE);
   }
 
   return { create, isCreating: creation.isSubmitting, failureMessage, hideFailure };

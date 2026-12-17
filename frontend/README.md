@@ -47,7 +47,7 @@ npm run lint
 npx expo-doctor
 ```
 
-El primero ejecuta las pruebas con Jest. El segundo revisa los tipos de TypeScript. El tercero corre oxlint, con su configuración en `.oxlintrc.json`, y después jscpd, que falla si encuentra código repetido (configuración en `.jscpd.json`). El cuarto revisa que las dependencias y la configuración de Expo sean consistentes.
+El primero ejecuta las pruebas con Jest. El segundo revisa los tipos de TypeScript. El tercero corre oxlint, con su configuración en `.oxlintrc.json`, que falla también con advertencias, y después jscpd, que falla si encuentra código repetido (configuración en `.jscpd.json`). El cuarto revisa que las dependencias y la configuración de Expo sean consistentes.
 
 ## Estructura
 

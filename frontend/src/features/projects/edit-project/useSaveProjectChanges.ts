@@ -1,11 +1,11 @@
 import { useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
 
 import type { ApiError } from '@/shared/api/ApiError';
 import type { Id, ProjectInput } from '@/shared/api/types';
 import { fieldErrorsByName } from '@/shared/forms/fieldErrors';
 import { setNotice } from '@/shared/hooks/pendingNotice';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
+import { useToastMessage } from '@/shared/hooks/useToastMessage';
 
 import { hasFieldErrors, isConflict, isNotFound } from '../components/apiErrorKinds';
 import { readProjectForm } from '../components/projectFormValues';
@@ -38,8 +38,7 @@ export function useSaveProjectChanges({
 }: SaveProjectChangesOptions) {
   const router = useRouter();
   const saving = useApiMutation(saveProject);
-  const [failureMessage, setFailureMessage] = useState<string | null>(null);
-  const hideFailure = useCallback(() => setFailureMessage(null), []);
+  const { message: failureMessage, show: showFailure, hide: hideFailure } = useToastMessage();
 
   async function save() {
     if (!form.hasChanges) {
@@ -68,7 +67,7 @@ export function useSaveProjectChanges({
     } else if (isNotFound(error)) {
       onNotFound();
     } else {
-      setFailureMessage(SAVE_FAILED_MESSAGE);
+      showFailure(SAVE_FAILED_MESSAGE);
     }
   }
 

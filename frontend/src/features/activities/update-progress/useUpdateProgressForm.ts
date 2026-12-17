@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
 import { Keyboard } from 'react-native';
 
 import type { Activity, CreatedId, Id, ProgressInput } from '@/shared/api/types';
 import { setNotice } from '@/shared/hooks/pendingNotice';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
+import { useToastMessage } from '@/shared/hooks/useToastMessage';
 
 import { progressFieldValues } from '../components/progressFieldValues';
 import type { ProgressValues } from '../components/readProgressInput';
@@ -50,8 +50,7 @@ export function useUpdateProgressForm({
   const router = useRouter();
   const { submit, isSubmitting } = useApiMutation(addProgressUpdate);
   const fields = useFormFields(progressFieldValues(activity));
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const hideToast = useCallback(() => setToastMessage(null), []);
+  const { message: toastMessage, show: showToast, hide: hideToast } = useToastMessage();
   const goBack = () => router.back();
   const discard = useDiscardGuard(fields.isChanged, goBack);
 
@@ -72,7 +71,7 @@ export function useUpdateProgressForm({
       showFieldErrors: fields.setErrors,
       showNotFound: onActivityGone,
       reloadProject: onReloadProject,
-      showToast: setToastMessage,
+      showToast,
     });
   }
 

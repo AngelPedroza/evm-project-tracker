@@ -1,8 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { Keyboard } from 'react-native';
 
 import type { ActivityInput, CreatedId, Id } from '@/shared/api/types';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
+import { useToastMessage } from '@/shared/hooks/useToastMessage';
 
 import type { ActivityFormValues } from '../components/ActivityForm';
 import { showSaveFailure } from '../components/saveFailure';
@@ -60,10 +61,7 @@ export function useCreateActivityForm({
   const { submit, isSubmitting } = useApiMutation(createActivity);
   const fields = useFormFields(EMPTY_VALUES);
   const [isProjectGone, setIsProjectGone] = useState(false);
-  const [toastMessage, setToastMessage] = useState<string | null>(
-    isFirstActivity ? PROJECT_CREATED_MESSAGE : null,
-  );
-  const hideToast = useCallback(() => setToastMessage(null), []);
+  const toast = useToastMessage(isFirstActivity ? PROJECT_CREATED_MESSAGE : null);
 
   async function saveActivity(): Promise<SavedActivity | null> {
     Keyboard.dismiss();
@@ -80,7 +78,7 @@ export function useCreateActivityForm({
       showFieldErrors: fields.setErrors,
       showNotFound: () => setIsProjectGone(true),
       reloadProject,
-      showToast: setToastMessage,
+      showToast: toast.show,
     });
     return null;
   }
@@ -90,8 +88,8 @@ export function useCreateActivityForm({
     saveActivity,
     isSubmitting,
     isProjectGone,
-    toastMessage,
-    showToast: setToastMessage,
-    hideToast,
+    toastMessage: toast.message,
+    showToast: toast.show,
+    hideToast: toast.hide,
   };
 }

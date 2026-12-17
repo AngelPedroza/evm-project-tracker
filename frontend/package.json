@@ -36,7 +36,7 @@
     "web": "expo start --web",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint --type-aware src/ __mocks__/ && jscpd",
+    "lint": "oxlint --type-aware --deny-warnings src/ __mocks__/ && jscpd",
     "format": "prettier --write \"src/**/*.{ts,tsx}\" \"__mocks__/**/*.js\""
   },
   "private": true,

@@ -1,7 +1,6 @@
-import { useCallback, useState } from 'react';
-
 import * as activitiesApi from '@/shared/api/activitiesApi';
 import type { ActivityRenameInput, Id, ProgressInput, ProjectDetail } from '@/shared/api/types';
+import { useToastMessage } from '@/shared/hooks/useToastMessage';
 import { Toast } from '@/shared/ui/Toast';
 
 import { ActivityFormFallback } from '../components/ActivityFormFallback';
@@ -40,8 +39,7 @@ export function EditActivityScreen({
     activityId,
     fetchProject,
   );
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const hideToast = useCallback(() => setToastMessage(null), []);
+  const { message: toastMessage, show: showToast, hide: hideToast } = useToastMessage();
 
   if (activity === null) {
     return <ActivityFormFallback title={SCREEN_TITLE} projectId={projectId} {...projectLoad} />;
@@ -61,7 +59,7 @@ export function EditActivityScreen({
         deleteActivity={deleteActivity}
         onActivityGone={markActivityGone}
         onReloadProject={reloadProject}
-        onShowToast={setToastMessage}
+        onShowToast={showToast}
       />
       {toastMessage ? <Toast message={toastMessage} onDismiss={hideToast} /> : null}
     </>

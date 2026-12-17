@@ -1,4 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
+
+import { useToastMessage } from '@/shared/hooks/useToastMessage';
 
 const DELETE_FAILED_MESSAGE = 'No se pudo eliminar el proyecto. Inténtalo de nuevo.';
 
@@ -9,8 +11,7 @@ const DELETE_FAILED_MESSAGE = 'No se pudo eliminar el proyecto. Inténtalo de nu
 export function useProjectDeletion() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [failureMessage, setFailureMessage] = useState<string | null>(null);
-  const hideFailure = useCallback(() => setFailureMessage(null), []);
+  const { message: failureMessage, show: showFailure, hide: hideFailure } = useToastMessage();
 
   function askToDelete() {
     setIsMenuOpen(false);
@@ -19,7 +20,7 @@ export function useProjectDeletion() {
 
   function showDeleteFailure() {
     setIsDeleteDialogOpen(false);
-    setFailureMessage(DELETE_FAILED_MESSAGE);
+    showFailure(DELETE_FAILED_MESSAGE);
   }
 
   return {
