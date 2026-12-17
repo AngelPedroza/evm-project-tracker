@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, Model, Types } from 'mongoose';
 import { Activity, ActivitySchema } from './activity.schema.js';
 import { ProgressUpdate } from './progress-update.schema.js';
 
@@ -40,4 +40,14 @@ type ProjectDocumentOverride = {
 export type ProjectDocument = HydratedDocument<
   Project,
   ProjectDocumentOverride
+>;
+
+// The model typed with the document it loads, so every query returns a
+// ProjectDocument whose activities are a DocumentArray.
+export type ProjectModel = Model<
+  Project,
+  object,
+  object,
+  object,
+  ProjectDocument
 >;

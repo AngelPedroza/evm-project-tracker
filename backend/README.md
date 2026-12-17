@@ -80,14 +80,15 @@ Las pruebas e2e están en `test/e2e`, en archivos `*.e2e-spec.ts`, y también re
 
 Las dos primeras usan el puerto del API (3000): si ya hay otro backend corriendo, detenlo antes.
 
-## Lint y formato
+## Lint, tipos y formato
 
 ```bash
 npm run lint
+npm run typecheck
 npm run format
 ```
 
-El linter es oxlint y su configuración está en `.oxlintrc.json`. El formato lo aplica Prettier con la configuración de `.prettierrc`.
+El linter es oxlint y su configuración está en `.oxlintrc.json`. `npm run typecheck` revisa los tipos de `src` y de `test` con `tsc --noEmit`: hace falta porque `nest build` no compila las pruebas y Vitest las ejecuta sin revisar sus tipos. El formato lo aplica Prettier con la configuración de `.prettierrc`.
 
 ## Compilar
 

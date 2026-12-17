@@ -136,7 +136,7 @@ El enunciado exige cero code smells.
 - Una función hace una sola cosa. Si hace más, se divide.
 - Si un bloque de lógica aparece más de dos veces, se abstrae.
 - El código, los identificadores y los mensajes de commit van en inglés. La documentación del repositorio va en español.
-- Si el proyecto tiene linter configurado, el código pasa el linter sin advertencias antes de darse por terminado.
+- Si el proyecto tiene linter configurado, el código pasa el linter sin advertencias antes de darse por terminado. También pasa la revisión de tipos (`npm run typecheck`), que en los dos proyectos incluye las pruebas.
 
 ## Pruebas
 

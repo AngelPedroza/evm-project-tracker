@@ -1,11 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import {
-  Error as MongooseError,
-  isObjectIdOrHexString,
-  Model,
-  mongo,
-} from 'mongoose';
+import { Error as MongooseError, isObjectIdOrHexString, mongo } from 'mongoose';
 import { ConcurrencyConflict } from '../../application/errors.js';
 import type { ProjectRepository } from '../../application/ports/project-repository.js';
 import { ProjectNotFound } from '../../domain/errors.js';
@@ -14,6 +9,7 @@ import { toDomain, toPersistence } from './project.mapper.js';
 import {
   Project as ProjectSchemaClass,
   type ProjectDocument,
+  type ProjectModel,
 } from './schemas/project.schema.js';
 
 const DUPLICATE_KEY_ERROR_CODE = 11000;
@@ -21,14 +17,6 @@ const DUPLICATE_KEY_ERROR_CODE = 11000;
 // `createdAt` comes from the schema timestamps. Two projects created in the
 // same millisecond keep the order of their ids, which also grow over time.
 const NEWEST_FIRST = { createdAt: 'desc', _id: 'desc' } as const;
-
-type ProjectModel = Model<
-  ProjectSchemaClass,
-  object,
-  object,
-  object,
-  ProjectDocument
->;
 
 // Each aggregate handed out remembers the document it was loaded from. Saving
 // writes the aggregate back through that document, so Mongoose only updates
