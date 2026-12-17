@@ -20,6 +20,8 @@ type FieldInputProps = {
   formatWhenBlurred?: (text: string) => string;
   /** Shown at the left inside the box at all times, for example the currency `USD`. */
   leadingText?: string;
+  /** Selects the whole value when the box gets focus, so what the user types replaces it. */
+  selectTextOnFocus?: boolean;
 };
 
 /** The text box of `TextField` and `NumberField`. */
@@ -32,6 +34,7 @@ export function FieldInput({
   closeKeyboardLabel,
   formatWhenBlurred,
   leadingText,
+  selectTextOnFocus,
 }: FieldInputProps) {
   const [isFocused, setIsFocused] = useState(false);
   const shownValue = !isFocused && formatWhenBlurred ? formatWhenBlurred(value) : value;
@@ -60,6 +63,7 @@ export function FieldInput({
         inputAccessoryViewButtonLabel={closeKeyboardLabel}
         accessibilityLabel={label}
         accessibilityHint={leadingText ? `En ${leadingText}` : undefined}
+        selectTextOnFocus={selectTextOnFocus}
         cursorColor={colors.accent}
         selectionColor={colors.accent}
       />
