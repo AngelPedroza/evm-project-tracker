@@ -107,6 +107,8 @@ paths:
           $ref: '#/components/responses/ValidationFailed'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalError'
     delete:
@@ -167,6 +169,8 @@ paths:
           $ref: '#/components/responses/ValidationFailed'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -192,6 +196,8 @@ paths:
           $ref: '#/components/responses/ValidationFailed'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalError'
     delete:
@@ -203,6 +209,8 @@ paths:
           $ref: '#/components/responses/NoContent'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -230,6 +238,8 @@ paths:
           $ref: '#/components/responses/ValidationFailed'
         '404':
           $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '500':
           $ref: '#/components/responses/InternalError'
 
@@ -264,7 +274,7 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
-          description: El registro existe pero no es el último de la actividad.
+          description: El registro existe pero no es el último de la actividad, o el proyecto cambió mientras se procesaba la petición.
           content:
             application/json:
               schema:
@@ -324,6 +334,18 @@ components:
           example:
             statusCode: 404
             message: Project not found
+    Conflict:
+      description: >-
+        El proyecto cambió mientras se procesaba la petición. El cambio no se
+        guardó y el servidor no lo reintenta: el cliente vuelve a leer el
+        proyecto y envía el cambio de nuevo.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            statusCode: 409
+            message: The project was changed by another request. Reload it and try again
     InternalError:
       description: Fallo inesperado del servidor.
       content:

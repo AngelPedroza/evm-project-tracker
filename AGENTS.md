@@ -41,13 +41,13 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 - El backend sigue DDD y arquitectura hexagonal, con un caso de uso por endpoint. El detalle está en `.claude/rules/backend-architecture.md`.
 - El contrato del API se escribe primero, en `docs/openapi.yaml` (OpenAPI 3.0). Es la fuente de verdad entre backend y frontend: los dos se construyen contra ese archivo y pueden avanzar en paralelo. Si un endpoint cambia, el archivo cambia en la misma rama `feature/*`.
 - El frontend se organiza por features, divididas por vistas. La navegación usa `expo-router`. Los datos del API se leen y escriben con hooks propios, sin librería. Las gráficas usan `react-native-gifted-charts` con `react-native-svg`. Las pruebas usan `jest-expo`, `jest` y `@testing-library/react-native`. Mientras el backend no exista, el cliente del API puede devolver los ejemplos del contrato, activado por configuración. El detalle está en `.claude/rules/frontend-architecture.md`.
+- Cuando dos escrituras chocan sobre el mismo proyecto, queda la que se guardó primero. La otra no se reintenta en el servidor: el API responde 409 y el cliente vuelve a leer el proyecto y reenvía el cambio. Se prefiere la consistencia sobre la disponibilidad.
 - La lista de proyectos no se pagina en esta entrega. La paginación se plantea después, si queda tiempo.
 
 ### Decisiones pendientes
 
 Estas decisiones aún no están tomadas. No las asumas ni las resuelvas por tu cuenta; pregunta al usuario.
 
-- Qué responde el API cuando una escritura agota sus reintentos por conflicto de versión, y cuántos reintentos hace.
 - Cuáles de los puntos valorados se implementan.
 - Cuántos días sin actualizar hacen que una actividad en curso se marque como desactualizada. El diseño usa 5 días solo como ejemplo.
 
