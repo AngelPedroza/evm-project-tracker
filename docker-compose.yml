@@ -1,0 +1,20 @@
+# Local infrastructure. Start it with `docker compose up -d`.
+services:
+  mongodb:
+    image: mongo:8
+    container_name: evm-project-tracker-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: evm_project_tracker
+    volumes:
+      - mongodb-data:/data/db
+      - ./infra/mongo-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mongodb-data:
