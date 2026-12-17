@@ -41,7 +41,7 @@ Luego, desde `backend`:
 npm run start:dev
 ```
 
-El servidor se reinicia solo cuando cambia un archivo. La documentación del API queda en `http://localhost:3000/api-docs`: es Swagger UI sobre el contrato `docs/openapi.yaml`, tal como está escrito.
+El servidor se reinicia solo cuando cambia un archivo. Si MongoDB no responde al arrancar, el backend registra el error (`Unable to connect to the database`) y termina en unos 5 segundos con código 1, en vez de quedarse vivo sin abrir el puerto. La documentación del API queda en `http://localhost:3000/api-docs`: es Swagger UI sobre el contrato `docs/openapi.yaml`, tal como está escrito.
 
 ## Pruebas unitarias
 
@@ -65,11 +65,11 @@ Las pruebas e2e están en la carpeta `test`, en archivos `*.e2e-spec.ts`. Levant
 
 ## Depurar con Zed
 
-`.zed/debug.json`, en la raíz del repositorio, trae cuatro configuraciones. Abre la raíz del repositorio en Zed, abre el panel de depuración y elige una. MongoDB tiene que estar corriendo (`docker compose up -d`).
+`.zed/debug.json`, en la raíz del repositorio, trae cuatro configuraciones. Abre la raíz del repositorio en Zed, abre el panel de depuración y elige una. La primera levanta MongoDB por su cuenta; las demás lo necesitan corriendo (`make db`).
 
 | Configuración | Qué hace |
 |---|---|
-| Backend: compilar y depurar el API | Compila con `npm run build` y arranca `dist/main.js` con el depurador. Los puntos de interrupción se ponen en los `.ts` de `src`. |
+| Backend: compilar y depurar el API | Levanta MongoDB (`make db`), compila (`make backend-build`) y arranca `dist/main.js` con el depurador. Los puntos de interrupción se ponen en los `.ts` de `src`. |
 | Backend: conectarse a npm run start:debug | Se conecta al puerto 9229 de un `npm run start:debug` que ya esté corriendo, y se vuelve a conectar cada vez que el servidor se reinicia. |
 | Backend: depurar la prueba unitaria abierta | Corre con Vitest solo el archivo `*.spec.ts` que tienes abierto. |
 | Backend: depurar la prueba e2e abierta | Igual, con el archivo `*.e2e-spec.ts` abierto y la configuración de e2e. |

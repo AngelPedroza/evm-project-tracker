@@ -9,7 +9,7 @@ ADB := $(ANDROID_HOME)/platform-tools/adb
 AVD ?= Pixel_5_API_34
 
 .DEFAULT_GOAL := help
-.PHONY: help install db backend backend-debug emulator frontend up stop
+.PHONY: help install db backend backend-build backend-debug emulator frontend up stop
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-14s %s\n", $$1, $$2}'
@@ -25,6 +25,9 @@ db: ## Start MongoDB and wait until it is ready
 
 backend: db ## Start the API on port 3000; it restarts when a file changes
 	npm --prefix backend run start:dev
+
+backend-build: ## Compile the API into backend/dist
+	npm --prefix backend run build
 
 backend-debug: db ## Same as backend, with the debugger on port 9229 for Zed
 	npm --prefix backend run start:debug
