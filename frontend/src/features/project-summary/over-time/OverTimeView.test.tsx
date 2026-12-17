@@ -54,9 +54,8 @@ describe('OverTimeView', () => {
   });
 
   it('shows an error with a retry inside the view when the curve cannot be read', async () => {
-    const fetchCurve = jest.fn(
-      (): Promise<PlannedValueCurve> =>
-        Promise.reject(new ApiError(NO_RESPONSE_STATUS_CODE, 'Could not reach the server')),
+    const fetchCurve = jest.fn((): Promise<PlannedValueCurve> =>
+      Promise.reject(new ApiError(NO_RESPONSE_STATUS_CODE, 'Could not reach the server')),
     );
     await renderViewReadingWith(fetchCurve);
 

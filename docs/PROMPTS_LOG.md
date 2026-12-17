@@ -3860,3 +3860,35 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 Veo que te faltan varias tareas del frontend, eso es correcto?
 ~~~~
+
+## Prompt 171 — 2026-12-17 07:29:37 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+creo que cometi un error, estamos usando oxlint y te dije que pusieras biome en el frontend, creo que lo mas coherente seria poner oxlint en todo. Tu que opinas
+~~~~
+
+## Prompt 172 — 2026-12-17 07:30:35 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+si, cambia a oxlint con prettier a 100 columnas
+~~~~
+
+## Prompt 173 — 2026-12-17 07:31:01 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Solo habria que instalar el plugin para react native
+~~~~
+
+## Prompt 174 — 2026-12-17 07:31:06 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+npm install -D oxlint oxlint-plugin-react-native
+~~~~

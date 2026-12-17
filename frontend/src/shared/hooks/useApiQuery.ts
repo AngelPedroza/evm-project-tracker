@@ -28,11 +28,12 @@ export function useApiQuery<TArgs extends readonly unknown[], TData>(
   });
   const [reloadCount, setReloadCount] = useState(0);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the arguments are listed one by one, so a new array with the same values does not read again, and reloadCount is the trigger of reload().
   useEffect(() => {
     let isLatestRead = true;
+    // oxlint-disable-next-line react/set-state-in-effect -- a new read starts here, so the loading state starts with it.
     setState((previous) => ({ ...previous, isLoading: true, error: null }));
 
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- the arguments are in the list one by one, below.
     apiFunction(...args)
       .then((data) => {
         if (isLatestRead) {
@@ -48,6 +49,9 @@ export function useApiQuery<TArgs extends readonly unknown[], TData>(
     return () => {
       isLatestRead = false;
     };
+    // The arguments are listed one by one, so a new array with the same values does not read again.
+    // reloadCount is not read inside: changing it is how reload() asks for a new read.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- the spread cannot be checked statically.
   }, [apiFunction, reloadCount, ...args]);
 
   const reload = useCallback(() => setReloadCount((count) => count + 1), []);
