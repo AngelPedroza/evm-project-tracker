@@ -1,23 +1,18 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { colors } from '@/shared/theme/colors';
-import { MIN_TOUCH_TARGET, radius, spacing } from '@/shared/theme/spacing';
+import { radius, spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
+
+import type { GroupOption, OptionGroupAppearance } from '../components/OptionGroup';
+import { OPTION_MIN_HEIGHT, OptionGroup } from '../components/OptionGroup';
 
 const SWITCHER_LABEL = 'Columnas de la tabla';
 
-const SEGMENT_MIN_HEIGHT = 32;
 const SEGMENT_BORDER_WIDTH = 1;
-const SEGMENT_VERTICAL_HIT_SLOP = (MIN_TOUCH_TARGET - SEGMENT_MIN_HEIGHT) / 2;
-const SEGMENT_HIT_SLOP = { top: SEGMENT_VERTICAL_HIT_SLOP, bottom: SEGMENT_VERTICAL_HIT_SLOP };
-
-type ColumnGroupOption = {
-  key: string;
-  label: string;
-};
 
 type ColumnGroupSwitcherProps = {
-  groups: readonly ColumnGroupOption[];
+  groups: readonly GroupOption[];
   selectedKey: string;
   onSelect: (key: string) => void;
 };
@@ -25,24 +20,13 @@ type ColumnGroupSwitcherProps = {
 /** Segmented control that picks which group of four columns the table shows. */
 export function ColumnGroupSwitcher({ groups, selectedKey, onSelect }: ColumnGroupSwitcherProps) {
   return (
-    <View style={styles.switcher} accessibilityLabel={SWITCHER_LABEL}>
-      {groups.map(({ key, label }) => {
-        const isSelected = key === selectedKey;
-
-        return (
-          <Pressable
-            key={key}
-            accessibilityRole="button"
-            accessibilityState={{ selected: isSelected }}
-            hitSlop={SEGMENT_HIT_SLOP}
-            onPress={() => onSelect(key)}
-            style={[styles.segment, isSelected && styles.selectedSegment]}
-          >
-            <Text style={[styles.label, isSelected && styles.selectedLabel]}>{label}</Text>
-          </Pressable>
-        );
-      })}
-    </View>
+    <OptionGroup
+      options={groups}
+      selectedKey={selectedKey}
+      onSelect={onSelect}
+      appearance={SEGMENT_APPEARANCE}
+      accessibilityLabel={SWITCHER_LABEL}
+    />
   );
 }
 
@@ -56,7 +40,7 @@ const styles = StyleSheet.create({
   },
   segment: {
     flex: 1,
-    minHeight: SEGMENT_MIN_HEIGHT,
+    minHeight: OPTION_MIN_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.sm,
@@ -75,3 +59,11 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
 });
+
+const SEGMENT_APPEARANCE: OptionGroupAppearance = {
+  group: styles.switcher,
+  option: styles.segment,
+  selectedOption: styles.selectedSegment,
+  label: styles.label,
+  selectedLabel: styles.selectedLabel,
+};

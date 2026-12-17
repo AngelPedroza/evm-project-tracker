@@ -1,23 +1,19 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { Id, ProjectDetail } from '@/shared/api/types';
 import { useNotice } from '@/shared/hooks/useNotice';
 import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
 import { useRefetchOnFocus } from '@/shared/hooks/useRefetchOnFocus';
 import { colors } from '@/shared/theme/colors';
-import { spacing } from '@/shared/theme/spacing';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { LoadingState } from '@/shared/ui/LoadingState';
 import { Toast } from '@/shared/ui/Toast';
 
-import { FigureRows } from './components/FigureRows';
-import { IndexIndicator } from './components/IndexIndicator';
-import { StatusLine } from './components/StatusLine';
-import { ViewSelector } from './components/ViewSelector';
-import { DEFAULT_SUMMARY_VIEW_KEY, findSummaryView, SUMMARY_VIEWS } from './summaryViews';
+import { ProjectSummaryContent } from './ProjectSummaryContent';
+import { DEFAULT_SUMMARY_VIEW_KEY } from './summaryViews';
 
 const NOT_FOUND_STATUS_CODE = 404;
 
@@ -38,12 +34,8 @@ const NO_ACTIVITIES_STATE = {
 };
 const NEW_ACTIVITY_LABEL = 'Nueva actividad';
 
-const COST_INDEX_NAME = 'Costo';
-const COST_INDEX_CODE = 'CPI';
-const SCHEDULE_INDEX_NAME = 'Cronograma';
-const SCHEDULE_INDEX_CODE = 'SPI';
-
-const DIVIDER_WIDTH = 1;
+const PROJECT_LIST_ROUTE = '/';
+const NEW_ACTIVITY_ROUTE = '/projects/[projectId]/new-activity';
 
 type ProjectSummaryScreenProps = {
   projectId: Id;
@@ -62,7 +54,7 @@ export function ProjectSummaryScreen({ projectId, fetchProject }: ProjectSummary
   if (project === null) {
     const errorState =
       error?.statusCode === NOT_FOUND_STATUS_CODE
-        ? { ...NOT_FOUND_STATE, onRetry: () => router.dismissTo('/') }
+        ? { ...NOT_FOUND_STATE, onRetry: () => router.dismissTo(PROJECT_LIST_ROUTE) }
         : { ...LOAD_ERROR_STATE, onRetry: reload };
 
     return (
@@ -80,11 +72,7 @@ export function ProjectSummaryScreen({ projectId, fetchProject }: ProjectSummary
           {...NO_ACTIVITIES_STATE}
           action={{
             label: NEW_ACTIVITY_LABEL,
-            onPress: () =>
-              router.push({
-                pathname: '/projects/[projectId]/new-activity',
-                params: { projectId },
-              }),
+            onPress: () => router.push({ pathname: NEW_ACTIVITY_ROUTE, params: { projectId } }),
           }}
         />
         {noticeToast}
@@ -92,34 +80,13 @@ export function ProjectSummaryScreen({ projectId, fetchProject }: ProjectSummary
     );
   }
 
-  const { Component: SelectedView } = findSummaryView(selectedViewKey);
-
   return (
     <View style={styles.screen}>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-        <StatusLine status={project.status} cutoffDate={project.cutoffDate} />
-        <ViewSelector
-          options={SUMMARY_VIEWS}
-          selectedKey={selectedViewKey}
-          onSelect={setSelectedViewKey}
-        />
-        <SelectedView project={project} />
-        <View style={styles.indexes}>
-          <IndexIndicator
-            name={COST_INDEX_NAME}
-            code={COST_INDEX_CODE}
-            value={project.metrics.cpi}
-            status={project.status.cost}
-          />
-          <IndexIndicator
-            name={SCHEDULE_INDEX_NAME}
-            code={SCHEDULE_INDEX_CODE}
-            value={project.metrics.spi}
-            status={project.status.schedule}
-          />
-        </View>
-        <FigureRows figures={project.metrics} />
-      </ScrollView>
+      <ProjectSummaryContent
+        project={project}
+        selectedViewKey={selectedViewKey}
+        onSelectView={setSelectedViewKey}
+      />
       {noticeToast}
     </View>
   );
@@ -129,21 +96,5 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.background,
-  },
-  scroll: {
-    flex: 1,
-  },
-  content: {
-    gap: spacing.lg,
-    paddingTop: spacing.md,
-    paddingHorizontal: spacing.xl,
-    paddingBottom: spacing.huge,
-  },
-  indexes: {
-    flexDirection: 'row',
-    gap: spacing.lg,
-    paddingTop: spacing.lg,
-    borderTopWidth: DIVIDER_WIDTH,
-    borderTopColor: colors.border,
   },
 });
