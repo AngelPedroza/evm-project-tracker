@@ -3892,3 +3892,19 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 npm install -D oxlint oxlint-plugin-react-native
 ~~~~
+
+## Prompt 175 — 2026-12-17 07:34:24 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+estoy probando manualmente, solo por saber, implementaste alguna moneda en especifico?
+~~~~
+
+## Prompt 176 — 2026-12-17 07:36:02 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Usemos USD, y al momento de crear la actividad que aparezca que estamos usando USD[Image #13] se puede poner ahi a la izquierda
+~~~~

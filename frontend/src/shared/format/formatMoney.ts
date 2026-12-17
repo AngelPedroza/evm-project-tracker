@@ -2,6 +2,8 @@ import { formatDecimal, MINUS_SIGN } from '@/shared/format/formatDecimal';
 import { NOT_AVAILABLE_TEXT } from '@/shared/format/notAvailable';
 
 export const CURRENCY_SYMBOL = '$';
+/** The app's only currency. The API stores and returns amounts as plain numbers in US dollars. */
+export const CURRENCY_CODE = 'USD';
 
 const MONEY_FRACTION_DIGITS = 0;
 const PLUS_SIGN = '+';
