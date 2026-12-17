@@ -10,7 +10,7 @@ const NOW = new Date('2026-12-16T15:00:00.000Z');
 const DECIMALS = 4;
 
 describe('ListProjectsUseCase', () => {
-  it('evaluates every stored project at the start of the current day', async () => {
+  it('evaluates every stored project at the start of the current day, newest first', async () => {
     const repository = new InMemoryProjectRepository();
     await repository.save(buildProjectWithOneActivity(FIRST_PROJECT_ID));
     await repository.save(buildProjectWithOneActivity(SECOND_PROJECT_ID));
@@ -19,8 +19,8 @@ describe('ListProjectsUseCase', () => {
     const projects = await useCase.execute();
 
     expect(projects.map((project) => project.id)).toEqual([
-      FIRST_PROJECT_ID,
       SECOND_PROJECT_ID,
+      FIRST_PROJECT_ID,
     ]);
     const { metrics } = projects[0].evaluation;
     expect(metrics.pv).toBe(5000);

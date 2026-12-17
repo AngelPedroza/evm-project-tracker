@@ -3,6 +3,7 @@ import type { Project } from '../../domain/project.js';
 export const PROJECT_REPOSITORY = Symbol('ProjectRepository');
 
 export interface ProjectRepository {
+  /** Returns every project, the most recently created first. */
   findAll(): Promise<Project[]>;
 
   /** Throws `ProjectNotFound` when the project does not exist. */
