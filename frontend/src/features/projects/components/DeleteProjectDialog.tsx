@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 
 import { deleteProject } from '@/shared/api/projectsApi';
 import type { Id } from '@/shared/api/types';
+import { setNotice } from '@/shared/hooks/pendingNotice';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
 
@@ -10,6 +11,7 @@ import { deleteProjectMessage } from './deleteProjectMessage';
 
 const CANCEL_LABEL = 'Cancelar';
 const DELETE_LABEL = 'Eliminar';
+const PROJECT_DELETED_MESSAGE = 'Proyecto eliminado';
 const PROJECT_LIST_ROUTE = '/';
 
 type DeleteProjectDialogProps = {
@@ -43,6 +45,7 @@ export function DeleteProjectDialog({
   async function confirm() {
     const result = await deletion.submit(projectId);
     if (result.succeeded || isNotFound(result.error)) {
+      setNotice(PROJECT_DELETED_MESSAGE);
       router.dismissTo(PROJECT_LIST_ROUTE);
       return;
     }

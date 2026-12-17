@@ -5,6 +5,7 @@ import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import type { Activity, ActivityRenameInput, Id, ProgressInput } from '@/shared/api/types';
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { TextField } from '@/shared/forms/TextField';
+import { setNotice } from '@/shared/hooks/pendingNotice';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
 import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
@@ -33,6 +34,8 @@ const SAVE_FAILED_MESSAGE = 'No se pudieron guardar los cambios. Inténtalo de n
 const PARTIAL_SAVE_FAILED_MESSAGE =
   'Se guardó el nombre, pero no el avance y el costo. Inténtalo de nuevo.';
 const DELETE_FAILED_MESSAGE = 'No se pudo eliminar la actividad. Inténtalo de nuevo.';
+const CORRECTION_SAVED_MESSAGE = 'Corrección guardada';
+const ACTIVITY_DELETED_MESSAGE = 'Actividad eliminada';
 const DISCARD_TITLE = '¿Descartar los cambios?';
 const DISCARD_MESSAGE = 'La actividad quedará como estaba.';
 const KEEP_EDITING_LABEL = 'Seguir editando';
@@ -142,6 +145,9 @@ export function EditActivityForm({
     if (isProgressChanged && !(await correctLastProgress(reading.input.progress, isNameChanged))) {
       return;
     }
+    if (isNameChanged || isProgressChanged) {
+      setNotice(CORRECTION_SAVED_MESSAGE);
+    }
     goBack();
   }
 
@@ -149,6 +155,7 @@ export function EditActivityForm({
     setIsDeleteDialogVisible(false);
     const result = await remove.submit(projectId, activity.id);
     if (result.succeeded) {
+      setNotice(ACTIVITY_DELETED_MESSAGE);
       router.dismissTo({ pathname: '/projects/[projectId]/activities', params: { projectId } });
       return;
     }

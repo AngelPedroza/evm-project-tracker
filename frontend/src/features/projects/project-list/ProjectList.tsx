@@ -38,10 +38,20 @@ type ProjectListProps = {
   projects: ProjectSummary[];
   onOpenProject: (projectId: Id) => void;
   onCreateProject: () => void;
+  /** True while the screen shows a notice where the "Nuevo proyecto" button goes. */
+  isNewProjectButtonRaised: boolean;
 };
 
-export function ProjectList({ projects, onOpenProject, onCreateProject }: ProjectListProps) {
+export function ProjectList({
+  projects,
+  onOpenProject,
+  onCreateProject,
+  isNewProjectButtonRaised,
+}: ProjectListProps) {
   const [filter, setFilter] = useState<ProjectFilter>(ALL_PROJECTS);
+  const newProjectButton = (
+    <NewProjectButton onPress={onCreateProject} isRaised={isNewProjectButtonRaised} />
+  );
 
   if (projects.length === 0) {
     return (
@@ -49,7 +59,7 @@ export function ProjectList({ projects, onOpenProject, onCreateProject }: Projec
         <View style={styles.noProjects}>
           <EmptyState title={NO_PROJECTS_TITLE} message={NO_PROJECTS_MESSAGE} />
         </View>
-        <NewProjectButton onPress={onCreateProject} />
+        {newProjectButton}
       </View>
     );
   }
@@ -81,7 +91,7 @@ export function ProjectList({ projects, onOpenProject, onCreateProject }: Projec
         }
         contentContainerStyle={styles.listContent}
       />
-      {visibleProjects.length > 0 ? <NewProjectButton onPress={onCreateProject} /> : null}
+      {visibleProjects.length > 0 ? newProjectButton : null}
     </View>
   );
 }

@@ -3,12 +3,15 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { Id, ProjectDetail } from '@/shared/api/types';
+import { useNotice } from '@/shared/hooks/useNotice';
 import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
 import { useRefetchOnFocus } from '@/shared/hooks/useRefetchOnFocus';
 import { colors } from '@/shared/theme/colors';
+import { spacing } from '@/shared/theme/spacing';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { LoadingState } from '@/shared/ui/LoadingState';
+import { Toast } from '@/shared/ui/Toast';
 
 import { ActivityActions } from './ActivityActions';
 import { ActivityDetail } from './ActivityDetail';
@@ -23,6 +26,11 @@ const RETRY_LABEL = 'Reintentar';
 const EMPTY_TITLE = 'Aún no hay actividades';
 const EMPTY_MESSAGE = 'Agrega la primera para calcular los indicadores del proyecto.';
 const NEW_ACTIVITY_LABEL = 'Nueva actividad';
+/**
+ * A notice sits on the detail, just above the fixed buttons: with the top padding of the
+ * buttons it leaves 16 px over them, as in the design.
+ */
+const NOTICE_ABOVE_ACTIONS_OFFSET = spacing.xs;
 
 type ActivitiesScreenProps = {
   projectId: Id;
@@ -40,7 +48,9 @@ export function ActivitiesScreen({ projectId, activityId, fetchProject }: Activi
   const router = useRouter();
   const { data: project, error, reload } = useProjectDetail(projectId, fetchProject);
   useRefetchOnFocus(reload);
+  const { notice, hideNotice } = useNotice();
   const [isListOpen, setIsListOpen] = useState(false);
+  const noticeToast = notice ? <Toast message={notice} onDismiss={hideNotice} /> : null;
 
   function openNewActivity() {
     setIsListOpen(false);
@@ -56,6 +66,7 @@ export function ActivitiesScreen({ projectId, activityId, fetchProject }: Activi
           retryLabel={RETRY_LABEL}
           onRetry={reload}
         />
+        {noticeToast}
       </View>
     );
   }
@@ -64,6 +75,7 @@ export function ActivitiesScreen({ projectId, activityId, fetchProject }: Activi
     return (
       <View style={styles.screen}>
         <LoadingState label={LOADING_LABEL} />
+        {noticeToast}
       </View>
     );
   }
@@ -76,6 +88,7 @@ export function ActivitiesScreen({ projectId, activityId, fetchProject }: Activi
           message={EMPTY_MESSAGE}
           action={{ label: NEW_ACTIVITY_LABEL, onPress: openNewActivity }}
         />
+        {noticeToast}
       </View>
     );
   }
@@ -101,6 +114,13 @@ export function ActivitiesScreen({ projectId, activityId, fetchProject }: Activi
       <View style={styles.body}>
         <View style={styles.detail}>
           <ActivityDetail activity={selected} />
+          {notice ? (
+            <Toast
+              message={notice}
+              onDismiss={hideNotice}
+              bottomOffset={NOTICE_ABOVE_ACTIONS_OFFSET}
+            />
+          ) : null}
         </View>
         <ActivityActions
           onUpdateProgress={() =>

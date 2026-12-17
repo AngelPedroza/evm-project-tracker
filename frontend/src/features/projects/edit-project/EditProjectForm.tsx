@@ -7,6 +7,7 @@ import type { Edge } from 'react-native-safe-area-context';
 import type { ApiError } from '@/shared/api/ApiError';
 import type { Id, ProjectInput } from '@/shared/api/types';
 import { fieldErrorsByName } from '@/shared/forms/fieldErrors';
+import { setNotice } from '@/shared/hooks/pendingNotice';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
 import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
@@ -23,6 +24,7 @@ import { useProjectForm } from '../components/useProjectForm';
 export const EDIT_PROJECT_TITLE = 'Editar proyecto';
 const SAVE_LABEL = 'Guardar';
 const SAVE_FAILED_MESSAGE = 'No se pudo guardar el proyecto. Inténtalo de nuevo.';
+const CHANGES_SAVED_MESSAGE = 'Cambios guardados';
 const DISCARD_DIALOG = {
   title: '¿Descartar los cambios?',
   message: 'El proyecto quedará como estaba.',
@@ -76,6 +78,7 @@ export function EditProjectForm({
     }
     const result = await saving.submit(projectId, reading.input);
     if (result.succeeded) {
+      setNotice(CHANGES_SAVED_MESSAGE);
       router.back();
       return;
     }

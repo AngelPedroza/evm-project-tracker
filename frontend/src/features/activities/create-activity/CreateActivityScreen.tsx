@@ -5,6 +5,7 @@ import { Keyboard } from 'react-native';
 import * as activitiesApi from '@/shared/api/activitiesApi';
 import type { ActivityInput, CreatedId, Id, ProjectDetail } from '@/shared/api/types';
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
+import { setNotice } from '@/shared/hooks/pendingNotice';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
 import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
@@ -25,6 +26,7 @@ const SCREEN_TITLE = 'Nueva actividad';
 const CREATE_LABEL = 'Crear';
 const SKIP_LABEL = 'Omitir por ahora';
 const PROJECT_CREATED_MESSAGE = 'Proyecto creado';
+const ACTIVITY_CREATED_MESSAGE = 'Actividad creada';
 const CREATE_FAILED_MESSAGE =
   'No se pudo crear la actividad. Tus datos siguen aquí: inténtalo de nuevo.';
 const DISCARD_TITLE = '¿Descartar la actividad nueva?';
@@ -88,6 +90,7 @@ export function CreateActivityScreen({
   }
 
   function showCreatedActivity(activityId: Id) {
+    setNotice(ACTIVITY_CREATED_MESSAGE);
     if (isFirstActivity) {
       openProject();
       return;
