@@ -63,6 +63,19 @@ npm run test:e2e
 
 Las pruebas e2e están en la carpeta `test`, en archivos `*.e2e-spec.ts`. Levantan la aplicación en memoria y se conectan al MongoDB del contenedor, así que hace falta `docker compose up -d`. Usan su propia base de datos, `evm_project_tracker_test`, para no tocar los datos de desarrollo.
 
+## Depurar con Zed
+
+`.zed/debug.json`, en la raíz del repositorio, trae cuatro configuraciones. Abre la raíz del repositorio en Zed, abre el panel de depuración y elige una. MongoDB tiene que estar corriendo (`docker compose up -d`).
+
+| Configuración | Qué hace |
+|---|---|
+| Backend: compilar y depurar el API | Compila con `npm run build` y arranca `dist/main.js` con el depurador. Los puntos de interrupción se ponen en los `.ts` de `src`. |
+| Backend: conectarse a npm run start:debug | Se conecta al puerto 9229 de un `npm run start:debug` que ya esté corriendo, y se vuelve a conectar cada vez que el servidor se reinicia. |
+| Backend: depurar la prueba unitaria abierta | Corre con Vitest solo el archivo `*.spec.ts` que tienes abierto. |
+| Backend: depurar la prueba e2e abierta | Igual, con el archivo `*.e2e-spec.ts` abierto y la configuración de e2e. |
+
+Las dos primeras usan el puerto del API (3000): si ya hay otro backend corriendo, detenlo antes.
+
 ## Lint y formato
 
 ```bash
