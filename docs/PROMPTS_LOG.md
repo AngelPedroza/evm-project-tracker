@@ -3941,3 +3941,19 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 Ya veo el frontend perfecto, ahora vamos a debugear el backend, por favor crea la config para zed
 ~~~~
+
+## Prompt 181 — 2026-12-17 07:58:59 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+da todo de baja y dame los comandos para iniciar los proyectos primero
+~~~~
+
+## Prompt 182 — 2026-12-17 08:01:17 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+explicame ahora si expo que es y como se relaciona con react native, deja un makefile en el root que me permita levantar todo con esos comandos facilmente, po rejemplo, para iniciar el frontend debo iniciar el emulador, eso seria el comando para local, pero para produccion no, y ambos srvicios deben ejecutarse en contenedores de docker que se comuniquen entre ellos como ultimo entregable
+~~~~
