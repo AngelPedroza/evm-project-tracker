@@ -85,8 +85,8 @@ export type Activity = {
   plannedPercent: number;
   plannedPercentAtLastUpdate: number;
   daysSinceProgressUpdate: number;
-  isStale: boolean;
   metrics: Metrics;
+  percentOfBac: PercentOfBac;
   status: Status;
 };
 

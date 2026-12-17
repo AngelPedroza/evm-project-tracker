@@ -1,49 +1,145 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import { PlaceholderScreen } from '../components/PlaceholderScreen';
+import type { Id, ProjectDetail } from '@/shared/api/types';
+import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
+import { useRefetchOnFocus } from '@/shared/hooks/useRefetchOnFocus';
+import { colors } from '@/shared/theme/colors';
+import { EmptyState } from '@/shared/ui/EmptyState';
+import { ErrorState } from '@/shared/ui/ErrorState';
+import { LoadingState } from '@/shared/ui/LoadingState';
 
-const SCREEN_TITLE = 'Actividades';
+import { ActivityActions } from './ActivityActions';
+import { ActivityDetail } from './ActivityDetail';
+import { ActivitySelector } from './ActivitySelector';
+import { AllActivitiesList } from './AllActivitiesList';
+import { sortActivities } from './sortActivities';
+
+const LOADING_LABEL = 'Cargando las actividades';
+const ERROR_TITLE = 'No se pudieron cargar las actividades';
+const ERROR_MESSAGE = 'Revisa tu conexión e inténtalo de nuevo.';
+const RETRY_LABEL = 'Reintentar';
+const EMPTY_TITLE = 'Aún no hay actividades';
+const EMPTY_MESSAGE = 'Agrega la primera para calcular los indicadores del proyecto.';
 const NEW_ACTIVITY_LABEL = 'Nueva actividad';
-const UPDATE_PROGRESS_LABEL = 'Actualizar avance';
-const EDIT_ACTIVITY_LABEL = 'Editar';
-const SAMPLE_ACTIVITY_ID = 'sample-activity';
 
 type ActivitiesScreenProps = {
-  projectId: string;
-  activityId?: string;
+  projectId: Id;
+  /** The activity to show. Without it, the first one of the selector. */
+  activityId?: Id;
+  /** Reads the project. Tests pass a fake one; the app uses the API. */
+  fetchProject?: (projectId: Id) => Promise<ProjectDetail>;
 };
 
-export function ActivitiesScreen({ projectId, activityId }: ActivitiesScreenProps) {
+/**
+ * The "Actividades" tab: a selector with the activities that ask for attention
+ * first and, under it, the chosen activity. One phone screen, without scroll.
+ */
+export function ActivitiesScreen({ projectId, activityId, fetchProject }: ActivitiesScreenProps) {
   const router = useRouter();
-  const activityParams = { projectId, activityId: activityId ?? SAMPLE_ACTIVITY_ID };
+  const { data: project, error, reload } = useProjectDetail(projectId, fetchProject);
+  useRefetchOnFocus(reload);
+  const [isListOpen, setIsListOpen] = useState(false);
+
+  function openNewActivity() {
+    setIsListOpen(false);
+    router.push({ pathname: '/projects/[projectId]/new-activity', params: { projectId } });
+  }
+
+  if (error !== null) {
+    return (
+      <View style={styles.screen}>
+        <ErrorState
+          title={ERROR_TITLE}
+          message={ERROR_MESSAGE}
+          retryLabel={RETRY_LABEL}
+          onRetry={reload}
+        />
+      </View>
+    );
+  }
+
+  if (project === null) {
+    return (
+      <View style={styles.screen}>
+        <LoadingState label={LOADING_LABEL} />
+      </View>
+    );
+  }
+
+  if (project.activities.length === 0) {
+    return (
+      <View style={styles.screen}>
+        <EmptyState
+          title={EMPTY_TITLE}
+          message={EMPTY_MESSAGE}
+          action={{ label: NEW_ACTIVITY_LABEL, onPress: openNewActivity }}
+        />
+      </View>
+    );
+  }
+
+  const activities = sortActivities(project.activities);
+  const selected = activities.find((activity) => activity.id === activityId) ?? activities[0];
+  const activityParams = { projectId, activityId: selected.id };
+
+  function selectActivity(nextActivityId: Id) {
+    setIsListOpen(false);
+    router.setParams({ activityId: nextActivityId });
+  }
 
   return (
-    <PlaceholderScreen
-      title={SCREEN_TITLE}
-      params={{ projectId, activityId }}
-      links={[
-        {
-          label: NEW_ACTIVITY_LABEL,
-          onPress: () =>
-            router.push({ pathname: '/projects/[projectId]/new-activity', params: { projectId } }),
-        },
-        {
-          label: UPDATE_PROGRESS_LABEL,
-          onPress: () =>
+    <View style={styles.screen}>
+      <ActivitySelector
+        activities={activities}
+        selectedId={selected.id}
+        isListOpen={isListOpen}
+        onSelect={selectActivity}
+        onToggleList={() => setIsListOpen((isOpen) => !isOpen)}
+      />
+      <View style={styles.body}>
+        <View style={styles.detail}>
+          <ActivityDetail activity={selected} />
+        </View>
+        <ActivityActions
+          onUpdateProgress={() =>
             router.push({
               pathname: '/projects/[projectId]/activity/[activityId]/update-progress',
               params: activityParams,
-            }),
-        },
-        {
-          label: EDIT_ACTIVITY_LABEL,
-          onPress: () =>
+            })
+          }
+          onEdit={() =>
             router.push({
               pathname: '/projects/[projectId]/activity/[activityId]/edit',
               params: activityParams,
-            }),
-        },
-      ]}
-    />
+            })
+          }
+        />
+        {isListOpen ? (
+          <AllActivitiesList
+            activities={activities}
+            selectedId={selected.id}
+            onSelect={selectActivity}
+            onCreate={openNewActivity}
+            onClose={() => setIsListOpen(false)}
+          />
+        ) : null}
+      </View>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  body: {
+    flex: 1,
+  },
+  detail: {
+    flex: 1,
+    overflow: 'hidden',
+  },
+});

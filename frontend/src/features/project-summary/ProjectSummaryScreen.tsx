@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 
 import type { Id, ProjectDetail } from '@/shared/api/types';
 import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
+import { useRefetchOnFocus } from '@/shared/hooks/useRefetchOnFocus';
 import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
 import { EmptyState } from '@/shared/ui/EmptyState';
@@ -51,6 +52,7 @@ type ProjectSummaryScreenProps = {
 export function ProjectSummaryScreen({ projectId, fetchProject }: ProjectSummaryScreenProps) {
   const router = useRouter();
   const { data: project, error, reload } = useProjectDetail(projectId, fetchProject);
+  useRefetchOnFocus(reload);
   const [selectedViewKey, setSelectedViewKey] = useState(DEFAULT_SUMMARY_VIEW_KEY);
 
   if (project === null) {

@@ -15,4 +15,7 @@ export const typography = {
   status: { fontSize: 13, lineHeight: 18, fontWeight: FONT_WEIGHT_MEDIUM },
   button: { fontSize: 15, lineHeight: 20, fontWeight: FONT_WEIGHT_MEDIUM },
   textButton: { fontSize: 14, lineHeight: 20, fontWeight: FONT_WEIGHT_MEDIUM },
+  fieldLabel: { fontSize: 14, lineHeight: 20, fontWeight: FONT_WEIGHT_MEDIUM },
+  fieldError: { fontSize: 13, lineHeight: 18, fontWeight: FONT_WEIGHT_REGULAR },
+  calendarDate: { fontSize: 26, lineHeight: 32, fontWeight: FONT_WEIGHT_SEMIBOLD },
 } as const;

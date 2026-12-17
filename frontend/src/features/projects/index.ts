@@ -1,3 +1,4 @@
+export { ProjectFrame } from './components/ProjectFrame';
 export { ProjectTabBar } from './components/ProjectTabBar';
 export { CreateProjectScreen } from './create-project/CreateProjectScreen';
 export { EditProjectScreen } from './edit-project/EditProjectScreen';

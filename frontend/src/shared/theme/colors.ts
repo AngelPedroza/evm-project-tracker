@@ -2,6 +2,7 @@ export const colors = {
   background: '#ffffff',
   text: '#0f0f0f',
   textSecondary: '#606060',
+  textDisabled: '#b3b3b3',
   textOnInverse: '#ffffff',
   surfaceInverse: '#0f0f0f',
   surfaceMuted: '#f2f2f2',
