@@ -45,6 +45,7 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 - No se marca ninguna actividad como desactualizada: esa función no entra en esta entrega. El API devuelve los días desde el último avance solo como dato informativo, sin umbral ni marca.
 - La fecha de corte es el día actual en UTC, igual que las fechas guardadas. No se ajusta a la hora local: en Colombia, después de las 7 p. m., el API ya calcula con la fecha del día siguiente. Se deja así por sencillez. El frontend muestra en UTC toda fecha que sale de una hora del sistema (el día del último avance y el "hoy" del calendario), para que toda la app hable del mismo día que el API.
 - Backend y frontend usan las mismas herramientas de calidad: oxlint con análisis de tipos (`oxlint-tsgolint`) como linter, y prettier como formateador (`npm run lint` y `npm run format`). El frontend añade el plugin `react` de oxlint y `oxlint-plugin-react-native` (estilos sin usar, colores literales, estilos en línea y texto fuera de `<Text>`). Prettier usa comillas simples y coma final en los dos; el frontend formatea a 100 columnas y el backend a 80.
+- La moneda es el dólar estadounidense (USD). El API guarda y devuelve los montos como números, sin campo de moneda. Los campos de dinero de los formularios (presupuesto y costo real) muestran `USD` a la izquierda; el resto de la app escribe los montos con `$` y los separadores de Colombia (`$24.000`).
 - La lista de proyectos no se pagina en esta entrega. La paginación se plantea después, si queda tiempo.
 
 ### Decisiones pendientes

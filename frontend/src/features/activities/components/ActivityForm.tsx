@@ -1,5 +1,5 @@
 import type { DateOnly } from '@/shared/api/types';
-import { CURRENCY_SYMBOL } from '@/shared/format/formatMoney';
+import { CURRENCY_CODE } from '@/shared/format/formatMoney';
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { NumberField } from '@/shared/forms/NumberField';
 import { TextField } from '@/shared/forms/TextField';
@@ -55,7 +55,7 @@ export function ActivityForm({
         onChangeText={(bac) => onChange({ bac })}
         error={errors.bac}
         helpText={BAC_HELP}
-        prefix={CURRENCY_SYMBOL}
+        leadingText={CURRENCY_CODE}
       />
       <ActivityDateFields
         startDate={values.startDate}

@@ -18,6 +18,8 @@ type NumberFieldProps = {
   prefix?: string;
   /** Written after the number when the field is not being edited, for example `%`. */
   suffix?: string;
+  /** Shown at the left inside the box at all times, for example the currency `USD`. */
+  leadingText?: string;
 };
 
 /** While editing it shows what the user types (`5000`); after, the formatted value (`$5.000`). */
@@ -29,6 +31,7 @@ export function NumberField({
   helpText,
   prefix,
   suffix,
+  leadingText,
 }: NumberFieldProps) {
   return (
     <FieldFrame label={label} error={error} helpText={helpText}>
@@ -40,6 +43,7 @@ export function NumberField({
         keyboardType={NUMBER_KEYBOARD}
         closeKeyboardLabel={CLOSE_KEYBOARD_LABEL}
         formatWhenBlurred={(text) => formatNumberText(text, { prefix, suffix })}
+        leadingText={leadingText}
       />
     </FieldFrame>
   );

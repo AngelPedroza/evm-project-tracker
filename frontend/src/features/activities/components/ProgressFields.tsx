@@ -1,4 +1,4 @@
-import { CURRENCY_SYMBOL } from '@/shared/format/formatMoney';
+import { CURRENCY_CODE } from '@/shared/format/formatMoney';
 import { PERCENT_SYMBOL } from '@/shared/format/formatPercent';
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { NumberField } from '@/shared/forms/NumberField';
@@ -34,7 +34,7 @@ export function ProgressFields({ values, onChange, errors, helpTexts = {} }: Pro
         onChangeText={(actualCost) => onChange({ actualCost })}
         error={errors.actualCost}
         helpText={helpTexts.actualCost}
-        prefix={CURRENCY_SYMBOL}
+        leadingText={CURRENCY_CODE}
       />
     </>
   );
