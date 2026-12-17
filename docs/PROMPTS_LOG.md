@@ -4088,3 +4088,19 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 <summary>Background command "Start MongoDB and wait for the API started by Zed to connect and listen on port 3000" completed (exit code 0)</summary>
 </task-notification>
 ~~~~
+
+## Prompt 195 — 2026-12-17 08:51:25 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+/Users/angel.pedroza/Documents/Personal_Projects/Interview/trycore/evm-project-tracker/backend/src/projects/infrastructure/http/presenters esto no iban a ser en zod para las respuestas de los endpoints?
+~~~~
+
+## Prompt 196 — 2026-12-17 08:53:48 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Claro, hace sentido es cuando estamos en la validacion de la entrada, pero a la salida tal vez no vale la pena ser ta estrictos no? no pasa nada
+~~~~
