@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import type { Id, ProjectDetail } from '@/shared/api/types';
+import { useNotice } from '@/shared/hooks/useNotice';
 import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
 import { useRefetchOnFocus } from '@/shared/hooks/useRefetchOnFocus';
 import { colors } from '@/shared/theme/colors';
@@ -10,6 +11,7 @@ import { spacing } from '@/shared/theme/spacing';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { LoadingState } from '@/shared/ui/LoadingState';
+import { Toast } from '@/shared/ui/Toast';
 
 import { FigureRows } from './components/FigureRows';
 import { IndexIndicator } from './components/IndexIndicator';
@@ -53,7 +55,9 @@ export function ProjectSummaryScreen({ projectId, fetchProject }: ProjectSummary
   const router = useRouter();
   const { data: project, error, reload } = useProjectDetail(projectId, fetchProject);
   useRefetchOnFocus(reload);
+  const { notice, hideNotice } = useNotice();
   const [selectedViewKey, setSelectedViewKey] = useState(DEFAULT_SUMMARY_VIEW_KEY);
+  const noticeToast = notice ? <Toast message={notice} onDismiss={hideNotice} /> : null;
 
   if (project === null) {
     const errorState =
@@ -64,6 +68,7 @@ export function ProjectSummaryScreen({ projectId, fetchProject }: ProjectSummary
     return (
       <View style={styles.screen}>
         {error ? <ErrorState {...errorState} /> : <LoadingState label={LOADING_LABEL} />}
+        {noticeToast}
       </View>
     );
   }
@@ -79,6 +84,7 @@ export function ProjectSummaryScreen({ projectId, fetchProject }: ProjectSummary
               router.push({ pathname: '/projects/[projectId]/new-activity', params: { projectId } }),
           }}
         />
+        {noticeToast}
       </View>
     );
   }
@@ -86,30 +92,33 @@ export function ProjectSummaryScreen({ projectId, fetchProject }: ProjectSummary
   const { Component: SelectedView } = findSummaryView(selectedViewKey);
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <StatusLine status={project.status} cutoffDate={project.cutoffDate} />
-      <ViewSelector
-        options={SUMMARY_VIEWS}
-        selectedKey={selectedViewKey}
-        onSelect={setSelectedViewKey}
-      />
-      <SelectedView project={project} />
-      <View style={styles.indexes}>
-        <IndexIndicator
-          name={COST_INDEX_NAME}
-          code={COST_INDEX_CODE}
-          value={project.metrics.cpi}
-          status={project.status.cost}
+    <View style={styles.screen}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+        <StatusLine status={project.status} cutoffDate={project.cutoffDate} />
+        <ViewSelector
+          options={SUMMARY_VIEWS}
+          selectedKey={selectedViewKey}
+          onSelect={setSelectedViewKey}
         />
-        <IndexIndicator
-          name={SCHEDULE_INDEX_NAME}
-          code={SCHEDULE_INDEX_CODE}
-          value={project.metrics.spi}
-          status={project.status.schedule}
-        />
-      </View>
-      <FigureRows figures={project.metrics} />
-    </ScrollView>
+        <SelectedView project={project} />
+        <View style={styles.indexes}>
+          <IndexIndicator
+            name={COST_INDEX_NAME}
+            code={COST_INDEX_CODE}
+            value={project.metrics.cpi}
+            status={project.status.cost}
+          />
+          <IndexIndicator
+            name={SCHEDULE_INDEX_NAME}
+            code={SCHEDULE_INDEX_CODE}
+            value={project.metrics.spi}
+            status={project.status.schedule}
+          />
+        </View>
+        <FigureRows figures={project.metrics} />
+      </ScrollView>
+      {noticeToast}
+    </View>
   );
 }
 
@@ -117,6 +126,9 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.background,
+  },
+  scroll: {
+    flex: 1,
   },
   content: {
     gap: spacing.lg,

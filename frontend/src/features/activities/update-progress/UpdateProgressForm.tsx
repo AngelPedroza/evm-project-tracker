@@ -4,6 +4,7 @@ import { Keyboard, StyleSheet, Text, View } from 'react-native';
 
 import type { Activity, CreatedId, Id, ProgressInput } from '@/shared/api/types';
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
+import { setNotice } from '@/shared/hooks/pendingNotice';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
 import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
@@ -22,6 +23,7 @@ import { currentValueHelpTexts } from './currentValueHelpTexts';
 
 const SAVE_LABEL = 'Guardar';
 const SAVE_FAILED_MESSAGE = 'No se pudo guardar la actualización. Inténtalo de nuevo.';
+const PROGRESS_UPDATED_MESSAGE = 'Avance actualizado';
 const DISCARD_TITLE = '¿Descartar la actualización?';
 const DISCARD_MESSAGE = 'El avance y el costo quedarán como estaban.';
 const KEEP_EDITING_LABEL = 'Seguir editando';
@@ -76,6 +78,7 @@ export function UpdateProgressForm({
     }
     const result = await submit(projectId, activity.id, reading.input);
     if (result.succeeded) {
+      setNotice(PROGRESS_UPDATED_MESSAGE);
       goBack();
       return;
     }
