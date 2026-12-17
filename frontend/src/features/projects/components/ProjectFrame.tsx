@@ -7,6 +7,7 @@ import type { Edge } from 'react-native-safe-area-context';
 
 import type { Id } from '@/shared/api/types';
 import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
+import { useRefetchOnFocus } from '@/shared/hooks/useRefetchOnFocus';
 import { colors } from '@/shared/theme/colors';
 import { Toast } from '@/shared/ui/Toast';
 
@@ -33,7 +34,8 @@ type ProjectFrameProps = {
  */
 export function ProjectFrame({ projectId, children }: ProjectFrameProps) {
   const router = useRouter();
-  const { data: project } = useProjectDetail(projectId);
+  const { data: project, reload } = useProjectDetail(projectId);
+  useRefetchOnFocus(reload);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [failureMessage, setFailureMessage] = useState<string | null>(null);
