@@ -6,6 +6,7 @@ export const typography = {
   screenTitle: { fontSize: 24, lineHeight: 32, fontWeight: FONT_WEIGHT_SEMIBOLD },
   stateTitle: { fontSize: 24, lineHeight: 30, fontWeight: FONT_WEIGHT_SEMIBOLD },
   barTitle: { fontSize: 20, lineHeight: 28, fontWeight: FONT_WEIGHT_SEMIBOLD },
+  stepTitle: { fontSize: 22, lineHeight: 28, fontWeight: FONT_WEIGHT_SEMIBOLD },
   sectionTitle: { fontSize: 18, lineHeight: 24, fontWeight: FONT_WEIGHT_SEMIBOLD },
   number: { fontSize: 28, lineHeight: 32, fontWeight: FONT_WEIGHT_SEMIBOLD },
   numberSmall: { fontSize: 20, lineHeight: 26, fontWeight: FONT_WEIGHT_SEMIBOLD },
