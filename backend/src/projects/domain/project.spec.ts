@@ -4,6 +4,7 @@ import {
   ActivityOutOfProjectRange,
   InvalidDateRange,
 } from './errors.js';
+import { ACTIVITIES, CUTOFF } from './evm/evaluation.fixture.js';
 import { ProgressUpdate } from './progress-update.js';
 import { Project } from './project.js';
 
@@ -12,6 +13,9 @@ const PROJECT_END = new Date('2026-06-30T00:00:00.000Z');
 const ACTIVITY_START = new Date('2026-04-01T00:00:00.000Z');
 const ACTIVITY_END = new Date('2026-04-30T00:00:00.000Z');
 const RECORDED_AT = new Date('2026-04-01T09:00:00.000Z');
+const EVALUATED_PROJECT_START = new Date('2026-11-01');
+const EVALUATED_PROJECT_END = new Date('2027-01-30');
+const DECIMALS = 4;
 
 function buildActivity(startDate: Date, endDate: Date): Activity {
   return new Activity({
@@ -31,6 +35,33 @@ function buildProject(activities: Activity[] = []): Project {
     startDate: PROJECT_START,
     endDate: PROJECT_END,
     activities,
+  });
+}
+
+function buildEvaluatedProject(): Project {
+  return new Project({
+    id: 'project-2',
+    name: 'Portal de clientes',
+    startDate: EVALUATED_PROJECT_START,
+    endDate: EVALUATED_PROJECT_END,
+    activities: ACTIVITIES.map(
+      (activity) =>
+        new Activity({
+          id: activity.id,
+          name: activity.name,
+          bac: activity.bac,
+          startDate: activity.startDate,
+          endDate: activity.endDate,
+          progressUpdates: [
+            new ProgressUpdate(
+              activity.lastUpdateId,
+              activity.percentComplete,
+              activity.actualCost,
+              activity.lastUpdatedAt,
+            ),
+          ],
+        }),
+    ),
   });
 }
 
@@ -149,5 +180,21 @@ describe('Project', () => {
     expect(() => project.removeActivity('activity-9')).toThrow(
       ActivityNotFound,
     );
+  });
+
+  it('evaluates its activities at the cutoff date', () => {
+    const { metrics, status, activities } =
+      buildEvaluatedProject().evaluate(CUTOFF);
+
+    expect(metrics.bac).toBe(24000);
+    expect(metrics.pv).toBeCloseTo(8600, DECIMALS);
+    expect(metrics.ev).toBe(6000);
+    expect(metrics.ac).toBe(8300);
+    expect(metrics.cpi).toBeCloseTo(0.7229, DECIMALS);
+    expect(metrics.spi).toBeCloseTo(0.6977, DECIMALS);
+    expect(metrics.eac).toBeCloseTo(33200, DECIMALS);
+    expect(metrics.vac).toBeCloseTo(-9200, DECIMALS);
+    expect(status).toEqual({ cost: 'OVER_BUDGET', schedule: 'BEHIND' });
+    expect(activities).toHaveLength(4);
   });
 });
