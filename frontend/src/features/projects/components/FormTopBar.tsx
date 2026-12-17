@@ -6,9 +6,9 @@ import { typography } from '@/shared/theme/typography';
 
 import { CloseIcon } from './CloseIcon';
 import { IconButton } from './IconButton';
+import { topBarStyles } from './topBarStyles';
 
 const CLOSE_LABEL = 'Cancelar';
-const BAR_MIN_HEIGHT = 56;
 const SUBMIT_MIN_HEIGHT = 36;
 const SUBMIT_HIT_SLOP = { top: spacing.sm, bottom: spacing.sm };
 
@@ -29,11 +29,11 @@ type FormTopBarProps = {
 /** The bar of a form screen: close on the left, the title and the main action on the right. */
 export function FormTopBar({ title, onClose, submit }: FormTopBarProps) {
   return (
-    <View style={styles.bar}>
+    <View style={topBarStyles.bar}>
       <IconButton label={CLOSE_LABEL} onPress={onClose}>
         <CloseIcon />
       </IconButton>
-      <Text style={styles.title} numberOfLines={1} accessibilityRole="header">
+      <Text style={topBarStyles.title} numberOfLines={1} accessibilityRole="header">
         {title}
       </Text>
       {submit ? (
@@ -53,19 +53,6 @@ export function FormTopBar({ title, onClose, submit }: FormTopBarProps) {
 }
 
 const styles = StyleSheet.create({
-  bar: {
-    minHeight: BAR_MIN_HEIGHT,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-    paddingHorizontal: spacing.xs,
-  },
-  title: {
-    ...typography.barTitle,
-    flex: 1,
-    paddingHorizontal: spacing.xs,
-    color: colors.text,
-  },
   submit: {
     minHeight: SUBMIT_MIN_HEIGHT,
     marginRight: spacing.md,

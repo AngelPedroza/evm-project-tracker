@@ -12,9 +12,10 @@ const LABEL_FONT_SIZE = 14;
 const DIVIDER_WIDTH = 1;
 const ACTIVE_INDICATOR_WIDTH = 3;
 
-export function ProjectTabBar({ state, descriptors, navigateToTab, insets }: BottomTabBarProps) {
+/** The "Resumen" and "Actividades" tabs. It sits under the project bar, which keeps the top safe area. */
+export function ProjectTabBar({ state, descriptors, navigateToTab }: BottomTabBarProps) {
   return (
-    <View accessibilityRole="tablist" style={[styles.bar, { paddingTop: insets.top }]}>
+    <View accessibilityRole="tablist" style={styles.bar}>
       {state.routes.map((route, index) => {
         const isActive = index === state.index;
 
