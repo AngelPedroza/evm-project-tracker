@@ -103,6 +103,8 @@ Cada situación es una combinación de valores en los niveles 0 a 2 que corta un
 
 PV = 0 ocurre cuando la fecha de corte es anterior o igual a la fecha de inicio de la actividad.
 
+Cada fila tiene una prueba unitaria con su mismo nombre, dentro del bloque `README edge cases ("Situaciones borde")`. Las cinco primeras están en `backend/test/unit/projects/domain/evm/internal/derive-metrics.spec.ts` y el proyecto sin actividades en `backend/test/unit/projects/domain/evm/evaluate-project.spec.ts`. Si una fila cambia, su prueba cambia con ella.
+
 ### Representación de lo no disponible
 
 - El API devuelve `null` en la métrica numérica. Nunca devuelve `0`, `Infinity` ni texto en un campo numérico.

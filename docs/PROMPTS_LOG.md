@@ -4104,3 +4104,30 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 Claro, hace sentido es cuando estamos en la validacion de la entrada, pero a la salida tal vez no vale la pena ser ta estrictos no? no pasa nada
 ~~~~
+
+## Prompt 197 — 2026-12-17 08:55:35 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+en la parte de 
+
+<pasted_content id="6f75">
+Pruebas unitarias. Toda la lógica de cálculo EVM debe estar cubierta con pruebas
+unitarias. Esto incluye los casos borde: qué pasa cuando AC es cero, cuando no hay
+actividades, cuando el avance real es cero. Esperamos una cobertura mínima del 80%
+sobre la capa de negocio. Cada endpoint debe tener al menos un test de integración que
+valide el contrato de respuesta
+</pasted_content id="6f75">
+
+
+lo tenemos cubierto?
+~~~~
+
+## Prompt 198 — 2026-12-17 09:00:00 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+si pero por favor haz la separacion en los test, separa para pruebas unitarias, la capa de negocio esta correctamente encapsulada en el domain, asi que todo eso debe tener una cobertura del 80% y deja bien referenciada esas pruebas que sacamos y estan documentadas en el readme, me parece correcto. Cambia los test a que se sepa que carpeta tiene los unitarios y cuales los e2e, trata de seguir la estructura de archivos del proyecto en los test para que sea facil saber que archivo se esta testeando
+~~~~

@@ -141,8 +141,9 @@ El enunciado exige cero code smells.
 ## Pruebas
 
 - Toda la lógica de cálculo EVM tiene pruebas unitarias.
-- Los casos borde de `README.md` se prueban uno por uno, como mínimo: AC en 0, proyecto sin actividades y avance real en 0.
-- Cobertura mínima del 80% sobre la capa de negocio.
+- Los casos borde de `README.md` se prueban uno por uno, como mínimo: AC en 0, proyecto sin actividades y avance real en 0. Cada fila de la tabla "Situaciones borde" tiene una prueba con su mismo nombre, en el bloque `README edge cases ("Situaciones borde")`.
+- Cobertura mínima del 80% sobre la capa de negocio, que es `src/projects/domain`. `npm run test:cov` la mide y falla si baja del 80%.
+- En el backend, las pruebas viven fuera de `src`, en dos carpetas que repiten su estructura: `test/unit` (`*.spec.ts`) y `test/e2e` (`*.e2e-spec.ts`). Una prueba unitaria lleva el nombre del archivo que prueba: `test/unit/<ruta>.spec.ts` prueba `src/<ruta>.ts`. La prueba e2e de un endpoint va en la carpeta de su controlador y lleva el nombre de su operationId. Los dobles y los datos de prueba van en `support/`, nunca en `src`. El frontend mantiene sus pruebas junto al archivo.
 - Cada endpoint tiene al menos un test de integración que valida el contrato de respuesta: código de estado, forma del cuerpo y tipos.
 - Las pruebas verifican valores concretos calculados a mano. Una prueba que solo comprueba que la función devuelve algo no cuenta.
 - No des una tarea por terminada sin haber ejecutado las pruebas y haber visto que pasan.

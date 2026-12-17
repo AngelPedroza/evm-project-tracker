@@ -28,12 +28,12 @@ Reglas:
 - El BAC y las fechas de una actividad son de solo lectura en la entidad.
 - Las entidades no generan su `id`: lo reciben del puerto `IdGenerator`.
 - Un caso de uso es una clase con un método `execute`. Carga el agregado, le pide el cambio o la evaluación y guarda. No tiene fórmulas ni reglas.
-- El cálculo tiene un solo punto de entrada, `project.evaluate(cutoff)`, y otro para la curva, `project.plannedValueCurve()`. Las entidades no tienen fórmulas: eligen sus datos y delegan en las funciones puras de `domain/evm/`. Las piezas de `domain/evm/internal/` no se importan desde fuera de `domain/evm/`.
+- El cálculo tiene un solo punto de entrada, `project.evaluate(cutoff)`, y otro para la curva, `project.plannedValueCurve()`. Las entidades no tienen fórmulas: eligen sus datos y delegan en las funciones puras de `domain/evm/`. Las piezas de `domain/evm/internal/` no se importan desde fuera de `domain/evm/`, salvo desde su propia prueba unitaria.
 - La fecha de corte la da el puerto `Clock`. El dominio nunca lee la fecha del sistema.
 - Las entidades no salen de la capa de aplicación. Los casos de uso de lectura devuelven una evaluación en datos planos y un presentador la convierte en la respuesta del contrato.
 - El dominio lanza errores propios. Un filtro los traduce a 400, 404 o 409. El dominio no conoce HTTP.
 - Las escrituras cargan, cambian y guardan con control de versión: el repositorio guarda solo si nadie cambió el proyecto desde que se cargó. Si hubo un cambio, queda la escritura que se guardó primero y la otra falla con `ConcurrencyConflict`, que el API responde con 409. El servidor no reintenta: el cliente vuelve a leer el proyecto y reenvía el cambio. Así dos peticiones simultáneas no se pisan.
-- Los casos de uso se prueban con un repositorio en memoria y un reloj fijo. El repositorio de Mongoose y los endpoints se prueban contra una base MongoDB real.
+- Los casos de uso se prueban con un repositorio en memoria y un reloj fijo, que están en `test/unit/support/`. El repositorio de Mongoose y los endpoints se prueban contra una base MongoDB real.
 
 ## Dónde va cada archivo
 
@@ -54,6 +54,23 @@ backend/src/projects/
     ├── http/                          controladores, dto/, presenters/, filtro de errores
     └── persistence/                   schemas/, mapeador y repositorio de Mongoose
 ```
+
+Las pruebas no van en `src`. Viven en `backend/test`, en dos carpetas que repiten la estructura de `src`, para que el nombre diga qué archivo se prueba:
+
+```
+backend/test/
+├── unit/                              *.spec.ts: test/unit/<ruta>.spec.ts prueba src/<ruta>.ts
+│   ├── config/, projects/             mismas carpetas que src
+│   └── support/                       repositorio en memoria, reloj fijo, generador de ids y datos de ejemplo
+└── e2e/                               *.e2e-spec.ts, contra MongoDB
+    ├── projects/infrastructure/http/
+    │   ├── <controlador>/             una prueba por endpoint, con el nombre de su operationId
+    │   └── http.providers.e2e-spec.ts filtros de errores y validación de la entrada
+    ├── projects/infrastructure/persistence/   repositorio y esquema de Mongoose
+    └── support/                       la aplicación de prueba
+```
+
+`npm test` corre `test/unit`. `npm run test:cov` mide la cobertura de `src/projects/domain` y falla por debajo del 80%. `npm run test:e2e` corre `test/e2e`.
 
 ## Antes de dar una tarea por terminada
 

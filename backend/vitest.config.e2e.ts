@@ -9,7 +9,9 @@ export default defineConfig({
   test: {
     globals: true,
     root: './',
-    include: ['**/*.e2e-spec.ts'],
+    // E2E tests mirror the file they exercise: an endpoint's test sits in the
+    // folder of its controller and carries its operationId as its name.
+    include: ['test/e2e/**/*.e2e-spec.ts'],
     env: { MONGODB_URI: TEST_MONGODB_URI },
   },
 });
