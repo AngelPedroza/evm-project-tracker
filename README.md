@@ -139,6 +139,7 @@ El `Makefile` de la raíz reúne los comandos. `make` sin argumentos los lista. 
 | `make install` | Instala las dependencias de backend y frontend, y crea los `.env` que falten a partir de los `.env.example`. |
 | `make backend` | Levanta MongoDB, espera a que esté listo y arranca el API en el puerto 3000. Se reinicia al guardar un archivo. |
 | `make backend-debug` | Igual, con el depurador en el puerto 9229, para conectarse desde Zed. |
+| `make coverage` | Corre las pruebas unitarias del backend y muestra la cobertura de la capa de dominio (`src/projects/domain`), archivo por archivo. Falla si alguna cifra baja del 80%. El detalle, línea por línea, queda en `backend/coverage/index.html`. |
 | `make frontend` | Arranca el emulador si no está corriendo, espera a que inicie y abre la app con Expo. |
 | `make up` | Levanta en contenedores de Docker MongoDB y el backend, construido con el código actual. Es la forma de correr la solución completa sin instalar Node. |
 | `make stop` | Detiene los contenedores, conservando los datos, y apaga el emulador. |

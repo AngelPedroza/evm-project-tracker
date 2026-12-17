@@ -9,7 +9,7 @@ ADB := $(ANDROID_HOME)/platform-tools/adb
 AVD ?= Pixel_5_API_34
 
 .DEFAULT_GOAL := help
-.PHONY: help install db backend backend-build backend-debug emulator frontend up stop
+.PHONY: help install db backend backend-build backend-debug coverage emulator frontend up stop
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-14s %s\n", $$1, $$2}'
@@ -31,6 +31,10 @@ backend-build: ## Compile the API into backend/dist
 
 backend-debug: db ## Same as backend, with the debugger on port 9229 for Zed
 	npm --prefix backend run start:debug
+
+coverage: ## Run the unit tests and show the coverage of the domain; fails below 80%
+	npm --prefix backend run test:cov
+	@echo "Detailed report, file by file: backend/coverage/index.html"
 
 emulator: ## Start the Android emulator, unless one is running, and wait until it boots
 	@if $(ADB) devices | grep -q '^emulator-'; then \
