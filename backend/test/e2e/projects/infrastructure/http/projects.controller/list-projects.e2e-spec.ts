@@ -34,6 +34,17 @@ const SUMMARY_KEYS = [
 ];
 const SCHEDULE_STATUSES = ['AHEAD', 'ON_SCHEDULE', 'BEHIND', 'NOT_AVAILABLE'];
 
+function findSummary(
+  summaries: ProjectSummaryResponse[],
+  projectId: string,
+): ProjectSummaryResponse {
+  const summary = summaries.find((candidate) => candidate.id === projectId);
+  if (!summary) {
+    throw new Error(`The list has no summary for project ${projectId}`);
+  }
+  return summary;
+}
+
 describe('GET /projects (e2e)', () => {
   let app: INestApplication<App>;
   let repository: ProjectRepository;
@@ -97,8 +108,8 @@ describe('GET /projects (e2e)', () => {
     const ids = summaries.map((summary) => summary.id);
     expect(ids.indexOf(newerId)).toBeLessThan(ids.indexOf(olderId));
 
-    const older = summaries.find((summary) => summary.id === olderId);
-    expect(Object.keys(older ?? {}).sort()).toEqual(SUMMARY_KEYS);
+    const older = findSummary(summaries, olderId);
+    expect(Object.keys(older).sort()).toEqual(SUMMARY_KEYS);
     expect(older).toMatchObject({
       id: olderId,
       name: 'Customer portal',
@@ -106,15 +117,12 @@ describe('GET /projects (e2e)', () => {
     });
     // EV = 40 % × 10000 = 4000 and AC = 6000: CPI = 4000 / 6000 and
     // EAC = 10000 / CPI = 15000, whatever the date of the request.
-    expect(older?.cpi).toBeCloseTo(0.6667, DECIMALS);
-    expect(older?.eac).toBeCloseTo(15000, DECIMALS);
+    expect(older.cpi).toBeCloseTo(0.6667, DECIMALS);
+    expect(older.eac).toBeCloseTo(15000, DECIMALS);
     // SPI depends on the date of the request: a number, or null before the start.
-    expect(older?.spi === null || typeof older?.spi === 'number').toBe(true);
-    expect(Object.keys(older?.status ?? {}).sort()).toEqual([
-      'cost',
-      'schedule',
-    ]);
-    expect(older?.status.cost).toBe('OVER_BUDGET');
-    expect(SCHEDULE_STATUSES).toContain(older?.status.schedule);
+    expect(older.spi === null || typeof older.spi === 'number').toBe(true);
+    expect(Object.keys(older.status).sort()).toEqual(['cost', 'schedule']);
+    expect(older.status.cost).toBe('OVER_BUDGET');
+    expect(SCHEDULE_STATUSES).toContain(older.status.schedule);
   });
 });

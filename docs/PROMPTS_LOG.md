@@ -4147,3 +4147,38 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 adelante
 ~~~~
+
+## Prompt 201 — 2026-12-17 09:10:45 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+genail, ahora revisa los wortress y elimina los que ya no tengan cambios pendientes, si hay algo pendiente de mergear a develop avisame
+~~~~
+
+## Prompt 202 — 2026-12-17 09:16:18 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+como verificamos que el linter cumpla
+
+
+
+<pasted_content id="6f75">
+Cero code smells. El código debe estar limpio. Sin bloques comentados, sin variables sin
+usar, sin números o strings mágicos dispersos por el código. Los nombres de variables,
+métodos y clases deben ser descriptivos. La lógica de negocio no debe vivir en los
+controladores. Si una función hace más de una cosa, probablemente deba dividirse. Si un
+bloque de lógica se repite más de dos veces, debe abstraerse. Recomendamos configurar
+un linter en el proyecto — si lo haces, incluye la configuración en el repositorio.
+</pasted_content id="6f75">
+~~~~
+
+## Prompt 203 — 2026-12-17 09:20:46 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+si, divide los componentes pero para que sean mas pequenos, lo importante es que por ejemplo, el calendario que es un componente compartido, siga siendo compartido y unico usando en todas las partes que se encesite, no que se repita su codigo y agrega jscpd
+~~~~

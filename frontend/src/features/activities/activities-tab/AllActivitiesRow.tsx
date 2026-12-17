@@ -4,12 +4,12 @@ import type { Status } from '@/shared/api/types';
 import { colors } from '@/shared/theme/colors';
 import { radius, spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
+import { StatusMark } from '@/shared/ui/StatusMark';
 
 import { activityHealth } from './activityHealth';
 import { activityStatusText } from './activityStatusText';
 import { formatDaysAgo } from './formatDaysAgo';
-import { StatusDot } from './StatusDot';
-import { healthTone } from './statusTone';
+import { healthTone } from './healthTone';
 
 const ROW_MIN_HEIGHT = 60;
 const AGE_FONT_WEIGHT_REGULAR = '400';
@@ -38,7 +38,7 @@ export function AllActivitiesRow({
       accessibilityState={{ selected: isSelected }}
       onPress={onPress}
     >
-      <StatusDot tone={healthTone(activityHealth(status))} />
+      <StatusMark tone={healthTone(activityHealth(status))} />
       <View style={styles.texts}>
         <Text style={styles.name} numberOfLines={1}>
           {name}

@@ -6,8 +6,11 @@ const ICON_SIZE = 24;
 const VIEW_BOX = '0 0 24 24';
 const DOT_RADIUS = 2;
 const DOT_CENTER_X = 12;
+const TOP_DOT_CENTER_Y = 5;
+const MIDDLE_DOT_CENTER_Y = 12;
+const BOTTOM_DOT_CENTER_Y = 19;
 /** Three dots, one above the other. */
-const DOT_CENTERS_Y = [5, 12, 19];
+const DOT_CENTERS_Y = [TOP_DOT_CENTER_Y, MIDDLE_DOT_CENTER_Y, BOTTOM_DOT_CENTER_Y];
 
 export function MoreIcon() {
   return (

@@ -8,7 +8,7 @@ import { FieldMessages } from '@/shared/forms/FieldMessages';
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { spacing } from '@/shared/theme/spacing';
 
-import { nextDay } from './nextDay';
+import { nextDay } from '@/shared/format/nextDay';
 
 const START_DATE_LABEL = 'Fecha de inicio';
 const END_DATE_LABEL = 'Fecha de fin';

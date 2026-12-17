@@ -6,8 +6,7 @@ import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
 import { StatusBadge } from '@/shared/ui/StatusBadge';
-
-import { indicatorTone, TONE_STYLES } from './statusTone';
+import { indicatorTone, TONE_STYLES } from '@/shared/ui/statusTone';
 
 /** The gauge goes from 0 to 2, so the threshold 1 sits in the middle. */
 const GAUGE_MAX_INDEX = 2;

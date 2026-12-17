@@ -1,13 +1,65 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jest"],
-  "jsPlugins": [{ "name": "react-native", "specifier": "oxlint-plugin-react-native" }],
+  "jsPlugins": [
+    {
+      "name": "react-native",
+      "specifier": "oxlint-plugin-react-native"
+    }
+  ],
   "rules": {
     "typescript/no-floating-promises": "error",
     "react-native/no-color-literals": "error",
     "react-native/no-inline-styles": "error",
     "react-native/no-raw-text": "error",
     "react-native/no-single-element-style-arrays": "error",
-    "react-native/no-unused-styles": "error"
-  }
+    "react-native/no-unused-styles": "error",
+    "eslint/no-magic-numbers": [
+      "error",
+      {
+        "ignore": [-1, 0, 1, 2],
+        "ignoreArrayIndexes": true,
+        "ignoreDefaultValues": true,
+        "ignoreEnums": true
+      }
+    ],
+    "eslint/complexity": [
+      "error",
+      {
+        "max": 10
+      }
+    ],
+    "eslint/max-depth": [
+      "error",
+      {
+        "max": 3
+      }
+    ],
+    "eslint/max-lines-per-function": [
+      "error",
+      {
+        "max": 50,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "eslint/id-length": [
+      "error",
+      {
+        "min": 2,
+        "exceptions": ["x", "y", "_"]
+      }
+    ],
+    "eslint/no-warning-comments": "error",
+    "jest/no-commented-out-tests": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "__mocks__/**"],
+      "rules": {
+        "eslint/no-magic-numbers": "off",
+        "eslint/max-lines-per-function": "off"
+      }
+    }
+  ]
 }
