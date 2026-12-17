@@ -5,8 +5,9 @@ import { colors } from '@/shared/theme/colors';
 import { radius, spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
 
+import { PlusIcon } from '../components/PlusIcon';
+
 import { AllActivitiesRow } from './AllActivitiesRow';
-import { PlusIcon } from './PlusIcon';
 
 const LIST_LABEL = 'Actividades del proyecto';
 const CLOSE_LABEL = 'Cerrar la lista';

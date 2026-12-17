@@ -21,12 +21,15 @@ import { TextButton } from '../components/TextButton';
 
 import { FirstActivityIntro } from './FirstActivityIntro';
 import { readActivityInput } from './readActivityInput';
+import { SaveAndAddAnotherButton } from './SaveAndAddAnotherButton';
+import { activityCountText } from './savedActivitiesText';
 
 const SCREEN_TITLE = 'Nueva actividad';
 const CREATE_LABEL = 'Crear';
 const SKIP_LABEL = 'Omitir por ahora';
 const PROJECT_CREATED_MESSAGE = 'Proyecto creado';
 const ACTIVITY_CREATED_MESSAGE = 'Actividad creada';
+const ACTIVITY_SAVED_MESSAGE = 'Actividad guardada';
 const CREATE_FAILED_MESSAGE =
   'No se pudo crear la actividad. Tus datos siguen aquí: inténtalo de nuevo.';
 const DISCARD_TITLE = '¿Descartar la actividad nueva?';
@@ -50,12 +53,18 @@ type CreateActivityScreenProps = {
   projectId: Id;
   /**
    * Present when the project was just created and this form is its second step.
-   * The form then says so, offers "Omitir por ahora" and opens the project when it ends.
+   * The form then says so, offers "Guardar y agregar otra actividad" and "Omitir por ahora",
+   * and opens the project when it ends.
    */
   first?: string;
   /** Reads the project for its dates. Tests pass a fake one; the app uses the API. */
   fetchProject?: (projectId: Id) => Promise<ProjectDetail>;
   createActivity?: (projectId: Id, input: ActivityInput) => Promise<CreatedId>;
+};
+
+type SavedActivity = {
+  id: Id;
+  name: string;
 };
 
 /** "Nueva actividad": the activity's baseline and its first progress update. */
@@ -73,6 +82,7 @@ export function CreateActivityScreen({
   const [errors, setErrors] = useState<FieldErrorMessages>({});
   const [isProjectGone, setIsProjectGone] = useState(false);
   const [isDiscardDialogVisible, setIsDiscardDialogVisible] = useState(false);
+  const [savedActivityNames, setSavedActivityNames] = useState<string[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(
     isFirstActivity ? PROJECT_CREATED_MESSAGE : null,
   );
@@ -101,17 +111,17 @@ export function CreateActivityScreen({
     });
   }
 
-  async function create() {
+  /** Sends the form. Returns the saved activity, or `null` when it was not saved. */
+  async function saveActivity(): Promise<SavedActivity | null> {
     Keyboard.dismiss();
     const reading = readActivityInput(values);
     setErrors(reading.errors ?? {});
     if (reading.input === null || isSubmitting) {
-      return;
+      return null;
     }
     const result = await submit(projectId, reading.input);
     if (result.succeeded) {
-      showCreatedActivity(result.data.id);
-      return;
+      return { id: result.data.id, name: reading.input.name };
     }
     showSaveFailure(result.error, CREATE_FAILED_MESSAGE, {
       showFieldErrors: setErrors,
@@ -119,6 +129,25 @@ export function CreateActivityScreen({
       reloadProject: reload,
       showToast: setToastMessage,
     });
+    return null;
+  }
+
+  async function create() {
+    const saved = await saveActivity();
+    if (saved !== null) {
+      showCreatedActivity(saved.id);
+    }
+  }
+
+  /** Saves this activity and stays, with the form blank for the next one. */
+  async function saveAndAddAnother() {
+    const saved = await saveActivity();
+    if (saved === null) {
+      return;
+    }
+    setSavedActivityNames((names) => [...names, saved.name]);
+    setValues(EMPTY_VALUES);
+    setToastMessage(ACTIVITY_SAVED_MESSAGE);
   }
 
   const frame = { title: SCREEN_TITLE, onClose: close, toastMessage, onToastDismiss: hideToast };
@@ -140,13 +169,19 @@ export function CreateActivityScreen({
     );
   }
 
+  const savedCount = savedActivityNames.length;
+  const finishLabel = savedCount > 0 ? `Terminar con ${activityCountText(savedCount)}` : SKIP_LABEL;
+
+  // Keyed by the activities saved: after "Guardar y agregar otra actividad" the form starts
+  // over, scrolled to the top.
   return (
     <>
       <FormLayout
+        key={savedCount}
         {...frame}
         action={{ label: CREATE_LABEL, onPress: create, isDisabled: isSubmitting }}
       >
-        {isFirstActivity ? <FirstActivityIntro /> : null}
+        {isFirstActivity ? <FirstActivityIntro savedActivityNames={savedActivityNames} /> : null}
         <ActivityForm
           values={values}
           onChange={(change) => setValues((current) => ({ ...current, ...change }))}
@@ -154,7 +189,12 @@ export function CreateActivityScreen({
           projectStartDate={project.startDate}
           projectEndDate={project.endDate}
         />
-        {isFirstActivity ? <TextButton label={SKIP_LABEL} onPress={openProject} /> : null}
+        {isFirstActivity ? (
+          <>
+            <SaveAndAddAnotherButton onPress={saveAndAddAnother} isDisabled={isSubmitting} />
+            <TextButton label={finishLabel} onPress={openProject} />
+          </>
+        ) : null}
       </FormLayout>
       <ConfirmDialog
         visible={isDiscardDialogVisible}

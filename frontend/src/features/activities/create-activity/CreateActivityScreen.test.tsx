@@ -78,4 +78,27 @@ describe('CreateActivityScreen', () => {
 
     expect(await screen.findByText('El presupuesto debe ser mayor que 0.')).toBeOnTheScreen();
   });
+
+  it('saves the first activity and leaves the form blank for another one', async () => {
+    const createActivity = jest.fn(() => Promise.resolve<CreatedId>({ id: 'activity-9' }));
+    await render(
+      <CreateActivityScreen
+        projectId="project-1"
+        first="true"
+        fetchProject={fetchProject}
+        createActivity={createActivity}
+      />,
+    );
+
+    await fillForm('2.000');
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Guardar y agregar otra actividad' }),
+    );
+
+    expect(createActivity).toHaveBeenCalledTimes(1);
+    expect(screen.getByLabelText('Nombre de la actividad')).toHaveDisplayValue('');
+    expect(
+      screen.getByText('Ya guardaste 1 actividad: Capacitación de usuarios.'),
+    ).toBeOnTheScreen();
+  });
 });
