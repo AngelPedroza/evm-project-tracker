@@ -11,7 +11,7 @@ Las métricas no son independientes: cada una se calcula a partir de otras. Esta
 ```mermaid
 flowchart TD
     subgraph N0["Nivel 0: datos ingresados"]
-        CUT["Fecha de corte (proyecto)"]
+        CUT["Fecha de corte (fecha actual)"]
         DATES["Fecha de inicio y fin"]
         BAC["BAC"]
         PCT["% completado"]
@@ -64,8 +64,11 @@ flowchart TD
 
 | Nivel | Métrica | Fórmula | Depende de | Puede no estar disponible |
 |---|---|---|---|---|
-| 0 | BAC, fecha de inicio, fecha de fin, % completado, AC | Ingresados por actividad | — | No |
-| 0 | Fecha de corte | Ingresada por proyecto | — | No |
+| 0 | BAC, fecha de inicio, fecha de fin | Ingresados por actividad al crearla. Son su línea base: no se pueden cambiar después. Si cambian, es otra actividad | — | No |
+| 0 | % completado, AC | Ingresados por actividad. Cada actualización se guarda como un registro nuevo con su fecha; el valor vigente es el del último registro | — | No |
+| 0 | Fecha de corte | No se ingresa ni se guarda: es la fecha actual en el momento de la consulta | — | No |
+| 0 | Fecha de última actualización | Es la fecha del último registro de avance. La pone el sistema al crear la actividad y en cada actualización; corregir un registro no la cambia. Es informativa: no entra en ninguna fórmula | — | No |
+| 0 | Fecha de inicio y fecha de fin del proyecto | Ingresadas por proyecto. Delimitan el rango en el que caben sus actividades; no entran en ninguna fórmula | — | No |
 | 1 | % planificado | (corte − inicio) / (fin − inicio), limitado entre 0 y 1 | Fechas, fecha de corte | No |
 | 2 | PV — Planned Value | % planificado × BAC | % planificado, BAC | No |
 | 2 | EV — Earned Value | % completado × BAC | % completado, BAC | No |
@@ -122,4 +125,5 @@ Estos valores se rechazan al validar la entrada y no llegan al cálculo:
 - BAC menor o igual a 0.
 - % completado fuera del rango de 0 a 100.
 - AC negativo.
-- Fecha de fin anterior o igual a la fecha de inicio.
+- Fecha de fin anterior o igual a la fecha de inicio, en la actividad o en el proyecto.
+- Actividad con fecha de inicio o de fin fuera del rango de fechas de su proyecto.
