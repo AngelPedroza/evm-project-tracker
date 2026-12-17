@@ -3917,3 +3917,11 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 falta un boton de crear nueva actividad, solo pude crear 1 usando la UI
 [Image #14] en el lado de registrar un avance debe aparecer cual es el presupuesto planeado, cuando se le da click el valor previo debe borrarse o eliminar automatico para poner escribir facilmente el nuevo numero, y el avance permite poner cifras superiores a 100, no deberia ser posible.
 ~~~~
+
+## Prompt 178 — 2026-12-17 07:44:01 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Si el boton de una nueva actividad que quede en el filtro es una decision de diseno terrible, deberia ser un boton en negro [Image #15] en la misma altura de actividades que diga "+ Actividad" o un simbolo de suma grande, ambos estarian bien, y retirar la creacion de un boton de filtros, debe ser sencillo saber como crear una actividad
+~~~~
