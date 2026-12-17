@@ -4,13 +4,10 @@ import Svg, { Path } from 'react-native-svg';
 import { colors } from '@/shared/theme/colors';
 import { MIN_TOUCH_TARGET, spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
+import { PillButton } from '@/shared/ui/PillButton';
 
 const CLOSE_LABEL = 'Cancelar';
 const BAR_MIN_HEIGHT = 56;
-const ACTION_MIN_HEIGHT = 36;
-const ACTION_RADIUS = ACTION_MIN_HEIGHT / 2;
-/** Grows the 36 px action to the 48 px touch target without changing how it looks. */
-const ACTION_HIT_SLOP = (MIN_TOUCH_TARGET - ACTION_MIN_HEIGHT) / 2;
 const ICON_SIZE = 24;
 const ICON_VIEW_BOX = '0 0 24 24';
 const ICON_STROKE_WIDTH = 2;
@@ -57,16 +54,14 @@ export function FormBar({ title, onClose, action }: FormBarProps) {
         {title}
       </Text>
       {action ? (
-        <Pressable
-          style={[styles.action, action.isDisabled && styles.disabledAction]}
-          accessibilityRole="button"
-          accessibilityState={{ disabled: action.isDisabled }}
-          disabled={action.isDisabled}
-          hitSlop={{ top: ACTION_HIT_SLOP, bottom: ACTION_HIT_SLOP }}
+        <PillButton
+          label={action.label}
           onPress={action.onPress}
-        >
-          <Text style={styles.actionLabel}>{action.label}</Text>
-        </Pressable>
+          variant="filled"
+          size="compact"
+          isDisabled={action.isDisabled}
+          style={styles.action}
+        />
       ) : null}
     </View>
   );
@@ -94,19 +89,6 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   action: {
-    minHeight: ACTION_MIN_HEIGHT,
     marginRight: spacing.md,
-    paddingHorizontal: spacing.xl,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: ACTION_RADIUS,
-    backgroundColor: colors.surfaceInverse,
-  },
-  disabledAction: {
-    backgroundColor: colors.textDisabled,
-  },
-  actionLabel: {
-    ...typography.textButton,
-    color: colors.textOnInverse,
   },
 });

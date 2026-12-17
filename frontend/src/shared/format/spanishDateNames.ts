@@ -41,3 +41,5 @@ export const WEEKDAY_NAMES = [
 
 /** Sunday first, the same order `Date.getUTCDay()` counts. */
 export const WEEKDAY_ABBREVIATIONS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+export const TODAY_LABEL = 'Hoy';

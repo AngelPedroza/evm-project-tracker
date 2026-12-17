@@ -3,13 +3,12 @@ import { LocaleConfig } from 'react-native-calendars';
 import {
   MONTH_ABBREVIATIONS,
   MONTH_NAMES,
+  TODAY_LABEL,
   WEEKDAY_ABBREVIATIONS,
   WEEKDAY_NAMES,
 } from '@/shared/format/spanishDateNames';
 
 const SPANISH_LOCALE = 'es';
-
-export const TODAY_LABEL = 'Hoy';
 
 /**
  * Spanish names for the texts `react-native-calendars` writes by itself, such as the month it

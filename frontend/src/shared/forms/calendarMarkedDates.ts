@@ -1,5 +1,7 @@
 import type { CalendarProps } from 'react-native-calendars';
 
+import { isSameMonth } from '@/shared/forms/calendarDates';
+
 type MarkedDates = NonNullable<CalendarProps['markedDates']>;
 
 /** A day the calendar shows as a reference, for example "Inicio del proyecto". */
@@ -8,7 +10,7 @@ export type CalendarReference = {
   label: string;
 };
 
-type CalendarMarks = {
+export type CalendarMarks = {
   selectedDate: string;
   today: string;
   isTodaySelectable: boolean;
@@ -38,4 +40,35 @@ export function buildMarkedDates({
   }
   marks[selectedDate] = { ...marks[selectedDate], selected: true };
   return marks;
+}
+
+/** What `CalendarLegend` explains. */
+type CalendarLegendKeys = {
+  showToday: boolean;
+  referenceLabel: string | null;
+};
+
+/**
+ * The legend explains only the marks the month on screen shows. Today's ring shows when today
+ * can be chosen and is neither the selected day nor the reference day. The reference day's grey
+ * circle shows when it is not the selected day, which is a black circle.
+ */
+export function buildLegend(
+  { selectedDate, today, isTodaySelectable, reference }: CalendarMarks,
+  visibleMonth: string,
+): CalendarLegendKeys {
+  const isTodayRingVisible =
+    isTodaySelectable &&
+    isSameMonth(today, visibleMonth) &&
+    today !== selectedDate &&
+    today !== reference?.date;
+  const isReferenceVisible =
+    reference !== undefined &&
+    isSameMonth(reference.date, visibleMonth) &&
+    reference.date !== selectedDate;
+
+  return {
+    showToday: isTodayRingVisible,
+    referenceLabel: isReferenceVisible ? reference.label : null,
+  };
 }

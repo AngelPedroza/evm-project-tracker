@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { TODAY_LABEL } from '@/shared/forms/calendarLocale';
+import { TODAY_LABEL } from '@/shared/format/spanishDateNames';
 import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
