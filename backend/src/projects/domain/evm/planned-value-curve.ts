@@ -17,28 +17,34 @@ export interface PlannedValuePoint {
   percentOfBac: number | null;
 }
 
+export interface PlannedValueCurve {
+  bac: number;
+  points: PlannedValuePoint[];
+}
+
 /**
  * Cumulative planned value of a project, one point per day from its start
- * date to its end date. It depends only on the budget and the dates of the
- * activities, never on their progress or on the current date.
+ * date to its end date, with the project BAC the points are measured against.
+ * It depends only on the budget and the dates of the activities, never on
+ * their progress or on the current date. Without activities there are no points.
  */
 export function plannedValueCurve(
   activities: PlannedActivity[],
   projectStart: Date,
   projectEnd: Date,
-): PlannedValuePoint[] {
-  if (activities.length === 0) {
-    return [];
-  }
-
-  const totalBac = activities.reduce(
+): PlannedValueCurve {
+  const bac = activities.reduce(
     (total, activity) => total + activity.bac,
     NO_VALUE,
   );
 
-  return daysBetween(projectStart, projectEnd).map((date) => {
+  if (activities.length === 0) {
+    return { bac, points: [] };
+  }
+
+  const points = daysBetween(projectStart, projectEnd).map((date) => {
     const pv = plannedValueAt(activities, date);
-    const shareOfBac = safeDivide(pv, totalBac);
+    const shareOfBac = safeDivide(pv, bac);
 
     return {
       date,
@@ -46,6 +52,8 @@ export function plannedValueCurve(
       percentOfBac: shareOfBac === null ? null : shareOfBac * MAX_PERCENT,
     };
   });
+
+  return { bac, points };
 }
 
 function plannedValueAt(activities: PlannedActivity[], date: Date): number {
