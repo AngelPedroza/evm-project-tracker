@@ -1,9 +1,19 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Post,
+  Put,
+} from '@nestjs/common';
 import type { CreatedId } from '../../application/created-id.js';
 import { CreateProjectUseCase } from '../../application/use-cases/create-project.use-case.js';
 import { GetPlannedValueCurveUseCase } from '../../application/use-cases/get-planned-value-curve.use-case.js';
 import { GetProjectUseCase } from '../../application/use-cases/get-project.use-case.js';
 import { ListProjectsUseCase } from '../../application/use-cases/list-projects.use-case.js';
+import { UpdateProjectUseCase } from '../../application/use-cases/update-project.use-case.js';
 import {
   projectInputSchema,
   type ProjectInputBody,
@@ -29,6 +39,7 @@ export class ProjectsController {
     private readonly getProjectUseCase: GetProjectUseCase,
     private readonly getPlannedValueCurveUseCase: GetPlannedValueCurveUseCase,
     private readonly createProjectUseCase: CreateProjectUseCase,
+    private readonly updateProjectUseCase: UpdateProjectUseCase,
   ) {}
 
   @Get()
@@ -50,6 +61,15 @@ export class ProjectsController {
   ): Promise<ProjectDetailResponse> {
     const project = await this.getProjectUseCase.execute(projectId);
     return presentProjectDetail(project);
+  }
+
+  @Put(':projectId')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  updateProject(
+    @Param('projectId', projectIdPipe) projectId: string,
+    @Body({ schema: projectInputSchema }) input: ProjectInputBody,
+  ): Promise<void> {
+    return this.updateProjectUseCase.execute(projectId, input);
   }
 
   @Get(':projectId/planned-value-curve')
