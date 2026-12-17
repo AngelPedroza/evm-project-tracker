@@ -7,6 +7,7 @@ import { CreateProjectUseCase } from './application/use-cases/create-project.use
 import { GetPlannedValueCurveUseCase } from './application/use-cases/get-planned-value-curve.use-case.js';
 import { GetProjectUseCase } from './application/use-cases/get-project.use-case.js';
 import { ListProjectsUseCase } from './application/use-cases/list-projects.use-case.js';
+import { UpdateProjectUseCase } from './application/use-cases/update-project.use-case.js';
 import { httpProviders } from './infrastructure/http/http.providers.js';
 import { ProjectsController } from './infrastructure/http/projects.controller.js';
 import { ObjectIdGenerator } from './infrastructure/object-id.generator.js';
@@ -28,6 +29,7 @@ import { SystemClock } from './infrastructure/system-clock.js';
     GetProjectUseCase,
     GetPlannedValueCurveUseCase,
     CreateProjectUseCase,
+    UpdateProjectUseCase,
     { provide: PROJECT_REPOSITORY, useClass: MongooseProjectRepository },
     { provide: ID_GENERATOR, useClass: ObjectIdGenerator },
     { provide: CLOCK, useClass: SystemClock },
