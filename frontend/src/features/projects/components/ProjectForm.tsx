@@ -6,7 +6,7 @@ import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { TextField } from '@/shared/forms/TextField';
 import { spacing } from '@/shared/theme/spacing';
 
-import { nextDay } from './nextDay';
+import { nextDay } from '@/shared/format/nextDay';
 import type { ProjectFormValues } from './projectFormValues';
 import type { ProjectFormChange } from './useProjectForm';
 

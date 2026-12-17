@@ -4,12 +4,12 @@ import type { CostStatus, ScheduleStatus } from '@/shared/api/types';
 import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
+import { indicatorTone, type StatusTone, TONE_STYLES } from '@/shared/ui/statusTone';
 
-import { indicatorTone, TONE_STYLES } from '../components/projectStatus';
 import { TABULAR_NUMBERS } from './tableLayout';
 
 /** What the mark says to a screen reader, as the design writes it. */
-const MARK_DESCRIPTIONS: Record<keyof typeof TONE_STYLES, string> = {
+const MARK_DESCRIPTIONS: Record<StatusTone, string> = {
   good: 'en 1 o por encima',
   bad: 'por debajo de 1',
   notAvailable: 'no disponible',

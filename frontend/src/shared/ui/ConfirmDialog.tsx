@@ -1,8 +1,9 @@
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import { colors } from '@/shared/theme/colors';
-import { MIN_TOUCH_TARGET, radius, spacing } from '@/shared/theme/spacing';
+import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
+import { Dialog } from '@/shared/ui/Dialog';
 
 type ConfirmDialogProps = {
   visible: boolean;
@@ -14,6 +15,7 @@ type ConfirmDialogProps = {
   onConfirm: () => void;
 };
 
+/** Asks before deleting or discarding. The confirm label is red. */
 export function ConfirmDialog({
   visible,
   title,
@@ -24,73 +26,42 @@ export function ConfirmDialog({
   onConfirm,
 }: ConfirmDialogProps) {
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-      <View style={styles.backdrop}>
-        <View style={styles.dialog} accessibilityRole="alert" accessibilityViewIsModal>
-          <Text style={styles.title} accessibilityRole="header">
-            {title}
-          </Text>
-          <Text style={styles.message}>{message}</Text>
-          <View style={styles.actions}>
-            <Pressable style={styles.action} accessibilityRole="button" onPress={onCancel}>
-              <Text style={styles.actionLabel}>{cancelLabel}</Text>
-            </Pressable>
-            <Pressable style={styles.action} accessibilityRole="button" onPress={onConfirm}>
-              <Text style={[styles.actionLabel, styles.confirmLabel]}>{confirmLabel}</Text>
-            </Pressable>
-          </View>
-        </View>
-      </View>
-    </Modal>
+    <Dialog
+      visible={visible}
+      cancelLabel={cancelLabel}
+      confirmLabel={confirmLabel}
+      onCancel={onCancel}
+      onConfirm={onConfirm}
+      isDestructive
+      style={styles.dialog}
+    >
+      <Text style={styles.title} accessibilityRole="header">
+        {title}
+      </Text>
+      <Text style={styles.message}>{message}</Text>
+    </Dialog>
   );
 }
 
 const styles = StyleSheet.create({
-  backdrop: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.huge,
-    backgroundColor: colors.overlay,
-  },
   dialog: {
-    width: '100%',
+    marginHorizontal: spacing.huge,
     gap: spacing.lg,
     paddingTop: spacing.xxxl,
     paddingLeft: spacing.xxxl,
     paddingRight: spacing.md,
     paddingBottom: spacing.md,
-    borderRadius: radius.xl,
-    backgroundColor: colors.background,
   },
   title: {
     ...typography.barTitle,
     color: colors.text,
     paddingRight: spacing.xl,
   },
+  /** The bottom margin sets the buttons a bit further from the text than the gap. */
   message: {
     ...typography.secondary,
     color: colors.textSecondary,
     paddingRight: spacing.xl,
-  },
-  actions: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    gap: spacing.xs,
-    marginTop: spacing.md,
-  },
-  action: {
-    minWidth: MIN_TOUCH_TARGET,
-    minHeight: MIN_TOUCH_TARGET,
-    paddingHorizontal: spacing.lg,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  actionLabel: {
-    ...typography.textButton,
-    color: colors.text,
-  },
-  confirmLabel: {
-    color: colors.danger,
+    marginBottom: spacing.md,
   },
 });

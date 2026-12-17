@@ -5,11 +5,11 @@ import type { Status } from '@/shared/api/types';
 import { colors } from '@/shared/theme/colors';
 import { radius, spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
+import { StatusMark } from '@/shared/ui/StatusMark';
 
 import { activityHealth } from './activityHealth';
 import { activityStatusText } from './activityStatusText';
-import { StatusDot } from './StatusDot';
-import { healthTone } from './statusTone';
+import { healthTone } from './healthTone';
 
 export const CHIP_HEIGHT = 36;
 /** Grows a 36 px chip to a 48 px touch target. */
@@ -36,7 +36,7 @@ export function ActivityChip({ name, status, isSelected, onPress, onLayout }: Ac
       onPress={onPress}
       onLayout={onLayout}
     >
-      <StatusDot tone={healthTone(activityHealth(status))} />
+      <StatusMark tone={healthTone(activityHealth(status))} />
       <Text style={[styles.name, { color: textColor }]}>{name}</Text>
     </Pressable>
   );

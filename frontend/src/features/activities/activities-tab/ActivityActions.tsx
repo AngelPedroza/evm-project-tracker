@@ -1,6 +1,8 @@
+import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import type { Id } from '@/shared/api/types';
 import { colors } from '@/shared/theme/colors';
 import { MIN_TOUCH_TARGET, radius, spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
@@ -11,25 +13,38 @@ const OUTLINE_WIDTH = 1;
 const SAFE_AREA_EDGES = ['bottom'] as const;
 
 type ActivityActionsProps = {
-  onUpdateProgress: () => void;
-  onEdit: () => void;
+  projectId: Id;
+  activityId: Id;
 };
 
-/** The two buttons fixed at the bottom of the tab. They never move with the content. */
-export function ActivityActions({ onUpdateProgress, onEdit }: ActivityActionsProps) {
+/**
+ * The two buttons fixed at the bottom of the tab. They never move with the content.
+ * Each opens its form for the chosen activity.
+ */
+export function ActivityActions({ projectId, activityId }: ActivityActionsProps) {
+  const router = useRouter();
+  const params = { projectId, activityId };
+
   return (
     <SafeAreaView edges={SAFE_AREA_EDGES} style={styles.actions}>
       <Pressable
         style={[styles.button, styles.primaryButton]}
         accessibilityRole="button"
-        onPress={onUpdateProgress}
+        onPress={() =>
+          router.push({
+            pathname: '/projects/[projectId]/activity/[activityId]/update-progress',
+            params,
+          })
+        }
       >
         <Text style={[styles.label, styles.primaryLabel]}>{UPDATE_PROGRESS_LABEL}</Text>
       </Pressable>
       <Pressable
         style={[styles.button, styles.secondaryButton]}
         accessibilityRole="button"
-        onPress={onEdit}
+        onPress={() =>
+          router.push({ pathname: '/projects/[projectId]/activity/[activityId]/edit', params })
+        }
       >
         <Text style={styles.label}>{EDIT_LABEL}</Text>
       </Pressable>

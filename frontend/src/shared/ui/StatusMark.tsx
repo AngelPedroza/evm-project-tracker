@@ -1,22 +1,22 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '@/shared/theme/colors';
-import type { StatusTone } from './statusTone';
-import { TONE_STYLES } from './statusTone';
 
-const DOT_SIZE = 18;
+import { type StatusTone, TONE_STYLES } from './statusTone';
+
+const MARK_SIZE = 18;
 const ICON_FONT_SIZE = 9;
 
-type StatusDotProps = {
+type StatusMarkProps = {
   tone: StatusTone;
 };
 
-/** The round mark of a status, with its icon. The text goes next to it. */
-export function StatusDot({ tone }: StatusDotProps) {
+/** The round mark with the status icon that goes before a status text. */
+export function StatusMark({ tone }: StatusMarkProps) {
   const { icon, markColor } = TONE_STYLES[tone];
 
   return (
-    <View style={[styles.dot, { backgroundColor: markColor }]}>
+    <View style={[styles.mark, { backgroundColor: markColor }]}>
       <Text style={styles.icon} accessible={false}>
         {icon}
       </Text>
@@ -25,10 +25,10 @@ export function StatusDot({ tone }: StatusDotProps) {
 }
 
 const styles = StyleSheet.create({
-  dot: {
-    width: DOT_SIZE,
-    height: DOT_SIZE,
-    borderRadius: DOT_SIZE / 2,
+  mark: {
+    width: MARK_SIZE,
+    height: MARK_SIZE,
+    borderRadius: MARK_SIZE / 2,
     alignItems: 'center',
     justifyContent: 'center',
   },

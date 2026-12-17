@@ -3,11 +3,12 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { Status } from '@/shared/api/types';
 import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
+import { TONE_STYLES } from '@/shared/ui/statusTone';
+import { StatusMark } from '@/shared/ui/StatusMark';
 
 import { activityHealth } from './activityHealth';
 import { activityStatusText } from './activityStatusText';
-import { StatusDot } from './StatusDot';
-import { healthTone, TONE_STYLES } from './statusTone';
+import { healthTone } from './healthTone';
 
 type ActivityStatusLineProps = {
   status: Status;
@@ -18,7 +19,7 @@ export function ActivityStatusLine({ status }: ActivityStatusLineProps) {
 
   return (
     <View style={styles.line}>
-      <StatusDot tone={tone} />
+      <StatusMark tone={tone} />
       <Text style={[styles.text, { color: TONE_STYLES[tone].textColor }]}>
         {activityStatusText(status)}
       </Text>

@@ -43,10 +43,11 @@ Expo Go debe ser compatible con la versión del SDK de Expo del proyecto, que es
 ```bash
 npm test
 npm run typecheck
+npm run lint
 npx expo-doctor
 ```
 
-El primero ejecuta las pruebas con Jest. El segundo revisa los tipos de TypeScript. El tercero revisa que las dependencias y la configuración de Expo sean consistentes.
+El primero ejecuta las pruebas con Jest. El segundo revisa los tipos de TypeScript. El tercero corre oxlint, con su configuración en `.oxlintrc.json`, que falla también con advertencias, y después jscpd, que falla si encuentra código repetido (configuración en `.jscpd.json`). El cuarto revisa que las dependencias y la configuración de Expo sean consistentes.
 
 ## Estructura
 

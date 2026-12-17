@@ -6,9 +6,9 @@ import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
 import { StatusBadge } from '@/shared/ui/StatusBadge';
+import { indicatorTone, TONE_STYLES } from '@/shared/ui/statusTone';
 
 import { INDEX_THRESHOLD, indexMeterPercent, THRESHOLD_PERCENT } from './indexMeterScale';
-import { indicatorTone, TONE_STYLES } from './projectStatus';
 
 const THRESHOLD_TEXT = String(INDEX_THRESHOLD);
 const THRESHOLD_DESCRIPTION = `El umbral es ${THRESHOLD_TEXT}.`;

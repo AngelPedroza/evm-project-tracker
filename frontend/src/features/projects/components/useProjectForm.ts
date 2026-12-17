@@ -31,3 +31,6 @@ export function useProjectForm(initialValues: ProjectFormValues) {
     hasChanges: !haveSameProjectValues(values, initialValues),
   };
 }
+
+/** What `useProjectForm` returns. The hooks that send the form receive it. */
+export type ProjectFormState = ReturnType<typeof useProjectForm>;

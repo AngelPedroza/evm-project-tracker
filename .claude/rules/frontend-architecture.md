@@ -31,12 +31,13 @@ Hay tres features y cada vista es una carpeta dentro de la suya:
 
 Lo que comparten las vistas de una misma feature va en su carpeta `components`.
 
-`shared` tiene: `api` (cliente HTTP, tipos del contrato y una función por endpoint), `hooks` (`useApiQuery`, `useApiMutation`, `useProjectDetail`, `useRefetchOnFocus` y `useNotice`), `ui`, `forms`, `format` y `theme`.
+`shared` tiene: `api` (cliente HTTP, tipos del contrato y una función por endpoint), `hooks` (`useApiQuery`, `useApiMutation`, `useProjectDetail`, `useRefetchOnFocus`, `useNotice` y `useToastMessage`), `ui`, `forms`, `format` y `theme`.
 
 Convenciones:
 
 - Un componente por archivo. Las pruebas van junto al archivo que prueban.
 - Las funciones puras (ordenar, filtrar, dar formato) van en archivos propios, sin React.
+- El mensaje de error de un `Toast` (por ejemplo, por qué falló un guardado) se guarda con `useToastMessage()`.
 - Un aviso de éxito se muestra en la pantalla de destino, no en el formulario: el formulario llama a `setNotice(texto)` antes de navegar y la pantalla de destino llama a `useNotice()`, que lo muestra una sola vez al recibir el foco.
 - Las pantallas no llaman a `fetch`: usan los hooks, y los hooks reciben la función del API como argumento.
 - Las tres vistas del resumen reciben las mismas props y se registran en `summaryViews.ts`. Una vista nueva es una carpeta nueva y una línea en ese archivo.

@@ -12,7 +12,7 @@ const CLOSE_LABEL = 'Cancelar';
 const SUBMIT_MIN_HEIGHT = 36;
 const SUBMIT_HIT_SLOP = { top: spacing.sm, bottom: spacing.sm };
 
-type FormSubmit = {
+export type FormSubmit = {
   label: string;
   onPress: () => void;
   /** While it is true the button is disabled, so the form is not sent twice. */

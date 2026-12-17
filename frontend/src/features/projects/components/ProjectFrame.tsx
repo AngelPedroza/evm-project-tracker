@@ -1,6 +1,5 @@
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { Edge } from 'react-native-safe-area-context';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,10 +13,10 @@ import { Toast } from '@/shared/ui/Toast';
 import { DeleteProjectDialog } from './DeleteProjectDialog';
 import { ProjectActionsMenu } from './ProjectActionsMenu';
 import { ProjectAppBar } from './ProjectAppBar';
+import { useProjectDeletion } from './useProjectDeletion';
 
 /** The bar shows it while the project is loading or could not be read. */
 const UNKNOWN_PROJECT_TITLE = 'Proyecto';
-const DELETE_FAILED_MESSAGE = 'No se pudo eliminar el proyecto. Inténtalo de nuevo.';
 const PROJECT_LIST_ROUTE = '/';
 const EDIT_PROJECT_ROUTE = '/projects/[projectId]/edit';
 const SAFE_AREA_EDGES: Edge[] = ['top'];
@@ -36,20 +35,7 @@ export function ProjectFrame({ projectId, children }: ProjectFrameProps) {
   const router = useRouter();
   const { data: project, reload } = useProjectDetail(projectId);
   useRefetchOnFocus(reload);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [failureMessage, setFailureMessage] = useState<string | null>(null);
-  const hideFailure = useCallback(() => setFailureMessage(null), []);
-
-  function askToDelete() {
-    setIsMenuOpen(false);
-    setIsDeleteDialogOpen(true);
-  }
-
-  function showDeleteFailure() {
-    setIsDeleteDialogOpen(false);
-    setFailureMessage(DELETE_FAILED_MESSAGE);
-  }
+  const deletion = useProjectDeletion();
 
   return (
     <SafeAreaView style={styles.screen} edges={SAFE_AREA_EDGES}>
@@ -63,24 +49,26 @@ export function ProjectFrame({ projectId, children }: ProjectFrameProps) {
               : {
                   onEdit: () =>
                     router.push({ pathname: EDIT_PROJECT_ROUTE, params: { projectId } }),
-                  onMoreActions: () => setIsMenuOpen(true),
+                  onMoreActions: deletion.openMenu,
                 }
           }
         />
         <View style={styles.body}>{children}</View>
-        {isMenuOpen ? (
-          <ProjectActionsMenu onDelete={askToDelete} onClose={() => setIsMenuOpen(false)} />
+        {deletion.isMenuOpen ? (
+          <ProjectActionsMenu onDelete={deletion.askToDelete} onClose={deletion.closeMenu} />
         ) : null}
-        {failureMessage ? <Toast message={failureMessage} onDismiss={hideFailure} /> : null}
+        {deletion.failureMessage ? (
+          <Toast message={deletion.failureMessage} onDismiss={deletion.hideFailure} />
+        ) : null}
       </View>
       {project ? (
         <DeleteProjectDialog
-          visible={isDeleteDialogOpen}
+          visible={deletion.isDeleteDialogOpen}
           projectId={projectId}
           projectName={project.name}
           activityCount={project.activities.length}
-          onCancel={() => setIsDeleteDialogOpen(false)}
-          onFailed={showDeleteFailure}
+          onCancel={deletion.cancelDelete}
+          onFailed={deletion.showDeleteFailure}
         />
       ) : null}
     </SafeAreaView>

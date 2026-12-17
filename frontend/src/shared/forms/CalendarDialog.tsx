@@ -1,51 +1,17 @@
-import { useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { Calendar } from 'react-native-calendars';
+import { StyleSheet } from 'react-native';
 
 import '@/shared/forms/calendarLocale';
-import { parseDateOnly } from '@/shared/format/dateOnly';
-import { formatDateWithWeekday, formatMonthAndYear } from '@/shared/format/formatDateOnly';
-import { CalendarDay } from '@/shared/forms/CalendarDay';
-import { CalendarLegend } from '@/shared/forms/CalendarLegend';
-import { CalendarMonthGrid } from '@/shared/forms/CalendarMonthGrid';
-import { CalendarNavigation } from '@/shared/forms/CalendarNavigation';
-import { CalendarWeekdayNames } from '@/shared/forms/CalendarWeekdayNames';
-import {
-  addMonths,
-  addYears,
-  clampToRange,
-  type DateRange,
-  firstMonthOfYear,
-  hasSelectableDay,
-  isSameMonth,
-  isWithinRange,
-  lastMonthOfYear,
-  monthStartOf,
-  todayDateOnly,
-} from '@/shared/forms/calendarDates';
-import { buildMarkedDates, type CalendarReference } from '@/shared/forms/calendarMarkedDates';
-import { colors } from '@/shared/theme/colors';
-import { MIN_TOUCH_TARGET, radius, spacing } from '@/shared/theme/spacing';
-import { typography } from '@/shared/theme/typography';
+import { CalendarDaysView } from '@/shared/forms/CalendarDaysView';
+import { CalendarHeading } from '@/shared/forms/CalendarHeading';
+import { CalendarMonthsView } from '@/shared/forms/CalendarMonthsView';
+import type { DateRange } from '@/shared/forms/calendarDates';
+import type { CalendarReference } from '@/shared/forms/calendarMarkedDates';
+import { useCalendarState } from '@/shared/forms/useCalendarState';
+import { spacing } from '@/shared/theme/spacing';
+import { Dialog } from '@/shared/ui/Dialog';
 
-const MONDAY = 1;
-const NO_WEEK_MARGIN = 0;
-const NO_PADDING = 0;
-const MONTH_PICKER_INDICATOR = '▾';
 const CANCEL_LABEL = 'Cancelar';
 const ACCEPT_LABEL = 'Aceptar';
-const PREVIOUS_MONTH_LABEL = 'Mes anterior';
-const NEXT_MONTH_LABEL = 'Mes siguiente';
-const PREVIOUS_YEAR_LABEL = 'Año anterior';
-const NEXT_YEAR_LABEL = 'Año siguiente';
-
-const CALENDAR_THEME = {
-  calendarBackground: colors.background,
-  weekVerticalMargin: NO_WEEK_MARGIN,
-};
-
-/** The days of one month, or the twelve months of one year to jump faster. */
-type CalendarView = 'days' | 'months';
 
 type CalendarDialogProps = {
   /** The field's label, for example "Fecha de inicio". */
@@ -76,162 +42,49 @@ export function CalendarDialog({
   onAccept,
 }: CalendarDialogProps) {
   const range: DateRange = { minDate, maxDate };
-  const [today] = useState(todayDateOnly);
-  const [selectedDate, setSelectedDate] = useState(() => initialDate ?? clampToRange(today, range));
-  const [visibleMonth, setVisibleMonth] = useState(() => monthStartOf(selectedDate));
-  const [view, setView] = useState<CalendarView>('days');
-
-  const { year } = parseDateOnly(visibleMonth);
-  const isTodaySelectable = isWithinRange(today, range);
-  const isReferenceVisible =
-    reference !== undefined &&
-    isSameMonth(reference.date, visibleMonth) &&
-    reference.date !== selectedDate;
-  const isTodayRingVisible =
-    isTodaySelectable &&
-    isSameMonth(today, visibleMonth) &&
-    today !== selectedDate &&
-    today !== reference?.date;
-
-  const showMonth = (monthStart: string) => {
-    setVisibleMonth(monthStart);
-    setView('days');
-  };
+  const calendar = useCalendarState(initialDate, range);
 
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={onCancel}>
-      <View style={styles.backdrop}>
-        <View style={styles.dialog} accessibilityViewIsModal>
-          <Text style={styles.title} accessibilityRole="header">
-            {title}
-          </Text>
-          <Text style={styles.selectedDate}>{formatDateWithWeekday(selectedDate)}</Text>
-          {note ? <Text style={styles.note}>{note}</Text> : null}
-
-          {view === 'days' ? (
-            <>
-              <CalendarNavigation
-                label={`${formatMonthAndYear(visibleMonth)} ${MONTH_PICKER_INDICATOR}`}
-                onPressLabel={() => setView('months')}
-                previousLabel={PREVIOUS_MONTH_LABEL}
-                nextLabel={NEXT_MONTH_LABEL}
-                canGoPrevious={hasSelectableDay(addMonths(visibleMonth, -1), range)}
-                canGoNext={hasSelectableDay(addMonths(visibleMonth, 1), range)}
-                onPrevious={() => setVisibleMonth(addMonths(visibleMonth, -1))}
-                onNext={() => setVisibleMonth(addMonths(visibleMonth, 1))}
-              />
-              <Calendar
-                initialDate={visibleMonth}
-                minDate={minDate}
-                maxDate={maxDate}
-                firstDay={MONDAY}
-                hideExtraDays
-                markedDates={buildMarkedDates({
-                  selectedDate,
-                  today,
-                  isTodaySelectable,
-                  reference,
-                })}
-                onDayPress={(day) => setSelectedDate(day.dateString)}
-                dayComponent={CalendarDay}
-                customHeader={CalendarWeekdayNames}
-                theme={CALENDAR_THEME}
-                style={styles.calendar}
-              />
-              <CalendarLegend
-                showToday={isTodayRingVisible}
-                referenceLabel={isReferenceVisible ? reference.label : null}
-              />
-            </>
-          ) : (
-            <>
-              <CalendarNavigation
-                label={String(year)}
-                previousLabel={PREVIOUS_YEAR_LABEL}
-                nextLabel={NEXT_YEAR_LABEL}
-                canGoPrevious={hasSelectableDay(lastMonthOfYear(year - 1), range)}
-                canGoNext={hasSelectableDay(firstMonthOfYear(year + 1), range)}
-                onPrevious={() => setVisibleMonth(addYears(visibleMonth, -1))}
-                onNext={() => setVisibleMonth(addYears(visibleMonth, 1))}
-              />
-              <CalendarMonthGrid
-                year={year}
-                selectedDate={selectedDate}
-                today={today}
-                range={range}
-                onSelectMonth={showMonth}
-              />
-            </>
-          )}
-
-          <View style={styles.actions}>
-            <Pressable style={styles.action} accessibilityRole="button" onPress={onCancel}>
-              <Text style={styles.actionLabel}>{CANCEL_LABEL}</Text>
-            </Pressable>
-            <Pressable
-              style={styles.action}
-              accessibilityRole="button"
-              onPress={() => onAccept(selectedDate)}
-            >
-              <Text style={styles.actionLabel}>{ACCEPT_LABEL}</Text>
-            </Pressable>
-          </View>
-        </View>
-      </View>
-    </Modal>
+    <Dialog
+      visible
+      cancelLabel={CANCEL_LABEL}
+      confirmLabel={ACCEPT_LABEL}
+      onCancel={onCancel}
+      onConfirm={() => onAccept(calendar.selectedDate)}
+      style={styles.dialog}
+    >
+      <CalendarHeading title={title} selectedDate={calendar.selectedDate} note={note} />
+      {calendar.isShowingDays ? (
+        <CalendarDaysView
+          visibleMonth={calendar.visibleMonth}
+          selectedDate={calendar.selectedDate}
+          today={calendar.today}
+          range={range}
+          reference={reference}
+          onShowMonth={calendar.showMonth}
+          onSelectDay={calendar.selectDay}
+          onOpenMonths={calendar.openMonths}
+        />
+      ) : (
+        <CalendarMonthsView
+          visibleMonth={calendar.visibleMonth}
+          selectedDate={calendar.selectedDate}
+          today={calendar.today}
+          range={range}
+          onShowMonth={calendar.showMonth}
+          onPickMonth={calendar.pickMonth}
+        />
+      )}
+    </Dialog>
   );
 }
 
 const styles = StyleSheet.create({
-  backdrop: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.xxxl,
-    backgroundColor: colors.overlay,
-  },
   dialog: {
-    width: '100%',
+    marginHorizontal: spacing.xxxl,
     gap: spacing.md,
     paddingTop: spacing.xxl,
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.md,
-    borderRadius: radius.xl,
-    backgroundColor: colors.background,
-  },
-  title: {
-    ...typography.secondary,
-    color: colors.textSecondary,
-    paddingHorizontal: spacing.xs,
-  },
-  selectedDate: {
-    ...typography.calendarDate,
-    color: colors.text,
-    paddingHorizontal: spacing.xs,
-  },
-  note: {
-    ...typography.caption,
-    color: colors.textSecondary,
-    paddingHorizontal: spacing.xs,
-  },
-  calendar: {
-    paddingLeft: NO_PADDING,
-    paddingRight: NO_PADDING,
-  },
-  actions: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    gap: spacing.xs,
-  },
-  action: {
-    minWidth: MIN_TOUCH_TARGET,
-    minHeight: MIN_TOUCH_TARGET,
-    paddingHorizontal: spacing.lg,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  actionLabel: {
-    ...typography.textButton,
-    color: colors.text,
   },
 });
