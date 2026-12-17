@@ -18,4 +18,6 @@ export const colors = {
   statusGoodText: '#0b5548',
   statusNotAvailable: '#737373',
   statusNotAvailableText: '#525252',
+  seriesPlanned: '#257de0',
+  seriesEarned: '#00b894',
 } as const;
