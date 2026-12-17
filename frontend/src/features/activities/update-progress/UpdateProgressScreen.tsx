@@ -1,23 +1,54 @@
-import { useRouter } from 'expo-router';
+import { useState } from 'react';
 
-import { PlaceholderScreen } from '../components/PlaceholderScreen';
+import * as activitiesApi from '@/shared/api/activitiesApi';
+import type { CreatedId, Id, ProgressInput, ProjectDetail } from '@/shared/api/types';
+import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
+
+import { ActivityFormFallback } from '../components/ActivityFormFallback';
+
+import { UpdateProgressForm } from './UpdateProgressForm';
 
 const SCREEN_TITLE = 'Actualizar avance';
-const CANCEL_LABEL = 'Cancelar';
 
 type UpdateProgressScreenProps = {
-  projectId: string;
-  activityId: string;
+  projectId: Id;
+  activityId: Id;
+  /** Reads the project. Tests pass a fake one; the app uses the API. */
+  fetchProject?: (projectId: Id) => Promise<ProjectDetail>;
+  addProgressUpdate?: (projectId: Id, activityId: Id, input: ProgressInput) => Promise<CreatedId>;
 };
 
-export function UpdateProgressScreen({ projectId, activityId }: UpdateProgressScreenProps) {
-  const router = useRouter();
+/** "Actualizar avance": records a new progress update of the activity, dated today. */
+export function UpdateProgressScreen({
+  projectId,
+  activityId,
+  fetchProject,
+  addProgressUpdate = activitiesApi.addProgressUpdate,
+}: UpdateProgressScreenProps) {
+  const { data: project, error, reload } = useProjectDetail(projectId, fetchProject);
+  const [isActivityGone, setIsActivityGone] = useState(false);
+  const activity = project?.activities.find((candidate) => candidate.id === activityId);
+
+  if (project === null || activity === undefined || isActivityGone) {
+    return (
+      <ActivityFormFallback
+        title={SCREEN_TITLE}
+        projectId={projectId}
+        isProjectLoaded={project !== null}
+        loadError={error}
+        onRetry={reload}
+      />
+    );
+  }
 
   return (
-    <PlaceholderScreen
+    <UpdateProgressForm
       title={SCREEN_TITLE}
-      params={{ projectId, activityId }}
-      links={[{ label: CANCEL_LABEL, onPress: () => router.back() }]}
+      projectId={projectId}
+      activity={activity}
+      addProgressUpdate={addProgressUpdate}
+      onActivityGone={() => setIsActivityGone(true)}
+      onReloadProject={reload}
     />
   );
 }
