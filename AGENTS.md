@@ -113,7 +113,8 @@ El resumen de un proyecto se mide en pantallas: con cualquiera de sus tres vista
 
 - La pestaña "Actividades" de un proyecto muestra un selector de actividades y, debajo, el detalle de la actividad elegida en la misma pantalla. No hay una pantalla de detalle aparte ni una lista de tarjetas.
 - El selector ordena primero las actividades con problemas y, entre ellas, la que lleva más tiempo sin actualizarse.
-- Un botón fijo "Todas" abre la lista completa, con el estado y la antigüedad de cada actividad. "Nueva actividad" está en esa lista.
+- Un botón fijo "Todas" abre la lista completa, con el estado y la antigüedad de cada actividad. Esa lista solo sirve para elegir: no crea actividades.
+- Las actividades se crean con el botón negro "+ Actividad", a la derecha de las pestañas "Resumen" y "Actividades" y visible en las dos. Así se ve siempre cómo crear una actividad.
 - El detalle muestra presupuesto, gastado, completado, la fecha de la última actualización y cuánto avanzó el plan desde entonces, además de los indicadores. Ese avance del plan se calcula con la fecha del último registro de avance.
 - La pestaña es una sola pantalla de teléfono (390 × 844), sin scroll. Los botones "Actualizar avance" y "Editar" van fijos en la parte inferior: no se mueven según el contenido de la actividad.
 - La comparación entre actividades vive en el resumen del proyecto ("Por actividad"), no en esta pestaña.

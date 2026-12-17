@@ -1,18 +1,13 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { Activity, Id } from '@/shared/api/types';
 import { colors } from '@/shared/theme/colors';
 import { radius, spacing } from '@/shared/theme/spacing';
-import { typography } from '@/shared/theme/typography';
-
-import { PlusIcon } from '../components/PlusIcon';
 
 import { AllActivitiesRow } from './AllActivitiesRow';
 
 const LIST_LABEL = 'Actividades del proyecto';
 const CLOSE_LABEL = 'Cerrar la lista';
-const NEW_ACTIVITY_LABEL = 'Nueva actividad';
-const NEW_ACTIVITY_MIN_HEIGHT = 52;
 const MENU_BORDER_WIDTH = 1;
 const MENU_SHADOW = '0 6px 20px rgba(0, 0, 0, 0.2)';
 
@@ -21,7 +16,6 @@ type AllActivitiesListProps = {
   activities: Activity[];
   selectedId: Id;
   onSelect: (activityId: Id) => void;
-  onCreate: () => void;
   onClose: () => void;
 };
 
@@ -33,7 +27,6 @@ export function AllActivitiesList({
   activities,
   selectedId,
   onSelect,
-  onCreate,
   onClose,
 }: AllActivitiesListProps) {
   return (
@@ -58,10 +51,6 @@ export function AllActivitiesList({
               />
             ))}
           </ScrollView>
-          <Pressable style={styles.newActivity} accessibilityRole="menuitem" onPress={onCreate}>
-            <PlusIcon />
-            <Text style={styles.newActivityLabel}>{NEW_ACTIVITY_LABEL}</Text>
-          </Pressable>
         </View>
       </View>
     </View>
@@ -89,19 +78,5 @@ const styles = StyleSheet.create({
   rows: {
     flexGrow: 0,
     flexShrink: 1,
-  },
-  newActivity: {
-    minHeight: NEW_ACTIVITY_MIN_HEIGHT,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    marginTop: spacing.xs,
-    paddingHorizontal: spacing.lg,
-    borderTopWidth: MENU_BORDER_WIDTH,
-    borderTopColor: colors.border,
-  },
-  newActivityLabel: {
-    ...typography.button,
-    color: colors.text,
   },
 });

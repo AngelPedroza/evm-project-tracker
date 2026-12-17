@@ -3,8 +3,7 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { colors } from '@/shared/theme/colors';
 import { MIN_TOUCH_TARGET, radius, spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
-
-import { PlusIcon } from '../components/PlusIcon';
+import { PlusIcon } from '@/shared/ui/PlusIcon';
 
 const LABEL = 'Guardar y agregar otra actividad';
 const OUTLINE_WIDTH = 1;
