@@ -1078,3 +1078,11 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 Si tienes razon la B seria la mejor en este caso, crea por favor las tareas de cada uno de estos flujos con las dependencias de lo que ya este creado, un caso de uso depende de las entidades y los repos, y se entregan a los endpoints, corrigeme si me equivoco, asi que el orden para crear el proyecto seria carpetas, entidades, que son unicas, despues endpoints, despues mongoose, depsues conectamos con los casos de uso y cada uno seria una tarea.
 ~~~~
+
+## Prompt 94 — 2026-12-16 20:13:15 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+beuno dejemos listo el env de el backend por favor
+~~~~

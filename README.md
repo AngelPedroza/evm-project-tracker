@@ -127,3 +127,19 @@ Estos valores se rechazan al validar la entrada y no llegan al cálculo:
 - AC negativo.
 - Fecha de fin anterior o igual a la fecha de inicio, en la actividad o en el proyecto.
 - Actividad con fecha de inicio o de fin fuera del rango de fechas de su proyecto.
+
+## Base de datos local
+
+MongoDB corre en un contenedor de Docker. Hace falta tener Docker en ejecución.
+
+| Acción | Comando |
+|---|---|
+| Levantar MongoDB | `docker compose up -d` |
+| Ver si está listo | `docker compose ps` (la columna de estado dice `healthy`) |
+| Detenerlo y conservar los datos | `docker compose down` |
+| Detenerlo y borrar los datos | `docker compose down -v` |
+
+- Escucha en `mongodb://localhost:27017`. La base de datos se llama `evm_project_tracker`.
+- La primera vez que arranca con el volumen vacío ejecuta `infra/mongo-init/01-create-collections.js`, que crea la colección `projects`. Es la única colección: cada proyecto es un documento con sus actividades y sus registros de avance adentro.
+- Los datos viven en el volumen `mongodb-data`, así que sobreviven a reiniciar el contenedor.
+- Es un entorno local, sin usuario ni contraseña. No sirve para producción.
