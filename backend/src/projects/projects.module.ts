@@ -3,6 +3,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { CLOCK } from './application/ports/clock.js';
 import { ID_GENERATOR } from './application/ports/id-generator.js';
 import { PROJECT_REPOSITORY } from './application/ports/project-repository.js';
+import { CreateProjectUseCase } from './application/use-cases/create-project.use-case.js';
 import { GetPlannedValueCurveUseCase } from './application/use-cases/get-planned-value-curve.use-case.js';
 import { GetProjectUseCase } from './application/use-cases/get-project.use-case.js';
 import { ListProjectsUseCase } from './application/use-cases/list-projects.use-case.js';
@@ -26,6 +27,7 @@ import { SystemClock } from './infrastructure/system-clock.js';
     ListProjectsUseCase,
     GetProjectUseCase,
     GetPlannedValueCurveUseCase,
+    CreateProjectUseCase,
     { provide: PROJECT_REPOSITORY, useClass: MongooseProjectRepository },
     { provide: ID_GENERATOR, useClass: ObjectIdGenerator },
     { provide: CLOCK, useClass: SystemClock },

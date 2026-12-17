@@ -1,7 +1,13 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import type { CreatedId } from '../../application/created-id.js';
+import { CreateProjectUseCase } from '../../application/use-cases/create-project.use-case.js';
 import { GetPlannedValueCurveUseCase } from '../../application/use-cases/get-planned-value-curve.use-case.js';
 import { GetProjectUseCase } from '../../application/use-cases/get-project.use-case.js';
 import { ListProjectsUseCase } from '../../application/use-cases/list-projects.use-case.js';
+import {
+  projectInputSchema,
+  type ProjectInputBody,
+} from './dto/project-input.schema.js';
 import {
   presentPlannedValueCurve,
   type PlannedValueCurveResponse,
@@ -22,12 +28,20 @@ export class ProjectsController {
     private readonly listProjectsUseCase: ListProjectsUseCase,
     private readonly getProjectUseCase: GetProjectUseCase,
     private readonly getPlannedValueCurveUseCase: GetPlannedValueCurveUseCase,
+    private readonly createProjectUseCase: CreateProjectUseCase,
   ) {}
 
   @Get()
   async listProjects(): Promise<ProjectSummaryResponse[]> {
     const projects = await this.listProjectsUseCase.execute();
     return projects.map(presentProjectSummary);
+  }
+
+  @Post()
+  createProject(
+    @Body({ schema: projectInputSchema }) input: ProjectInputBody,
+  ): Promise<CreatedId> {
+    return this.createProjectUseCase.execute(input);
   }
 
   @Get(':projectId')
