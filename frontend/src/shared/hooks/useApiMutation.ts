@@ -1,11 +1,9 @@
 import { useCallback, useRef, useState } from 'react';
-
-import { toApiError } from '@/shared/api/ApiError';
 import type { ApiError } from '@/shared/api/ApiError';
+import { toApiError } from '@/shared/api/ApiError';
 
 export type SubmitResult<TResult> =
-  | { succeeded: true; data: TResult }
-  | { succeeded: false; error: ApiError };
+  { succeeded: true; data: TResult } | { succeeded: false; error: ApiError };
 
 export type ApiMutation<TArgs extends readonly unknown[], TResult> = {
   submit: (...args: TArgs) => Promise<SubmitResult<TResult>>;

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-
-import { toApiError } from '@/shared/api/ApiError';
 import type { ApiError } from '@/shared/api/ApiError';
+import { toApiError } from '@/shared/api/ApiError';
 
 type QueryState<TData> = {
   data: TData | null;
@@ -29,6 +28,7 @@ export function useApiQuery<TArgs extends readonly unknown[], TData>(
   });
   const [reloadCount, setReloadCount] = useState(0);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the arguments are listed one by one, so a new array with the same values does not read again, and reloadCount is the trigger of reload().
   useEffect(() => {
     let isLatestRead = true;
     setState((previous) => ({ ...previous, isLoading: true, error: null }));
@@ -48,7 +48,6 @@ export function useApiQuery<TArgs extends readonly unknown[], TData>(
     return () => {
       isLatestRead = false;
     };
-    // The arguments are listed one by one so a new array with the same values does not read again.
   }, [apiFunction, reloadCount, ...args]);
 
   const reload = useCallback(() => setReloadCount((count) => count + 1), []);

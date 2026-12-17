@@ -1,6 +1,6 @@
-import { formatNumberText } from '@/shared/forms/formatNumberText';
 import { CURRENCY_SYMBOL } from '@/shared/format/formatMoney';
 import { PERCENT_SYMBOL } from '@/shared/format/formatPercent';
+import { formatNumberText } from '@/shared/forms/formatNumberText';
 
 import type { ProgressValues } from '../components/readProgressInput';
 

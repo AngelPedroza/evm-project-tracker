@@ -5,8 +5,8 @@ import { colors } from '@/shared/theme/colors';
 import { radius } from '@/shared/theme/spacing';
 
 import type { SummaryViewProps } from '../summaryViews';
-import { CHART_TITLE } from './chartDescription';
 import { ChartLoadError } from './ChartLoadError';
+import { CHART_TITLE } from './chartDescription';
 import { OVER_TIME_VIEW_HEIGHT } from './overTimeLayout';
 import { PlannedValueChart } from './PlannedValueChart';
 import { usePlannedValueCurve } from './usePlannedValueCurve';

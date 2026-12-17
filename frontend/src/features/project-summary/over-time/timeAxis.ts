@@ -25,7 +25,10 @@ export type AxisLabel = {
  * Index of the curve point at the cutoff date. A cutoff before the project starts
  * sits on the first point, and one after it ends sits on the last point.
  */
-export function findCutoffIndex(points: readonly PlannedValuePoint[], cutoffDate: DateOnly): number {
+export function findCutoffIndex(
+  points: readonly PlannedValuePoint[],
+  cutoffDate: DateOnly,
+): number {
   const index = points.findIndex((point) => point.date >= cutoffDate);
 
   return index === -1 ? points.length - 1 : index;

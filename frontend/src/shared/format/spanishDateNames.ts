@@ -29,7 +29,15 @@ export const MONTH_ABBREVIATIONS = [
 ];
 
 /** Sunday first, the same order `Date.getUTCDay()` counts. */
-export const WEEKDAY_NAMES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+export const WEEKDAY_NAMES = [
+  'domingo',
+  'lunes',
+  'martes',
+  'miércoles',
+  'jueves',
+  'viernes',
+  'sábado',
+];
 
 /** Sunday first, the same order `Date.getUTCDay()` counts. */
 export const WEEKDAY_ABBREVIATIONS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];

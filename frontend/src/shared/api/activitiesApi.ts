@@ -1,9 +1,4 @@
-import {
-  activitiesPath,
-  activityPath,
-  progressUpdatePath,
-  progressUpdatesPath,
-} from './apiPaths';
+import { activitiesPath, activityPath, progressUpdatePath, progressUpdatesPath } from './apiPaths';
 import { httpClient } from './httpClient';
 import { callOrSample, sampleCreatedId } from './sampleData';
 import type { ActivityInput, ActivityRenameInput, CreatedId, Id, ProgressInput } from './types';
@@ -20,7 +15,10 @@ export function renameActivity(
   activityId: Id,
   input: ActivityRenameInput,
 ): Promise<void> {
-  return callOrSample(() => httpClient.patch(activityPath(projectId, activityId), input), undefined);
+  return callOrSample(
+    () => httpClient.patch(activityPath(projectId, activityId), input),
+    undefined,
+  );
 }
 
 export function deleteActivity(projectId: Id, activityId: Id): Promise<void> {

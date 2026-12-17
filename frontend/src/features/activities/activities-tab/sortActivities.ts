@@ -1,7 +1,6 @@
 import type { Activity } from '@/shared/api/types';
-
-import { activityHealth } from './activityHealth';
 import type { ActivityHealth } from './activityHealth';
+import { activityHealth } from './activityHealth';
 
 const HEALTH_ORDER: Record<ActivityHealth, number> = {
   problem: 0,

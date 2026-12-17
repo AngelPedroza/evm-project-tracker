@@ -33,7 +33,10 @@ export function ActivityFormFallback({
       {isProjectLoaded ? (
         <ActivityNotFoundState
           onShowActivities={() =>
-            router.dismissTo({ pathname: '/projects/[projectId]/activities', params: { projectId } })
+            router.dismissTo({
+              pathname: '/projects/[projectId]/activities',
+              params: { projectId },
+            })
           }
         />
       ) : (

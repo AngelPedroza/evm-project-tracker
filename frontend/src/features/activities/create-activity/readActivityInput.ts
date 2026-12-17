@@ -4,8 +4,8 @@ import { parseNumber } from '@/shared/forms/parseNumber';
 
 import type { ActivityFormValues } from '../components/ActivityForm';
 import { MISSING_FIELD_MESSAGES } from '../components/activityFieldMessages';
-import { readProgressInput } from '../components/readProgressInput';
 import type { FormReading } from '../components/readProgressInput';
+import { readProgressInput } from '../components/readProgressInput';
 
 const NO_TEXT = '';
 

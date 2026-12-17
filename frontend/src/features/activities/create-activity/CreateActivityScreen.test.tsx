@@ -91,9 +91,7 @@ describe('CreateActivityScreen', () => {
     );
 
     await fillForm('2.000');
-    await fireEvent.press(
-      screen.getByRole('button', { name: 'Guardar y agregar otra actividad' }),
-    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Guardar y agregar otra actividad' }));
 
     expect(createActivity).toHaveBeenCalledTimes(1);
     expect(screen.getByLabelText('Nombre de la actividad')).toHaveDisplayValue('');

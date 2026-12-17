@@ -17,7 +17,10 @@ import type {
 } from './types';
 
 export function listProjects(): Promise<ProjectSummary[]> {
-  return callOrSample(() => httpClient.get<ProjectSummary[]>(PROJECTS_PATH), sampleProjectSummaries);
+  return callOrSample(
+    () => httpClient.get<ProjectSummary[]>(PROJECTS_PATH),
+    sampleProjectSummaries,
+  );
 }
 
 export function createProject(input: ProjectInput): Promise<CreatedId> {

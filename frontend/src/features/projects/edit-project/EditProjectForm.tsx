@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Edge } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { ApiError } from '@/shared/api/ApiError';
 import type { Id, ProjectInput } from '@/shared/api/types';
@@ -17,8 +17,8 @@ import { Toast } from '@/shared/ui/Toast';
 import { hasFieldErrors, isConflict, isNotFound } from '../components/apiErrorKinds';
 import { FormTopBar } from '../components/FormTopBar';
 import { ProjectForm } from '../components/ProjectForm';
-import { readProjectForm } from '../components/projectFormValues';
 import type { ProjectFormValues } from '../components/projectFormValues';
+import { readProjectForm } from '../components/projectFormValues';
 import { useProjectForm } from '../components/useProjectForm';
 
 export const EDIT_PROJECT_TITLE = 'Editar proyecto';

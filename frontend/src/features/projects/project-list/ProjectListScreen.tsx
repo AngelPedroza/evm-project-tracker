@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Edge } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { listProjects } from '@/shared/api/projectsApi';
 import type { Id, ProjectSummary } from '@/shared/api/types';
@@ -71,11 +71,7 @@ export function ProjectListScreen({ fetchProjects = listProjects }: ProjectListS
           />
         ) : null}
         {notice ? (
-          <Toast
-            message={notice}
-            onDismiss={hideNotice}
-            bottomOffset={NEW_PROJECT_BUTTON_BOTTOM}
-          />
+          <Toast message={notice} onDismiss={hideNotice} bottomOffset={NEW_PROJECT_BUTTON_BOTTOM} />
         ) : null}
       </View>
     </SafeAreaView>

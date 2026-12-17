@@ -5,10 +5,10 @@ import { spacing } from '@/shared/theme/spacing';
 
 import type { SummaryViewProps } from '../summaryViews';
 import { ColumnGroupSwitcher } from './ColumnGroupSwitcher';
-import { COLUMN_GROUPS, DEFAULT_COLUMN_GROUP_KEY, findColumnGroup } from './tableColumns';
 import { TableHeaderRow } from './TableHeaderRow';
-import { ROW_HEIGHT } from './tableLayout';
 import { TableRow } from './TableRow';
+import { COLUMN_GROUPS, DEFAULT_COLUMN_GROUP_KEY, findColumnGroup } from './tableColumns';
+import { ROW_HEIGHT } from './tableLayout';
 import { activityRowValues, projectRowValues } from './tableRows';
 
 const TABLE_LABEL = 'Indicadores por actividad y del proyecto';

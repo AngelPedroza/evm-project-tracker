@@ -11,7 +11,10 @@ function toFieldText(value: number): string {
 }
 
 /** The progress fields filled with the activity's last recorded values. */
-export function progressFieldValues({ percentComplete, actualCost }: ProgressInput): ProgressValues {
+export function progressFieldValues({
+  percentComplete,
+  actualCost,
+}: ProgressInput): ProgressValues {
   return {
     percentComplete: toFieldText(percentComplete),
     actualCost: toFieldText(actualCost),
