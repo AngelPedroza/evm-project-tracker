@@ -149,7 +149,7 @@ El enunciado exige cero code smells.
 - Las escrituras no devuelven indicadores: responden 201 con el `id` o 204 sin cuerpo. Los indicadores se leen con `GET /projects` y `GET /projects/:id`.
 - `GET /projects` devuelve un resumen por proyecto, solo con lo que usan la tarjeta de la lista y los filtros: `id`, nombre, número de actividades, CPI, SPI, EAC y la interpretación. Las demás métricas solo vienen en el detalle.
 - La curva de PV planificado tiene su propio endpoint, `GET /projects/:id/planned-value-curve`: un punto por día, del inicio al fin del proyecto. Depende solo del BAC y de las fechas, no del avance ni de la fecha de hoy. Los valores de hoy vienen en `GET /projects/:id`.
-- `GET /projects/:id` devuelve también lo que las vistas muestran y el frontend no calcula: PV, EV y AC como porcentaje del BAC, el % planificado en la fecha de la última actualización de cada actividad y los días sin actualizar.
+- `GET /projects/:id` devuelve también lo que las vistas muestran y el frontend no calcula: PV, EV y AC como porcentaje del BAC (del proyecto y de cada actividad), el % planificado en la fecha de la última actualización de cada actividad y los días sin actualizar.
 - Los errores tienen un cuerpo único: `statusCode` y `message`. Los 400 añaden `errors`, una lista con `field` y `message` por cada campo inválido. Un identificador que no existe o con formato inválido responde 404.
 - El API no redondea para mostrar: el formato de los números lo da el frontend.
 - Si se implementa OpenAPI, queda accesible localmente en `/api-docs` o `/swagger-ui`, y cada endpoint documenta descripción, esquemas de request y response, y códigos de error.

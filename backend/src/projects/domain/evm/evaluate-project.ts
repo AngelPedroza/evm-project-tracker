@@ -5,19 +5,15 @@ import {
   type ActivityEvaluation,
   type ActivityInput,
   type Metrics,
+  type PercentOfBac,
   type Status,
 } from './evaluate-activity.js';
 import type { BaseValues } from './internal/base-values.js';
-import { MAX_PERCENT } from './internal/planned-percent.js';
-import { safeDivide } from './internal/safe-divide.js';
+import { percentOfBac } from './internal/percent-of-bac.js';
 
 const NO_VALUE = 0;
 
-export interface PercentOfBac {
-  pv: number | null;
-  ev: number | null;
-  ac: number | null;
-}
+export type { PercentOfBac };
 
 export interface ProjectEvaluation {
   metrics: Metrics;
@@ -42,11 +38,7 @@ export function evaluateProject(
 
   return {
     metrics,
-    percentOfBac: {
-      pv: shareOfBac(metrics.pv, metrics.bac),
-      ev: shareOfBac(metrics.ev, metrics.bac),
-      ac: shareOfBac(metrics.ac, metrics.bac),
-    },
+    percentOfBac: percentOfBac(metrics),
     status: interpretStatus(metrics),
     activities: evaluations,
   };
@@ -62,10 +54,4 @@ function sumBaseValues(evaluations: ActivityEvaluation[]): BaseValues {
     }),
     { bac: NO_VALUE, pv: NO_VALUE, ev: NO_VALUE, ac: NO_VALUE },
   );
-}
-
-function shareOfBac(value: number, bac: number): number | null {
-  const share = safeDivide(value, bac);
-
-  return share === null ? null : share * MAX_PERCENT;
 }

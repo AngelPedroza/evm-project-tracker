@@ -50,6 +50,7 @@ const ACTIVITY_KEYS = [
   'metrics',
   'name',
   'percentComplete',
+  'percentOfBac',
   'plannedPercent',
   'plannedPercentAtLastUpdate',
   'progressUpdatedAt',
@@ -171,6 +172,8 @@ describe('GET /projects/:projectId (e2e)', () => {
     });
     expect(activity.metrics.cpi).toBeCloseTo(0.6667, INDEX_DECIMALS);
     expect(activity.status.cost).toBe('OVER_BUDGET');
+    // Against a BAC of 10000: EV 4000 is 40 % and AC 6000 is 60 %.
+    expect(activity.percentOfBac).toMatchObject({ ev: 40, ac: 60 });
     // From November 16 to December 14 are 28 of the 60 planned days.
     expect(activity.plannedPercentAtLastUpdate).toBeCloseTo(
       46.67,
