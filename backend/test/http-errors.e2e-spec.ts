@@ -4,6 +4,7 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { z } from 'zod';
+import { ConcurrencyConflict } from './../src/projects/application/errors.js';
 import {
   NotLatestProgressUpdate,
   ProjectNotFound,
@@ -27,6 +28,11 @@ class SampleController {
   @Get('not-latest')
   notLatest(): never {
     throw new NotLatestProgressUpdate(SAMPLE_ID);
+  }
+
+  @Get('conflict')
+  conflict(): never {
+    throw new ConcurrencyConflict(SAMPLE_ID);
   }
 
   @Post()
@@ -75,6 +81,19 @@ describe('HTTP errors (e2e)', () => {
     expect(response.body).toEqual({
       statusCode: 409,
       message: 'Only the latest progress update can be corrected',
+    });
+  });
+
+  it('answers 409 when another request changed the project first', async () => {
+    const response = await request(app.getHttpServer()).get(
+      '/samples/conflict',
+    );
+
+    expect(response.status).toBe(409);
+    expect(response.body).toMatchObject({
+      statusCode: 409,
+      message:
+        'The project was changed by another request. Reload it and try again',
     });
   });
 
