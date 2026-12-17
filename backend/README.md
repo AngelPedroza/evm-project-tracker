@@ -1,6 +1,6 @@
 # Backend
 
-API del proyecto, construida con NestJS y TypeScript. Por ahora es un proyecto base: arranca localmente y expone un único endpoint de ejemplo (`GET /`). Los endpoints de proyectos, actividades e indicadores EVM se agregan en tareas posteriores.
+API del proyecto, construida con NestJS y TypeScript. Tiene el entorno listo: configuración, conexión a MongoDB, estructura de carpetas y pruebas. Los endpoints de proyectos, actividades e indicadores EVM se agregan en tareas posteriores.
 
 Las reglas del repositorio están en [`AGENTS.md`](../AGENTS.md), en la raíz.
 
@@ -15,27 +15,33 @@ Todos los comandos se ejecutan desde la carpeta `backend`.
 
 ```bash
 npm install
+cp .env.example .env
 ```
 
+## Variables de entorno
+
+| Variable | Obligatoria | Valor por defecto | Para qué |
+|---|---|---|---|
+| `MONGODB_URI` | Sí | — | Dirección de MongoDB. En local: `mongodb://localhost:27017/evm_project_tracker`. |
+| `PORT` | No | `3000` | Puerto en el que escucha el API. |
+
+Se leen del archivo `.env` y se validan al arrancar. Si falta `MONGODB_URI` o no es una dirección de MongoDB, la aplicación no arranca y el error nombra la variable. El archivo `.env` no se sube al repositorio.
+
 ## Ejecutar en modo desarrollo
+
+MongoDB tiene que estar corriendo. Desde la raíz del repositorio:
+
+```bash
+docker compose up -d
+```
+
+Luego, desde `backend`:
 
 ```bash
 npm run start:dev
 ```
 
-El servidor se reinicia solo cuando cambia un archivo. Escucha en el puerto `3000`. Para usar otro puerto se define la variable de entorno `PORT`:
-
-```bash
-PORT=3001 npm run start:dev
-```
-
-Para comprobar que responde:
-
-```bash
-curl http://localhost:3000/
-```
-
-La respuesta esperada es `Hello World!` con código `200`.
+El servidor se reinicia solo cuando cambia un archivo.
 
 ## Pruebas unitarias
 
@@ -55,7 +61,7 @@ npm run test:cov
 npm run test:e2e
 ```
 
-Las pruebas e2e están en la carpeta `test`, en archivos `*.e2e-spec.ts`. Levantan la aplicación en memoria, así que no hace falta tener el servidor corriendo.
+Las pruebas e2e están en la carpeta `test`, en archivos `*.e2e-spec.ts`. Levantan la aplicación en memoria y se conectan al MongoDB del contenedor, así que hace falta `docker compose up -d`. Usan su propia base de datos, `evm_project_tracker_test`, para no tocar los datos de desarrollo.
 
 ## Lint y formato
 
@@ -77,6 +83,27 @@ El resultado queda en `dist`. Para ejecutar la versión compilada:
 ```bash
 npm run start:prod
 ```
+
+## Estructura
+
+El código sigue DDD y arquitectura hexagonal. Las dependencias van en una sola dirección: `infrastructure` usa `application`, y `application` usa `domain`.
+
+| Carpeta | Contenido |
+|---|---|
+| `src/config/` | Esquema de las variables de entorno. |
+| `src/projects/domain/` | Entidades, errores de negocio y el cálculo EVM en `evm/`. Sin NestJS ni Mongoose. |
+| `src/projects/application/` | Un caso de uso por endpoint en `use-cases/` y los puertos en `ports/`. |
+| `src/projects/infrastructure/http/` | Controladores, esquemas de entrada, presentadores y filtro de errores. |
+| `src/projects/infrastructure/persistence/` | Esquemas de Mongoose, mapeador y repositorio. |
+| `test/` | Pruebas e2e contra MongoDB. |
+
+## Librerías
+
+| Para qué | Librería |
+|---|---|
+| Acceso a MongoDB | `mongoose` y `@nestjs/mongoose` |
+| Variables de entorno | `@nestjs/config` |
+| Validación de entrada y de variables | `zod` |
 
 ## Notas sobre el proyecto
 

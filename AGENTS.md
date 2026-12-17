@@ -32,9 +32,11 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 - Proyecto y actividades forman un solo agregado: el proyecto es la raíz y las actividades son entidades dentro de él. Viven en el mismo microservicio y en el mismo contexto. No existe una actividad sin proyecto; sí puede existir un proyecto sin actividades.
 - El backend es un único servicio: contiene proyectos, actividades y el cálculo EVM. No se divide en un servicio de lectura y otro de escritura, ni se separa el cálculo en un servicio propio. El frontend es una aplicación aparte que lo consume por REST. El enfoque de microservicios se cumple construyendo ese servicio alrededor de una sola capacidad de negocio, con su propia base de datos y su contrato REST.
 - El acceso a MongoDB usa `mongoose` y `@nestjs/mongoose`. Son las únicas librerías de acceso a datos aprobadas.
+- La entrada de los endpoints se valida con `zod`: cada cuerpo de petición tiene su esquema y el tipo sale del esquema. Las variables de entorno se cargan con `@nestjs/config` y se validan al arrancar con un esquema de `zod`.
+- MongoDB local corre con el `docker-compose.yml` de la raíz. Las pruebas de integración usan ese mismo servidor con la base de datos `evm_project_tracker_test`.
 - Cada proyecto es un solo documento de MongoDB, en la colección `projects`: las actividades van dentro como subdocumentos y cada actividad lleva dentro su lista de registros de avance. Solo se guardan los datos ingresados (nivel 0 de la jerarquía de métricas).
 - Las fechas de inicio y fin, de proyecto y de actividad, se guardan como `Date` a medianoche UTC. El API las recibe y las devuelve como texto `AAAA-MM-DD`.
-- El esquema de Mongoose solo define la forma: tipos, campos obligatorios e inmutables. Las reglas de negocio no se repiten ahí. La validación de forma (obligatorios, tipos y rangos de un campo) vive en los DTO de entrada. Las reglas que necesitan el estado del proyecto viven en el agregado.
+- El esquema de Mongoose solo define la forma: tipos, campos obligatorios e inmutables. Las reglas de negocio no se repiten ahí. La validación de forma (obligatorios, tipos y rangos de un campo) vive en los esquemas de `zod` de la entrada. Las reglas que necesitan el estado del proyecto viven en el agregado.
 - El cálculo EVM se escribe como funciones puras, una por nivel de la jerarquía, que reciben datos planos y la fecha de corte. No conocen Mongoose ni NestJS. El consolidado del proyecto suma y vuelve a usar la misma función que deriva los indicadores de una actividad. Hay un solo punto de entrada: `project.evaluate(cutoff)`. Todo indicador que devuelve el API sale de ahí.
 - El backend sigue DDD y arquitectura hexagonal, con un caso de uso por endpoint. El detalle está en "Arquitectura del backend".
 - El contrato del API se escribe primero, en `docs/openapi.yaml` (OpenAPI 3.0). Es la fuente de verdad entre backend y frontend: los dos se construyen contra ese archivo y pueden avanzar en paralelo. Si un endpoint cambia, el archivo cambia en la misma rama `feature/*`.
@@ -45,7 +47,6 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 
 Estas decisiones aún no están tomadas. No las asumas ni las resuelvas por tu cuenta; pregunta al usuario.
 
-- Qué librerías se usan en cada capa: validación de entrada del backend y carga de variables de entorno.
 - Qué responde el API cuando una escritura agota sus reintentos por conflicto de versión, y cuántos reintentos hace.
 - Cuáles de los puntos valorados se implementan.
 - Cuántos días sin actualizar hacen que una actividad en curso se marque como desactualizada. El diseño usa 5 días solo como ejemplo.
@@ -65,7 +66,7 @@ infrastructure  →  application  →  domain
 |---|---|---|
 | Dominio | `domain/` | Entidades `Project`, `Activity` y `ProgressUpdate`, errores de negocio y el cálculo EVM en `domain/evm/`. No importa NestJS ni Mongoose. |
 | Aplicación | `application/` | Un caso de uso por endpoint en `use-cases/` y los puertos en `ports/`: `ProjectRepository`, `Clock` e `IdGenerator`. No importa nada de `infrastructure`. |
-| Infraestructura | `infrastructure/` | `http/` (controladores, DTO, presentadores y filtro de errores) y `persistence/` (esquemas de Mongoose, mapeador y repositorio). |
+| Infraestructura | `infrastructure/` | `http/` (controladores, esquemas de entrada, presentadores y filtro de errores) y `persistence/` (esquemas de Mongoose, mapeador y repositorio). |
 
 Reglas:
 
