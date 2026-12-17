@@ -21,12 +21,13 @@ Obligatorio según el enunciado. No se sustituye ninguna pieza.
 | Frontend | React Native |
 | API | REST, con enfoque de microservicios |
 
-Valorado por el enunciado: OpenAPI/Swagger y Jira ya se incluyen. Pendiente de decidir si se incluyen Docker (más allá de MongoDB local) y el pipeline CI/CD en Azure DevOps o Jenkins con secretos en Vault.
+Valorado por el enunciado: OpenAPI/Swagger, Docker y Jira ya se incluyen. Pendiente de decidir si se incluye el pipeline CI/CD en Azure DevOps o Jenkins con secretos en Vault.
 
 ### Decisiones tomadas
 
 - El frontend es una app móvil y se diseña mobile first: las pantallas se piensan para teléfono. El soporte de otros dispositivos se revisa después y no condiciona el diseño.
-- El repositorio se separa en dos carpetas: `frontend` y `backend`. La infraestructura local usa un archivo de Docker Compose que levanta MongoDB.
+- El repositorio se separa en dos carpetas: `frontend` y `backend`. El `docker-compose.yml` de la raíz levanta MongoDB y el backend.
+- La solución corre en contenedores Docker: `docker compose up -d --build` (o `make up`) levanta MongoDB y el backend, cada uno en su contenedor. Se comunican por la red de Docker: el backend llega a la base por el nombre del servicio, `mongodb`. La app móvil no va en un contenedor: es el cliente, corre en el teléfono o en el emulador y en producción se instala como APK. En desarrollo, `make db` levanta solo MongoDB y el backend corre en la máquina.
 - Las tareas se organizan en Jira, en el proyecto "Project Tracker" (clave `KAN`), con una épica por área de trabajo.
 - Los indicadores EVM se calculan en un único lugar: el backend. El frontend no implementa ninguna fórmula EVM: muestra lo que devuelve el API. Por eso los formularios no muestran indicadores antes de guardar: al crear una actividad no aparece el avance planificado, y al actualizar o corregir el avance no aparece cómo quedarán los indicadores.
 - Proyecto y actividades forman un solo agregado: el proyecto es la raíz y las actividades son entidades dentro de él. Viven en el mismo microservicio y en el mismo contexto. No existe una actividad sin proyecto; sí puede existir un proyecto sin actividades.
@@ -44,7 +45,10 @@ Valorado por el enunciado: OpenAPI/Swagger y Jira ya se incluyen. Pendiente de d
 - Cuando dos escrituras chocan sobre el mismo proyecto, queda la que se guardó primero. La otra no se reintenta en el servidor: el API responde 409 y el cliente vuelve a leer el proyecto y reenvía el cambio. Se prefiere la consistencia sobre la disponibilidad.
 - No se marca ninguna actividad como desactualizada: esa función no entra en esta entrega. El API devuelve los días desde el último avance solo como dato informativo, sin umbral ni marca.
 - La fecha de corte es el día actual en UTC, igual que las fechas guardadas. No se ajusta a la hora local: en Colombia, después de las 7 p. m., el API ya calcula con la fecha del día siguiente. Se deja así por sencillez. El frontend muestra en UTC toda fecha que sale de una hora del sistema (el día del último avance y el "hoy" del calendario), para que toda la app hable del mismo día que el API.
-- La documentación del API usa `@nestjs/swagger` y sirve el contrato tal como está escrito en `docs/openapi.yaml`, sin generarlo desde decoradores: Swagger UI en `/api-docs` y el documento en `/api-docs-json` y `/api-docs-yaml`. El YAML se lee con `js-yaml`.
+- La documentación del API usa `@nestjs/swagger` y sirve el contrato tal como está escrito en `docs/openapi.yaml`, sin generarlo desde decoradores: Swagger UI en `/api-docs` y el documento en `/api-docs-json` y `/api-docs-yaml`. El YAML se lee con `js-yaml`. La imagen de Docker del backend lleva una copia de ese archivo.
+- Backend y frontend usan las mismas herramientas de calidad: oxlint con análisis de tipos (`oxlint-tsgolint`) como linter, y prettier como formateador (`npm run lint` y `npm run format`). El frontend añade el plugin `react` de oxlint y `oxlint-plugin-react-native` (estilos sin usar, colores literales, estilos en línea y texto fuera de `<Text>`). Prettier usa comillas simples y coma final en los dos; el frontend formatea a 100 columnas y el backend a 80.
+- La moneda es el dólar estadounidense (USD). El API guarda y devuelve los montos como números, sin campo de moneda. Los campos de dinero de los formularios (presupuesto y costo real) muestran `USD` a la izquierda; el resto de la app escribe los montos con `$` y los separadores de Colombia (`$24.000`).
+- Los campos de número solo aceptan dígitos y un punto decimal (`1250.5`); cualquier otra tecla se ignora. La coma que escriben algunos teclados como tecla decimal se convierte en ese punto. Al salir del campo, el número se muestra con los separadores de Colombia (`1.250,5`), como en el resto de la app.
 - La lista de proyectos no se pagina en esta entrega. La paginación se plantea después, si queda tiempo.
 
 ### Decisiones pendientes
@@ -112,7 +116,8 @@ El resumen de un proyecto se mide en pantallas: con cualquiera de sus tres vista
 
 - La pestaña "Actividades" de un proyecto muestra un selector de actividades y, debajo, el detalle de la actividad elegida en la misma pantalla. No hay una pantalla de detalle aparte ni una lista de tarjetas.
 - El selector ordena primero las actividades con problemas y, entre ellas, la que lleva más tiempo sin actualizarse.
-- Un botón fijo "Todas" abre la lista completa, con el estado y la antigüedad de cada actividad. "Nueva actividad" está en esa lista.
+- Un botón fijo "Todas" abre la lista completa, con el estado y la antigüedad de cada actividad. Esa lista solo sirve para elegir: no crea actividades.
+- Las actividades se crean con el botón negro "+ Actividad", a la derecha de las pestañas "Resumen" y "Actividades" y visible en las dos. Así se ve siempre cómo crear una actividad.
 - El detalle muestra presupuesto, gastado, completado, la fecha de la última actualización y cuánto avanzó el plan desde entonces, además de los indicadores. Ese avance del plan se calcula con la fecha del último registro de avance.
 - La pestaña es una sola pantalla de teléfono (390 × 844), sin scroll. Los botones "Actualizar avance" y "Editar" van fijos en la parte inferior: no se mueven según el contenido de la actividad.
 - La comparación entre actividades vive en el resumen del proyecto ("Por actividad"), no en esta pestaña.

@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
 
 import type { Activity, CreatedId, Id, ProgressInput } from '@/shared/api/types';
+import { formatMoney } from '@/shared/format/formatMoney';
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { setNotice } from '@/shared/hooks/pendingNotice';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
@@ -22,6 +23,7 @@ import { showSaveFailure } from '../components/saveFailure';
 import { currentValueHelpTexts } from './currentValueHelpTexts';
 
 const SAVE_LABEL = 'Guardar';
+const BUDGET_LABEL = 'Presupuesto de la actividad';
 const SAVE_FAILED_MESSAGE = 'No se pudo guardar la actualización. Inténtalo de nuevo.';
 const PROGRESS_UPDATED_MESSAGE = 'Avance actualizado';
 const DISCARD_TITLE = '¿Descartar la actualización?';
@@ -103,6 +105,7 @@ export function UpdateProgressForm({
           <Text style={styles.name} accessibilityRole="header">
             {activity.name}
           </Text>
+          <Text style={styles.budget}>{`${BUDGET_LABEL}: ${formatMoney(activity.bac)}`}</Text>
           <LastUpdateLine
             daysSinceProgressUpdate={activity.daysSinceProgressUpdate}
             progressUpdatedAt={activity.progressUpdatedAt}
@@ -137,5 +140,9 @@ const styles = StyleSheet.create({
   name: {
     ...typography.sectionTitle,
     color: colors.text,
+  },
+  budget: {
+    ...typography.status,
+    color: colors.textSecondary,
   },
 });

@@ -22,6 +22,10 @@
     "@types/react": "~19.3.0",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.17",
+    "oxlint": "^1.98.0",
+    "oxlint-plugin-react-native": "^0.2.48",
+    "oxlint-tsgolint": "^7.0.2009",
+    "prettier": "^3.10.3",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -30,7 +34,9 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "jest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --type-aware src/ __mocks__/",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"__mocks__/**/*.js\""
   },
   "private": true,
   "overrides": {

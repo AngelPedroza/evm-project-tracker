@@ -30,11 +30,11 @@ El comando ejecuta `expo start`, levanta Metro y muestra un código QR y un men�
 
 Con el servidor de desarrollo corriendo:
 
-| Destino | Cómo abrirla |
-|---|---|
-| Expo Go en un teléfono | Escanea el código QR con la app Expo Go en Android o con la cámara en iOS. |
-| Emulador de Android | Inicia el emulador y presiona `a` en la terminal, o ejecuta `npm run android`. |
-| Simulador de iOS | Presiona `i` en la terminal, o ejecuta `npm run ios`. |
+| Destino                | Cómo abrirla                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| Expo Go en un teléfono | Escanea el código QR con la app Expo Go en Android o con la cámara en iOS.     |
+| Emulador de Android    | Inicia el emulador y presiona `a` en la terminal, o ejecuta `npm run android`. |
+| Simulador de iOS       | Presiona `i` en la terminal, o ejecuta `npm run ios`.                          |
 
 Expo Go debe ser compatible con la versión del SDK de Expo del proyecto, que está en `package.json`.
 
@@ -52,26 +52,26 @@ El primero ejecuta las pruebas con Jest. El segundo revisa los tipos de TypeScri
 
 El código vive en `src`, organizado por features. Las dependencias van en una sola dirección: `app` usa `features`, y `features` usa `shared`. Las features no se importan entre sí.
 
-| Carpeta | Contenido |
-|---|---|
-| `src/app/` | Rutas de Expo Router. Cada archivo solo importa una pantalla de una feature. |
-| `src/features/projects/` | Lista de proyectos, crear proyecto y editar proyecto. |
-| `src/features/project-summary/` | Resumen del proyecto y sus vistas: en el tiempo, por actividad y tabla. |
-| `src/features/activities/` | Pestaña de actividades, nueva actividad, actualizar avance y editar actividad. |
-| `src/shared/` | Lo común: cliente del API, hooks, componentes, campos de formulario, formato y tema. |
-| `app.json` | Configuración de Expo: nombre, íconos, orientación y enrutador. |
-| `assets/` | Íconos e imagen de arranque. |
+| Carpeta                         | Contenido                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------ |
+| `src/app/`                      | Rutas de Expo Router. Cada archivo solo importa una pantalla de una feature.         |
+| `src/features/projects/`        | Lista de proyectos, crear proyecto y editar proyecto.                                |
+| `src/features/project-summary/` | Resumen del proyecto y sus vistas: en el tiempo, por actividad y tabla.              |
+| `src/features/activities/`      | Pestaña de actividades, nueva actividad, actualizar avance y editar actividad.       |
+| `src/shared/`                   | Lo común: cliente del API, hooks, componentes, campos de formulario, formato y tema. |
+| `app.json`                      | Configuración de Expo: nombre, íconos, orientación y enrutador.                      |
+| `assets/`                       | Íconos e imagen de arranque.                                                         |
 
 Las pruebas van junto al archivo que prueban, con el sufijo `.test.ts` o `.test.tsx`. El alias `@/` apunta a `src`.
 
 ## Librerías
 
-| Para qué | Librería |
-|---|---|
-| Navegación | `expo-router` |
-| Gráficas | `react-native-gifted-charts`, con `react-native-svg` |
-| Calendario de los campos de fecha | `react-native-calendars` |
-| Pruebas | `jest-expo`, `jest` y `@testing-library/react-native` |
+| Para qué                          | Librería                                              |
+| --------------------------------- | ----------------------------------------------------- |
+| Navegación                        | `expo-router`                                         |
+| Gráficas                          | `react-native-gifted-charts`, con `react-native-svg`  |
+| Calendario de los campos de fecha | `react-native-calendars`                              |
+| Pruebas                           | `jest-expo`, `jest` y `@testing-library/react-native` |
 
 La versión de `react-dom` está fijada en `overrides` de `package.json` para que coincida con la de `react`: Expo Router la trae de forma indirecta.
 

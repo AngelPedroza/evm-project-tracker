@@ -1,9 +1,8 @@
 import { useState } from 'react';
 
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
-
-import { haveSameProjectValues } from './projectFormValues';
 import type { ProjectFormValues } from './projectFormValues';
+import { haveSameProjectValues } from './projectFormValues';
 
 /** Receives the name of a field and its new value. */
 export type ProjectFormChange = <TField extends keyof ProjectFormValues>(

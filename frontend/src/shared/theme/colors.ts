@@ -22,4 +22,6 @@ export const colors = {
   chartPlannedValue: '#257de0',
   chartEarnedValue: '#00b894',
   chartActualCost: '#f47230',
+  /** A border that keeps its space without being seen, so the content does not move when it shows. */
+  transparent: 'transparent',
 } as const;

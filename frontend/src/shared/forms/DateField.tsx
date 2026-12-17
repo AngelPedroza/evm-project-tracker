@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-
+import { formatDateOnly } from '@/shared/format/formatDateOnly';
 import { CalendarDialog } from '@/shared/forms/CalendarDialog';
 import type { CalendarReference } from '@/shared/forms/calendarMarkedDates';
 import { FieldFrame } from '@/shared/forms/FieldFrame';
 import { fieldBoxStyles } from '@/shared/forms/fieldStyles';
-import { formatDateOnly } from '@/shared/format/formatDateOnly';
 import { colors } from '@/shared/theme/colors';
 import { typography } from '@/shared/theme/typography';
 
@@ -62,7 +61,11 @@ export function DateField({
   return (
     <FieldFrame label={label} error={error}>
       <Pressable
-        style={[fieldBoxStyles.box, styles.box, (invalid || Boolean(error)) && fieldBoxStyles.invalid]}
+        style={[
+          fieldBoxStyles.box,
+          styles.box,
+          (invalid || Boolean(error)) && fieldBoxStyles.invalid,
+        ]}
         onPress={() => setIsCalendarOpen(true)}
         accessibilityRole="button"
         accessibilityLabel={`${label}: ${shownDate ?? NOT_CHOSEN_LABEL}. ${CHANGE_LABEL}`}

@@ -2,9 +2,8 @@ import { StyleSheet, Text } from 'react-native';
 
 import { colors } from '@/shared/theme/colors';
 import { typography } from '@/shared/theme/typography';
-
-import { MARKER_LABEL_HEIGHT, MARKER_LABEL_WIDTH } from './markerLayout';
 import type { LabelSide } from './markerLayout';
+import { MARKER_LABEL_HEIGHT, MARKER_LABEL_WIDTH } from './markerLayout';
 
 const LABEL_FONT_WEIGHT = '500';
 

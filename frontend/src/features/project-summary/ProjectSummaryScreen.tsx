@@ -1,6 +1,6 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { useRouter } from 'expo-router';
 
 import type { Id, ProjectDetail } from '@/shared/api/types';
 import { useNotice } from '@/shared/hooks/useNotice';
@@ -17,7 +17,7 @@ import { FigureRows } from './components/FigureRows';
 import { IndexIndicator } from './components/IndexIndicator';
 import { StatusLine } from './components/StatusLine';
 import { ViewSelector } from './components/ViewSelector';
-import { DEFAULT_SUMMARY_VIEW_KEY, SUMMARY_VIEWS, findSummaryView } from './summaryViews';
+import { DEFAULT_SUMMARY_VIEW_KEY, findSummaryView, SUMMARY_VIEWS } from './summaryViews';
 
 const NOT_FOUND_STATUS_CODE = 404;
 
@@ -81,7 +81,10 @@ export function ProjectSummaryScreen({ projectId, fetchProject }: ProjectSummary
           action={{
             label: NEW_ACTIVITY_LABEL,
             onPress: () =>
-              router.push({ pathname: '/projects/[projectId]/new-activity', params: { projectId } }),
+              router.push({
+                pathname: '/projects/[projectId]/new-activity',
+                params: { projectId },
+              }),
           }}
         />
         {noticeToast}

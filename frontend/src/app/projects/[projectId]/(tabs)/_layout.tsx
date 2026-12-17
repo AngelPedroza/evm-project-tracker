@@ -11,7 +11,7 @@ export default function ProjectTabsLayout() {
   return (
     <ProjectFrame projectId={projectId}>
       <Tabs
-        tabBar={(props) => <ProjectTabBar {...props} />}
+        tabBar={(props) => <ProjectTabBar {...props} projectId={projectId} />}
         screenOptions={{ headerShown: false, tabBarPosition: 'top' }}
       >
         <Tabs.Screen name="index" options={{ title: SUMMARY_TAB_TITLE }} />

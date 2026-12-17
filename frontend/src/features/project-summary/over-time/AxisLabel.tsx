@@ -2,9 +2,8 @@ import { StyleSheet, Text } from 'react-native';
 
 import { colors } from '@/shared/theme/colors';
 import { typography } from '@/shared/theme/typography';
-
-import { AXIS_LABEL_WIDTH } from './timeAxis';
 import type { AxisLabelAlignment } from './timeAxis';
+import { AXIS_LABEL_WIDTH } from './timeAxis';
 
 type AxisLabelProps = {
   text: string;
@@ -25,7 +24,7 @@ export function AxisLabel({ text, alignment, halfSpacing }: AxisLabelProps) {
   };
 
   return (
-    <Text style={[styles.label, styles[alignment], edgeMargin]} numberOfLines={1}>
+    <Text style={[styles.label, ALIGNMENT_STYLES[alignment], edgeMargin]} numberOfLines={1}>
       {text}
     </Text>
   );
@@ -50,3 +49,9 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
 });
+
+const ALIGNMENT_STYLES: Record<AxisLabelAlignment, (typeof styles)[AxisLabelAlignment]> = {
+  start: styles.start,
+  center: styles.center,
+  end: styles.end,
+};

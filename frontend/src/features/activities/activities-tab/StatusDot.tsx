@@ -1,9 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '@/shared/theme/colors';
-
-import { TONE_STYLES } from './statusTone';
 import type { StatusTone } from './statusTone';
+import { TONE_STYLES } from './statusTone';
 
 const DOT_SIZE = 18;
 const ICON_FONT_SIZE = 9;

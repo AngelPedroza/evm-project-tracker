@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-
+import { formatMonthAndYear } from '@/shared/format/formatDateOnly';
+import { MONTH_ABBREVIATIONS } from '@/shared/format/spanishDateNames';
 import {
   addMonths,
   type DateRange,
@@ -7,8 +8,6 @@ import {
   hasSelectableDay,
   isSameMonth,
 } from '@/shared/forms/calendarDates';
-import { formatMonthAndYear } from '@/shared/format/formatDateOnly';
-import { MONTH_ABBREVIATIONS } from '@/shared/format/spanishDateNames';
 import { colors } from '@/shared/theme/colors';
 import { radius, spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';

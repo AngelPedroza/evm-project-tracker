@@ -3876,3 +3876,136 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 Agrega Biome a el frontend
 ~~~~
+
+## Prompt 170 — 2026-12-17 07:26:18 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Veo que te faltan varias tareas del frontend, eso es correcto?
+~~~~
+
+## Prompt 171 — 2026-12-17 07:29:37 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+creo que cometi un error, estamos usando oxlint y te dije que pusieras biome en el frontend, creo que lo mas coherente seria poner oxlint en todo. Tu que opinas
+~~~~
+
+## Prompt 172 — 2026-12-17 07:30:35 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+si, cambia a oxlint con prettier a 100 columnas
+~~~~
+
+## Prompt 173 — 2026-12-17 07:31:01 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Solo habria que instalar el plugin para react native
+~~~~
+
+## Prompt 174 — 2026-12-17 07:31:06 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+npm install -D oxlint oxlint-plugin-react-native
+~~~~
+
+## Prompt 175 — 2026-12-17 07:34:24 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+estoy probando manualmente, solo por saber, implementaste alguna moneda en especifico?
+~~~~
+
+## Prompt 176 — 2026-12-17 07:36:02 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Usemos USD, y al momento de crear la actividad que aparezca que estamos usando USD[Image #13] se puede poner ahi a la izquierda
+~~~~
+
+## Prompt 177 — 2026-12-17 07:40:13 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+falta un boton de crear nueva actividad, solo pude crear 1 usando la UI
+[Image #14] en el lado de registrar un avance debe aparecer cual es el presupuesto planeado, cuando se le da click el valor previo debe borrarse o eliminar automatico para poner escribir facilmente el nuevo numero, y el avance permite poner cifras superiores a 100, no deberia ser posible.
+~~~~
+
+## Prompt 178 — 2026-12-17 07:44:01 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Si el boton de una nueva actividad que quede en el filtro es una decision de diseno terrible, deberia ser un boton en negro [Image #15] en la misma altura de actividades que diga "+ Actividad" o un simbolo de suma grande, ambos estarian bien, y retirar la creacion de un boton de filtros, debe ser sencillo saber como crear una actividad
+~~~~
+
+## Prompt 179 — 2026-12-17 07:47:13 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+[Image #16] solo deberia aceptar numeros y si quiere poner un decimal aceptar solamente poner 1 punto, cualquier otro simbolo no hace sentido
+~~~~
+
+## Prompt 180 — 2026-12-17 07:55:38 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Ya veo el frontend perfecto, ahora vamos a debugear el backend, por favor crea la config para zed
+~~~~
+
+## Prompt 181 — 2026-12-17 07:58:59 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+da todo de baja y dame los comandos para iniciar los proyectos primero
+~~~~
+
+## Prompt 182 — 2026-12-17 08:01:17 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+explicame ahora si expo que es y como se relaciona con react native, deja un makefile en el root que me permita levantar todo con esos comandos facilmente, po rejemplo, para iniciar el frontend debo iniciar el emulador, eso seria el comando para local, pero para produccion no, y ambos srvicios deben ejecutarse en contenedores de docker que se comuniquen entre ellos como ultimo entregable
+~~~~
+
+## Prompt 183 — 2026-12-17 08:07:51 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+lo que pasa es que halamos de una arquitetcura por microservicios, el frontend claro es la app mobil y el backend le sirve la informacion, pero en los rquerimientos dice que debe vivir en un contenedor de docker
+
+"
+
+<pasted_content id="6f75">
+Para esta prueba el stack es obligatorio: Node.js con NestJS y TypeScript (o C#) en el
+backend, MongoDB como base de datos y React Native en el frontend. El API debe ser
+REST y diseñarse con un enfoque de microservicios. Valoramos que la solución corra en
+contenedores Docker, que tenga un pipeline CI/CD en Azure DevOps o Jenkins con los
+secretos gestionados en Vault, y que organices tus tareas en Jira
+</pasted_content id="6f75">
+
+"
+~~~~
+
+## Prompt 184 — 2026-12-17 08:12:49 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+si, aprueba js-yaml y mergea swagger
+~~~~

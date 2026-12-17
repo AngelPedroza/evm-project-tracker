@@ -19,14 +19,17 @@ export const EMPTY_PROJECT_FORM: ProjectFormValues = {
 };
 
 export type ProjectFormReading =
-  | { isComplete: true; input: ProjectInput }
-  | { isComplete: false; errors: FieldErrorMessages };
+  { isComplete: true; input: ProjectInput } | { isComplete: false; errors: FieldErrorMessages };
 
 /**
  * Turns the form into the body the API receives. It only checks that nothing is missing, so the
  * form does not send a request that cannot succeed: every other rule is checked by the API.
  */
-export function readProjectForm({ name, startDate, endDate }: ProjectFormValues): ProjectFormReading {
+export function readProjectForm({
+  name,
+  startDate,
+  endDate,
+}: ProjectFormValues): ProjectFormReading {
   const trimmedName = name.trim();
   if (trimmedName !== EMPTY_NAME && startDate !== null && endDate !== null) {
     return { isComplete: true, input: { name: trimmedName, startDate, endDate } };
@@ -41,7 +44,10 @@ export function readProjectForm({ name, startDate, endDate }: ProjectFormValues)
   };
 }
 
-export function haveSameProjectValues(first: ProjectFormValues, second: ProjectFormValues): boolean {
+export function haveSameProjectValues(
+  first: ProjectFormValues,
+  second: ProjectFormValues,
+): boolean {
   return (
     first.name === second.name &&
     first.startDate === second.startDate &&

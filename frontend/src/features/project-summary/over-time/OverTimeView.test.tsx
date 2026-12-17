@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import type { ReactNode } from 'react';
 
 import { ApiError, NO_RESPONSE_STATUS_CODE } from '@/shared/api/ApiError';
 import { samplePlannedValueCurve, sampleProjectDetail } from '@/shared/api/sampleData';
@@ -24,7 +24,9 @@ jest.mock('react-native-gifted-charts', () => {
         null,
         ...[data2, data3, data4]
           .flatMap((points) => points ?? [])
-          .flatMap((point) => (point.dataPointLabelComponent ? [point.dataPointLabelComponent()] : [])),
+          .flatMap((point) =>
+            point.dataPointLabelComponent ? [point.dataPointLabelComponent()] : [],
+          ),
       ),
   };
 });
@@ -52,9 +54,8 @@ describe('OverTimeView', () => {
   });
 
   it('shows an error with a retry inside the view when the curve cannot be read', async () => {
-    const fetchCurve = jest.fn(
-      (): Promise<PlannedValueCurve> =>
-        Promise.reject(new ApiError(NO_RESPONSE_STATUS_CODE, 'Could not reach the server')),
+    const fetchCurve = jest.fn((): Promise<PlannedValueCurve> =>
+      Promise.reject(new ApiError(NO_RESPONSE_STATUS_CODE, 'Could not reach the server')),
     );
     await renderViewReadingWith(fetchCurve);
 

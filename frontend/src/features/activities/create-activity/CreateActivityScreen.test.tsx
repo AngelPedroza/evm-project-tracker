@@ -30,7 +30,7 @@ async function fillForm(budget: string) {
   await fireEvent.press(screen.getByRole('button', { name: /^Fecha de fin/ }));
   await fireEvent.press(screen.getByRole('button', { name: 'Aceptar' }));
   await fireEvent.changeText(screen.getByLabelText('Avance real'), '12,5');
-  await fireEvent.changeText(screen.getByLabelText('Costo real'), '1.250,5');
+  await fireEvent.changeText(screen.getByLabelText('Costo real'), '1250.5');
 }
 
 describe('CreateActivityScreen', () => {
@@ -44,7 +44,7 @@ describe('CreateActivityScreen', () => {
       />,
     );
 
-    await fillForm('2.000');
+    await fillForm('2000');
     await fireEvent.press(screen.getByRole('button', { name: 'Crear' }));
 
     expect(createActivity).toHaveBeenCalledWith('project-1', {
@@ -90,10 +90,8 @@ describe('CreateActivityScreen', () => {
       />,
     );
 
-    await fillForm('2.000');
-    await fireEvent.press(
-      screen.getByRole('button', { name: 'Guardar y agregar otra actividad' }),
-    );
+    await fillForm('2000');
+    await fireEvent.press(screen.getByRole('button', { name: 'Guardar y agregar otra actividad' }));
 
     expect(createActivity).toHaveBeenCalledTimes(1);
     expect(screen.getByLabelText('Nombre de la actividad')).toHaveDisplayValue('');

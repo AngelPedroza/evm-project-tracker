@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent, ScrollViewInstance } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import type { Activity, Id } from '@/shared/api/types';
 import { colors } from '@/shared/theme/colors';

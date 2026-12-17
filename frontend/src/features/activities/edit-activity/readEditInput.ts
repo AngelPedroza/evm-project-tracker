@@ -1,8 +1,8 @@
 import type { Activity, ProgressInput } from '@/shared/api/types';
 
 import { MISSING_FIELD_MESSAGES } from '../components/activityFieldMessages';
-import { readProgressInput } from '../components/readProgressInput';
 import type { FormReading, ProgressValues } from '../components/readProgressInput';
+import { readProgressInput } from '../components/readProgressInput';
 
 const NO_TEXT = '';
 

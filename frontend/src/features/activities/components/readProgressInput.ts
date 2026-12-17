@@ -12,8 +12,7 @@ export type ProgressValues = {
 
 /** The body a form sends, or the message of each field that is missing or is not a number. */
 export type FormReading<TInput> =
-  | { input: TInput; errors: null }
-  | { input: null; errors: FieldErrorMessages };
+  { input: TInput; errors: null } | { input: null; errors: FieldErrorMessages };
 
 /** Reads the two progress fields. It does not check ranges: the API does. */
 export function readProgressInput(values: ProgressValues): FormReading<ProgressInput> {

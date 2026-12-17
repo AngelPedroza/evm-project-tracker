@@ -76,5 +76,5 @@ Reglas de esa verificación:
 - Ningún archivo de `src/app/` tiene lógica ni estilos.
 - Ninguna pantalla llama a `fetch`.
 - Las gráficas siguen la skill `dataviz`.
-- `npm test` y `npm run typecheck` pasan.
+- `npm test`, `npm run typecheck` y `npm run lint` pasan.
 - La vista está verificada contra el artifact.

@@ -53,7 +53,6 @@ export function ActivitiesScreen({ projectId, activityId, fetchProject }: Activi
   const noticeToast = notice ? <Toast message={notice} onDismiss={hideNotice} /> : null;
 
   function openNewActivity() {
-    setIsListOpen(false);
     router.push({ pathname: '/projects/[projectId]/new-activity', params: { projectId } });
   }
 
@@ -141,7 +140,6 @@ export function ActivitiesScreen({ projectId, activityId, fetchProject }: Activi
             activities={activities}
             selectedId={selected.id}
             onSelect={selectActivity}
-            onCreate={openNewActivity}
             onClose={() => setIsListOpen(false)}
           />
         ) : null}

@@ -1,8 +1,8 @@
 import type { DateOnly } from '@/shared/api/types';
+import { CURRENCY_CODE } from '@/shared/format/formatMoney';
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { NumberField } from '@/shared/forms/NumberField';
 import { TextField } from '@/shared/forms/TextField';
-import { CURRENCY_SYMBOL } from '@/shared/format/formatMoney';
 
 import { ActivityDateFields } from './ActivityDateFields';
 import { ProgressFields } from './ProgressFields';
@@ -10,7 +10,8 @@ import type { ProgressValues } from './readProgressInput';
 
 const NAME_LABEL = 'Nombre de la actividad';
 const BAC_LABEL = 'Presupuesto de la actividad';
-const BAC_HELP = 'Es el BAC. Debe ser mayor que 0. No se puede cambiar después de crear la actividad.';
+const BAC_HELP =
+  'Es el BAC. Debe ser mayor que 0. No se puede cambiar después de crear la actividad.';
 const PROGRESS_HELP_TEXTS: ProgressValues = {
   percentComplete: 'De 0 a 100. Lo completado hasta hoy.',
   actualCost: 'Es el AC: lo gastado hasta hoy. Si aún no hay gasto, escribe 0.',
@@ -54,7 +55,7 @@ export function ActivityForm({
         onChangeText={(bac) => onChange({ bac })}
         error={errors.bac}
         helpText={BAC_HELP}
-        prefix={CURRENCY_SYMBOL}
+        leadingText={CURRENCY_CODE}
       />
       <ActivityDateFields
         startDate={values.startDate}

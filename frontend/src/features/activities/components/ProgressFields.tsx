@@ -1,12 +1,13 @@
+import { CURRENCY_CODE } from '@/shared/format/formatMoney';
+import { PERCENT_SYMBOL } from '@/shared/format/formatPercent';
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { NumberField } from '@/shared/forms/NumberField';
-import { CURRENCY_SYMBOL } from '@/shared/format/formatMoney';
-import { PERCENT_SYMBOL } from '@/shared/format/formatPercent';
 
 import type { ProgressValues } from './readProgressInput';
 
 const PERCENT_COMPLETE_LABEL = 'Avance real';
 const ACTUAL_COST_LABEL = 'Costo real';
+const MAX_PERCENT_COMPLETE = 100;
 
 type ProgressFieldsProps = {
   values: ProgressValues;
@@ -27,6 +28,7 @@ export function ProgressFields({ values, onChange, errors, helpTexts = {} }: Pro
         error={errors.percentComplete}
         helpText={helpTexts.percentComplete}
         suffix={PERCENT_SYMBOL}
+        maxValue={MAX_PERCENT_COMPLETE}
       />
       <NumberField
         label={ACTUAL_COST_LABEL}
@@ -34,7 +36,7 @@ export function ProgressFields({ values, onChange, errors, helpTexts = {} }: Pro
         onChangeText={(actualCost) => onChange({ actualCost })}
         error={errors.actualCost}
         helpText={helpTexts.actualCost}
-        prefix={CURRENCY_SYMBOL}
+        leadingText={CURRENCY_CODE}
       />
     </>
   );

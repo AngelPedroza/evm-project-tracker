@@ -16,15 +16,15 @@ import { FormLayout } from '../components/FormLayout';
 import { hasChanges } from '../components/hasChanges';
 import { ProgressFields } from '../components/ProgressFields';
 import { progressFieldValues } from '../components/progressFieldValues';
-import { showSaveFailure } from '../components/saveFailure';
 import type { SaveFailureView } from '../components/saveFailure';
+import { showSaveFailure } from '../components/saveFailure';
 import { TextButton } from '../components/TextButton';
 
 import { ActivityBaseline } from './ActivityBaseline';
 import { DeleteActivityDialog } from './DeleteActivityDialog';
 import { formatUtcDay } from './formatUtcDay';
-import { editChanges, readEditInput } from './readEditInput';
 import type { EditValues } from './readEditInput';
+import { editChanges, readEditInput } from './readEditInput';
 
 const SAVE_LABEL = 'Guardar';
 const NAME_LABEL = 'Nombre de la actividad';

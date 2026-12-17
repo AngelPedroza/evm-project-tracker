@@ -32,7 +32,7 @@ describe('UpdateProgressScreen', () => {
     );
 
     await fireEvent.changeText(await screen.findByLabelText('Avance real'), '60');
-    await fireEvent.changeText(screen.getByLabelText('Costo real'), '7.000');
+    await fireEvent.changeText(screen.getByLabelText('Costo real'), '7000');
     await fireEvent.press(screen.getByRole('button', { name: 'Guardar' }));
 
     expect(addProgressUpdate).toHaveBeenCalledWith('project-1', activity.id, {

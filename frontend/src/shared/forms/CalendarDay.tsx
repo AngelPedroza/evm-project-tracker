@@ -1,8 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { DateData } from 'react-native-calendars';
-
-import { TODAY_LABEL } from '@/shared/forms/calendarLocale';
 import { formatDateOnly } from '@/shared/format/formatDateOnly';
+import { TODAY_LABEL } from '@/shared/forms/calendarLocale';
 import { colors } from '@/shared/theme/colors';
 import { typography } from '@/shared/theme/typography';
 

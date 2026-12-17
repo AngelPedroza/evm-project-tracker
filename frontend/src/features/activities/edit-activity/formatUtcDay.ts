@@ -6,6 +6,10 @@ import { formatDateOnly } from '@/shared/format/formatDateOnly';
 export function formatUtcDay(dateTime: DateTime): string {
   const date = new Date(dateTime);
   return formatDateOnly(
-    toDateOnly({ year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() }),
+    toDateOnly({
+      year: date.getUTCFullYear(),
+      month: date.getUTCMonth() + 1,
+      day: date.getUTCDate(),
+    }),
   );
 }
