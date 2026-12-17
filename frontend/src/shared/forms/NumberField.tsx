@@ -1,4 +1,3 @@
-import { decimalKeyToComma } from '@/shared/forms/decimalKeyToComma';
 import { FieldFrame } from '@/shared/forms/FieldFrame';
 import { FieldInput } from '@/shared/forms/FieldInput';
 import { formatNumberText } from '@/shared/forms/formatNumberText';
@@ -36,7 +35,7 @@ export function NumberField({
       <FieldInput
         label={label}
         value={value}
-        onChangeText={(text) => onChangeText(decimalKeyToComma(text))}
+        onChangeText={onChangeText}
         isInvalid={Boolean(error)}
         keyboardType={NUMBER_KEYBOARD}
         closeKeyboardLabel={CLOSE_KEYBOARD_LABEL}
