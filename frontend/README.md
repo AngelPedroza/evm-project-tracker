@@ -1,6 +1,6 @@
 # Frontend
 
-App móvil de EVM Project Tracker. Es un proyecto base de React Native creado con Expo y TypeScript: todavía no tiene pantallas, solo arranca y muestra el nombre de la app. Se diseña mobile first, pensando en teléfonos.
+App móvil de EVM Project Tracker. Es un proyecto base de React Native creado con Expo y TypeScript: tiene el entorno listo (navegación, pruebas y estructura de carpetas) y una pantalla inicial vacía. Se diseña mobile first, pensando en teléfonos.
 
 ## Requisitos
 
@@ -41,19 +41,35 @@ Expo Go debe ser compatible con la versión del SDK de Expo del proyecto, que es
 ## Verificación
 
 ```bash
-npx tsc --noEmit
+npm test
+npm run typecheck
 npx expo-doctor
 ```
 
-El primero revisa los tipos de TypeScript. El segundo revisa que las dependencias y la configuración de Expo sean consistentes.
+El primero ejecuta las pruebas con Jest. El segundo revisa los tipos de TypeScript. El tercero revisa que las dependencias y la configuración de Expo sean consistentes.
 
 ## Estructura
 
-| Archivo | Contenido |
+El código vive en `src`, organizado por features. Las dependencias van en una sola dirección: `app` usa `features`, y `features` usa `shared`. Las features no se importan entre sí.
+
+| Carpeta | Contenido |
 |---|---|
-| `App.tsx` | Componente raíz de la app. |
-| `index.ts` | Punto de entrada: registra el componente raíz. |
-| `app.json` | Configuración de Expo: nombre, íconos y orientación. |
+| `src/app/` | Rutas de Expo Router. Cada archivo solo importa una pantalla de una feature. |
+| `src/features/projects/` | Lista de proyectos, crear proyecto y editar proyecto. |
+| `src/features/project-summary/` | Resumen del proyecto y sus vistas: en el tiempo, por actividad y tabla. |
+| `src/features/activities/` | Pestaña de actividades, nueva actividad, actualizar avance y editar actividad. |
+| `src/shared/` | Lo común: cliente del API, hooks, componentes, campos de formulario, formato y tema. |
+| `app.json` | Configuración de Expo: nombre, íconos, orientación y enrutador. |
 | `assets/` | Íconos e imagen de arranque. |
 
-Las librerías de navegación, estado y gráficas aún no están decididas y no se han instalado.
+Las pruebas van junto al archivo que prueban, con el sufijo `.test.ts` o `.test.tsx`. El alias `@/` apunta a `src`.
+
+## Librerías
+
+| Para qué | Librería |
+|---|---|
+| Navegación | `expo-router` |
+| Gráficas | `react-native-gifted-charts`, con `react-native-svg` |
+| Pruebas | `jest-expo`, `jest` y `@testing-library/react-native` |
+
+La versión de `react-dom` está fijada en `overrides` de `package.json` para que coincida con la de `react`: Expo Router la trae de forma indirecta.
