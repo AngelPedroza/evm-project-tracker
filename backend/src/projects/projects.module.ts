@@ -3,12 +3,14 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { CLOCK } from './application/ports/clock.js';
 import { ID_GENERATOR } from './application/ports/id-generator.js';
 import { PROJECT_REPOSITORY } from './application/ports/project-repository.js';
+import { CreateActivityUseCase } from './application/use-cases/create-activity.use-case.js';
 import { CreateProjectUseCase } from './application/use-cases/create-project.use-case.js';
 import { DeleteProjectUseCase } from './application/use-cases/delete-project.use-case.js';
 import { GetPlannedValueCurveUseCase } from './application/use-cases/get-planned-value-curve.use-case.js';
 import { GetProjectUseCase } from './application/use-cases/get-project.use-case.js';
 import { ListProjectsUseCase } from './application/use-cases/list-projects.use-case.js';
 import { UpdateProjectUseCase } from './application/use-cases/update-project.use-case.js';
+import { ActivitiesController } from './infrastructure/http/activities.controller.js';
 import { httpProviders } from './infrastructure/http/http.providers.js';
 import { ProjectsController } from './infrastructure/http/projects.controller.js';
 import { ObjectIdGenerator } from './infrastructure/object-id.generator.js';
@@ -23,7 +25,7 @@ import { SystemClock } from './infrastructure/system-clock.js';
   imports: [
     MongooseModule.forFeature([{ name: Project.name, schema: ProjectSchema }]),
   ],
-  controllers: [ProjectsController],
+  controllers: [ProjectsController, ActivitiesController],
   providers: [
     ...httpProviders,
     ListProjectsUseCase,
@@ -32,6 +34,7 @@ import { SystemClock } from './infrastructure/system-clock.js';
     CreateProjectUseCase,
     UpdateProjectUseCase,
     DeleteProjectUseCase,
+    CreateActivityUseCase,
     { provide: PROJECT_REPOSITORY, useClass: MongooseProjectRepository },
     { provide: ID_GENERATOR, useClass: ObjectIdGenerator },
     { provide: CLOCK, useClass: SystemClock },
