@@ -62,6 +62,18 @@ La IA reconoció el fallo: dos peticiones simultáneas sobre el mismo proyecto h
 
 Pendiente de redactar con el detalle de `docs/PROMPTS_LOG.md`: la gráfica solo de barras que rechacé a favor de una de líneas, el rediseño visual de las pantallas y la pestaña de actividades.
 
+### 4.4 Decisiones durante la implementación
+
+La implementación la hicieron subagentes de IA, cada uno en su rama `feature/*`. La IA principal revisaba cada entrega, la fusionaba en `develop` y me reportaba. Estas son las decisiones de esa etapa en las que intervine:
+
+- **Porcentajes sobre el presupuesto.** Propuse calcular en el frontend el PV, el EV y el AC como porcentaje del BAC, porque solo sirven para dibujar. La IA recomendó el backend, para que el frontend no haga ninguna cuenta y todo número que se muestra salga del API. Acepté, dejando abierta la revisión de la complejidad del contrato.
+- **Color de la vista "Por actividad".** Pedí ver las opciones en el artifact antes de decidir. La IA recomendó la opción A; elegí la B, un color por actividad.
+- **Fecha de corte en UTC.** La dejé en UTC por sencillez. Al probar la app en el emulador apareció una inconsistencia: el resumen decía "Hoy, 17 dic" y la fecha del último avance decía 16 dic, porque se mostraba con la hora del teléfono. Decidí mostrar también en UTC toda fecha que sale de una hora del sistema.
+- **Barra "Listo" y separador decimal.** Un subagente reportó que no podía construir la barra "Listo" sobre el teclado numérico porque la API de React Native está deprecada. Le dije a la IA principal que eso me preocupaba; la IA buscó en el código fuente de React Native 0.88 una propiedad que sí la construye (`inputAccessoryViewButtonLabel`) y la implementó.
+- **Un error de la IA que detectaron las pruebas.** Para el separador decimal, la IA cambiaba el punto por coma mientras se escribía. Eso convertía "7.000" (siete mil) en 7. Lo detectaron las pruebas de los formularios al fusionarlos; la IA lo corrigió para que el punto se interprete al leer el número: seguido de tres dígitos agrupa miles, en otro caso es decimal.
+- **Mensajes de error en inglés.** Los 400 del API llegan en inglés. Decidí dejarlos así.
+- **Avisos de éxito y "Guardar y agregar otra actividad".** La primera entrega de los formularios no los traía. Pedí construir los dos; los avisos los marqué como muy importantes.
+
 ## 5. Cómo verifiqué que los cálculos son correctos
 
 Pendiente la parte principal: mi propia verificación de las fórmulas y las pruebas unitarias con valores calculados a mano.
@@ -78,6 +90,19 @@ Lo que hay hasta ahora son comprobaciones a mano que hizo la IA sobre los datos 
 | % planificado de una actividad en su última actualización | 28 de 60 días | 46,67% |
 | CPI de una actividad al corregir su costo de 6.000 a 5.000 | 4.000 / 5.000 | 0,80 (antes 0,67) |
 | EAC de esa actividad | 10.000 / 0,80 | 12.500 (antes 15.000) |
+
+Comprobaciones a mano que hizo la IA sobre la app corriendo en el emulador, contra el backend real (17 dic 2026 como fecha de corte):
+
+| Dato | Cálculo | Resultado en pantalla |
+|---|---|---|
+| PV de una actividad de 5.000, del 7 al 28 dic | 5.000 × 10 / 21 | 2.381 (48%) |
+| CPI de esa actividad con 45% y costo 1.500 | 2.250 / 1.500 | 1,50 |
+| EAC y VAC de esa actividad | 5.000 / 1,5 y 5.000 − 3.333 | 3.333 y +1.667 |
+| SV de esa actividad | 2.250 − 2.381 | −131 |
+| PV de un proyecto con dos actividades (3.000 del 7 al 28 dic y 7.000 del 14 al 31 dic) | 3.000 × 10 / 21 + 7.000 × 3 / 17 | 2.664 (27%) |
+| CPI y SPI de ese proyecto (EV 1.300, AC 1.400) | 1.300 / 1.400 y 1.300 / 2.664 | 0,93 y 0,49 |
+| EAC de ese proyecto | 10.000 / 0,9286 | 10.769 |
+| % gastado de una actividad con costo 2.300 y presupuesto 2.000 | 2.300 / 2.000 | 115% |
 
 ## 6. Decisión de arquitectura que tomé de forma independiente
 
