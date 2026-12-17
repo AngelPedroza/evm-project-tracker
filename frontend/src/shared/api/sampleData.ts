@@ -46,6 +46,7 @@ const sampleActivities: Activity[] = [
       eac: 2300,
       vac: -300,
     },
+    percentOfBac: { pv: 100, ev: 100, ac: 115 },
     status: { cost: 'OVER_BUDGET', schedule: 'ON_SCHEDULE' },
   },
   {
@@ -73,6 +74,7 @@ const sampleActivities: Activity[] = [
       eac: 15000,
       vac: -5000,
     },
+    percentOfBac: { pv: 50, ev: 40, ac: 60 },
     status: { cost: 'OVER_BUDGET', schedule: 'BEHIND' },
   },
   {
@@ -100,6 +102,7 @@ const sampleActivities: Activity[] = [
       eac: null,
       vac: null,
     },
+    percentOfBac: { pv: 20, ev: 0, ac: 0 },
     status: { cost: 'NOT_AVAILABLE', schedule: 'BEHIND' },
   },
   {
@@ -127,6 +130,7 @@ const sampleActivities: Activity[] = [
       eac: null,
       vac: null,
     },
+    percentOfBac: { pv: 0, ev: 0, ac: 0 },
     status: { cost: 'NOT_AVAILABLE', schedule: 'NOT_AVAILABLE' },
   },
 ];

@@ -23,6 +23,7 @@ describe('evaluateActivity', () => {
     expect(evaluation.metrics.spi).toBe(0.8);
     expect(evaluation.metrics.eac).toBeCloseTo(15000, DECIMALS);
     expect(evaluation.metrics.vac).toBeCloseTo(-5000, DECIMALS);
+    expect(evaluation.percentOfBac).toEqual({ pv: 50, ev: 40, ac: 60 });
     expect(evaluation.status).toEqual({
       cost: 'OVER_BUDGET',
       schedule: 'BEHIND',

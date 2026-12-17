@@ -26,6 +26,7 @@ export interface ActivityResponse {
   plannedPercentAtLastUpdate: number;
   daysSinceProgressUpdate: number;
   metrics: MetricsResponse;
+  percentOfBac: PercentOfBac;
   status: Status;
 }
 
@@ -54,11 +55,7 @@ export function presentProjectDetail(
     endDate: formatDateOnly(project.endDate),
     cutoffDate: formatDateOnly(project.cutoffDate),
     metrics: presentMetrics(metrics),
-    percentOfBac: {
-      pv: percentOfBac.pv,
-      ev: percentOfBac.ev,
-      ac: percentOfBac.ac,
-    },
+    percentOfBac: presentPercentOfBac(percentOfBac),
     status: presentStatus(status),
     activities: activities.map(presentActivity),
   };
@@ -79,6 +76,15 @@ function presentActivity(activity: ActivityEvaluation): ActivityResponse {
     plannedPercentAtLastUpdate: activity.plannedPercentAtLastUpdate,
     daysSinceProgressUpdate: activity.daysSinceLastUpdate,
     metrics: presentMetrics(activity.metrics),
+    percentOfBac: presentPercentOfBac(activity.percentOfBac),
     status: presentStatus(activity.status),
+  };
+}
+
+function presentPercentOfBac(percentOfBac: PercentOfBac): PercentOfBac {
+  return {
+    pv: percentOfBac.pv,
+    ev: percentOfBac.ev,
+    ac: percentOfBac.ac,
   };
 }

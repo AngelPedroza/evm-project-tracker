@@ -9,13 +9,14 @@ import {
   type CostInterpretation,
   type ScheduleInterpretation,
 } from './internal/interpret.js';
+import { percentOfBac, type PercentOfBac } from './internal/percent-of-bac.js';
 import { plannedPercent } from './internal/planned-percent.js';
 import { safeDivide } from './internal/safe-divide.js';
 
 const MILLISECONDS_PER_DAY = 86_400_000;
 const NO_DAYS = 0;
 
-export type { CostInterpretation, ScheduleInterpretation };
+export type { CostInterpretation, PercentOfBac, ScheduleInterpretation };
 
 export type Metrics = BaseValues & DerivedMetrics;
 
@@ -41,6 +42,7 @@ export interface ActivityEvaluation extends ActivityInput {
   plannedPercentAtLastUpdate: number;
   daysSinceLastUpdate: number;
   metrics: Metrics;
+  percentOfBac: PercentOfBac;
   status: Status;
 }
 
@@ -69,6 +71,7 @@ export function evaluateActivity(
     ),
     daysSinceLastUpdate: wholeDaysBetween(lastUpdateDay, startOfUtcDay(cutoff)),
     metrics,
+    percentOfBac: percentOfBac(metrics),
     status: interpretStatus(metrics),
   };
 }

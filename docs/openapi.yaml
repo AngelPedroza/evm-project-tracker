@@ -608,22 +608,9 @@ components:
         metrics:
           $ref: '#/components/schemas/Metrics'
         percentOfBac:
-          type: object
+          allOf:
+            - $ref: '#/components/schemas/PercentOfBac'
           description: PV, EV y AC del proyecto como porcentaje de su BAC. `null` si el BAC es 0 (proyecto sin actividades).
-          required: [pv, ev, ac]
-          properties:
-            pv:
-              type: number
-              nullable: true
-              example: 35.83
-            ev:
-              type: number
-              nullable: true
-              example: 25
-            ac:
-              type: number
-              nullable: true
-              example: 34.58
         status:
           $ref: '#/components/schemas/Status'
         activities:
@@ -631,6 +618,24 @@ components:
           description: Puede estar vacía.
           items:
             $ref: '#/components/schemas/Activity'
+
+    PercentOfBac:
+      type: object
+      description: PV, EV y AC como porcentaje del BAC. Va de 0 a 100, o más si el costo supera el presupuesto. `null` si el BAC es 0.
+      required: [pv, ev, ac]
+      properties:
+        pv:
+          type: number
+          nullable: true
+          example: 35.83
+        ev:
+          type: number
+          nullable: true
+          example: 25
+        ac:
+          type: number
+          nullable: true
+          example: 34.58
 
     Activity:
       type: object
@@ -648,6 +653,7 @@ components:
         - plannedPercentAtLastUpdate
         - daysSinceProgressUpdate
         - metrics
+        - percentOfBac
         - status
       properties:
         id:
@@ -711,6 +717,14 @@ components:
             spi: 0.8
             eac: 15000
             vac: -5000
+        percentOfBac:
+          allOf:
+            - $ref: '#/components/schemas/PercentOfBac'
+          description: PV, EV y AC de la actividad como porcentaje de su BAC. El de PV coincide con `plannedPercent` y el de EV con `percentComplete`.
+          example:
+            pv: 50
+            ev: 40
+            ac: 60
         status:
           $ref: '#/components/schemas/Status'
 
