@@ -1086,3 +1086,11 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 beuno dejemos listo el env de el backend por favor
 ~~~~
+
+## Prompt 95 — 2026-12-16 20:17:29 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Los tests no deseo que se creen muchos por el momento, solo los minimos
+~~~~
