@@ -49,11 +49,15 @@ El servidor se reinicia solo cuando cambia un archivo. Si MongoDB no responde al
 npm test
 ```
 
-Las pruebas unitarias viven junto al código, en archivos `*.spec.ts` dentro de `src`. Para ver la cobertura:
+Las pruebas unitarias están en `test/unit` y repiten la estructura de `src`: `test/unit/<ruta>.spec.ts` prueba `src/<ruta>.ts`. Por ejemplo, `test/unit/projects/domain/evm/internal/derive-metrics.spec.ts` prueba `src/projects/domain/evm/internal/derive-metrics.ts`. El repositorio en memoria, el reloj fijo, el generador de ids y los datos de ejemplo están en `test/unit/support`.
+
+Para ver la cobertura de la capa de negocio, `src/projects/domain`:
 
 ```bash
 npm run test:cov
 ```
+
+El comando falla si la cobertura de líneas, instrucciones, funciones o ramas baja del 80%.
 
 ## Pruebas e2e
 
@@ -61,7 +65,7 @@ npm run test:cov
 npm run test:e2e
 ```
 
-Las pruebas e2e están en la carpeta `test`, en archivos `*.e2e-spec.ts`. Levantan la aplicación en memoria y se conectan al MongoDB del contenedor, así que hace falta `docker compose up -d`. Usan su propia base de datos, `evm_project_tracker_test`, para no tocar los datos de desarrollo.
+Las pruebas e2e están en `test/e2e`, en archivos `*.e2e-spec.ts`, y también repiten la estructura de `src` según el archivo que ejercitan. La prueba de cada endpoint va en la carpeta de su controlador y lleva el nombre de su operationId: `test/e2e/projects/infrastructure/http/projects.controller/get-project.e2e-spec.ts` prueba `GET /projects/:id`. Levantan la aplicación en memoria y se conectan al MongoDB del contenedor, así que hace falta `make db`. Usan su propia base de datos, `evm_project_tracker_test`, para no tocar los datos de desarrollo.
 
 ## Depurar con Zed
 
@@ -108,7 +112,8 @@ El código sigue DDD y arquitectura hexagonal. Las dependencias van en una sola 
 | `src/projects/application/` | Un caso de uso por endpoint en `use-cases/` y los puertos en `ports/`. |
 | `src/projects/infrastructure/http/` | Controladores, esquemas de entrada, presentadores y filtro de errores. |
 | `src/projects/infrastructure/persistence/` | Esquemas de Mongoose, mapeador y repositorio. |
-| `test/` | Pruebas e2e contra MongoDB. |
+| `test/unit/` | Pruebas unitarias. Repiten la estructura de `src`. |
+| `test/e2e/` | Pruebas e2e contra MongoDB. Repiten la estructura de `src`. |
 
 ## Librerías
 
