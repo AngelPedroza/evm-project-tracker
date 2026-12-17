@@ -3925,3 +3925,11 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 Si el boton de una nueva actividad que quede en el filtro es una decision de diseno terrible, deberia ser un boton en negro [Image #15] en la misma altura de actividades que diga "+ Actividad" o un simbolo de suma grande, ambos estarian bien, y retirar la creacion de un boton de filtros, debe ser sencillo saber como crear una actividad
 ~~~~
+
+## Prompt 179 — 2026-12-17 07:47:13 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+[Image #16] solo deberia aceptar numeros y si quiere poner un decimal aceptar solamente poner 1 punto, cualquier otro simbolo no hace sentido
+~~~~
