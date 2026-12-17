@@ -88,7 +88,7 @@ npm run typecheck
 npm run format
 ```
 
-El linter es oxlint y su configuración está en `.oxlintrc.json`. `npm run typecheck` revisa los tipos de `src` y de `test` con `tsc --noEmit`: hace falta porque `nest build` no compila las pruebas y Vitest las ejecuta sin revisar sus tipos. El formato lo aplica Prettier con la configuración de `.prettierrc`.
+`npm run lint` corre oxlint, con su configuración en `.oxlintrc.json`, y después jscpd, que falla si encuentra código repetido (configuración en `.jscpd.json`). `npm run typecheck` revisa los tipos de `src` y de `test` con `tsc --noEmit`: hace falta porque `nest build` no compila las pruebas y Vitest las ejecuta sin revisar sus tipos. El formato lo aplica Prettier con la configuración de `.prettierrc`.
 
 ## Compilar
 
