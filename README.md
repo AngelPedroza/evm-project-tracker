@@ -138,24 +138,33 @@ El `Makefile` de la raíz reúne los comandos. `make` sin argumentos los lista. 
 | `make backend` | Levanta MongoDB, espera a que esté listo y arranca el API en el puerto 3000. Se reinicia al guardar un archivo. |
 | `make backend-debug` | Igual, con el depurador en el puerto 9229, para conectarse desde Zed. |
 | `make frontend` | Arranca el emulador si no está corriendo, espera a que inicie y abre la app con Expo. |
-| `make stop` | Detiene MongoDB, conservando los datos, y apaga el emulador. |
+| `make up` | Levanta en contenedores de Docker MongoDB y el backend, construido con el código actual. Es la forma de correr la solución completa sin instalar Node. |
+| `make stop` | Detiene los contenedores, conservando los datos, y apaga el emulador. |
+
+Para desarrollar se usa `make backend`; para correr la solución en contenedores, `make up`. Los dos sirven el API en el puerto 3000, así que se usa uno u otro. `make frontend` funciona con cualquiera de los dos.
 
 `make backend` y `make frontend` se quedan en primer plano: corre cada uno en su propia terminal y detenlo con Ctrl+C. El emulador por defecto es `Pixel_5_API_34`; otro se elige con `make frontend AVD=<nombre>`.
 
 En el emulador, la app llega al backend por `http://10.0.2.2:3000`: es la dirección de la computadora vista desde el emulador. Va en `EXPO_PUBLIC_API_URL`, en `frontend/.env`.
 
-## Base de datos local
+## Contenedores
 
-MongoDB corre en un contenedor de Docker. Hace falta tener Docker en ejecución.
+`docker-compose.yml` define dos servicios, cada uno en su contenedor:
+
+- `mongodb`: la base de datos.
+- `backend`: el API, construido con `backend/Dockerfile`. Llega a la base por la red de Docker, en `mongodb://mongodb:27017/evm_project_tracker`, y publica el puerto 3000.
+
+La app móvil no va en un contenedor: es el cliente del API y corre en el teléfono o en el emulador.
 
 | Acción | Comando |
 |---|---|
-| Levantar MongoDB | `docker compose up -d` |
+| Levantar la solución completa | `docker compose up -d --build` |
+| Levantar solo MongoDB, para desarrollar | `docker compose up -d mongodb` |
 | Ver si está listo | `docker compose ps` (la columna de estado dice `healthy`) |
-| Detenerlo y conservar los datos | `docker compose down` |
-| Detenerlo y borrar los datos | `docker compose down -v` |
+| Detener y conservar los datos | `docker compose down` |
+| Detener y borrar los datos | `docker compose down -v` |
 
-- Escucha en `mongodb://localhost:27017`. La base de datos se llama `evm_project_tracker`.
+- Desde la computadora, MongoDB escucha en `mongodb://localhost:27017`. La base de datos se llama `evm_project_tracker`.
 - La primera vez que arranca con el volumen vacío ejecuta `infra/mongo-init/01-create-collections.js`, que crea la colección `projects`. Es la única colección: cada proyecto es un documento con sus actividades y sus registros de avance adentro.
 - Los datos viven en el volumen `mongodb-data`, así que sobreviven a reiniciar el contenedor.
 - Es un entorno local, sin usuario ni contraseña. No sirve para producción.

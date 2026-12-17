@@ -9,7 +9,7 @@ ADB := $(ANDROID_HOME)/platform-tools/adb
 AVD ?= Pixel_5_API_34
 
 .DEFAULT_GOAL := help
-.PHONY: help install db backend backend-debug emulator frontend stop
+.PHONY: help install db backend backend-debug emulator frontend up stop
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-14s %s\n", $$1, $$2}'
@@ -42,6 +42,9 @@ emulator: ## Start the Android emulator, unless one is running, and wait until i
 frontend: emulator ## Open the app in the emulator, served by Expo
 	npm --prefix frontend run android
 
-stop: ## Stop MongoDB, keeping its data, and shut down the emulator
+up: ## Run MongoDB and the API in Docker containers, built from the current code
+	docker compose up -d --build --wait
+
+stop: ## Stop the containers, keeping the data, and shut down the emulator
 	docker compose down
 	-$(ADB) emu kill
