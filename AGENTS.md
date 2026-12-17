@@ -44,6 +44,7 @@ Valorado por el enunciado, pendiente de decidir si se incluye: OpenAPI/Swagger, 
 - Cuando dos escrituras chocan sobre el mismo proyecto, queda la que se guardó primero. La otra no se reintenta en el servidor: el API responde 409 y el cliente vuelve a leer el proyecto y reenvía el cambio. Se prefiere la consistencia sobre la disponibilidad.
 - No se marca ninguna actividad como desactualizada: esa función no entra en esta entrega. El API devuelve los días desde el último avance solo como dato informativo, sin umbral ni marca.
 - La fecha de corte es el día actual en UTC, igual que las fechas guardadas. No se ajusta a la hora local: en Colombia, después de las 7 p. m., el API ya calcula con la fecha del día siguiente. Se deja así por sencillez. El frontend muestra en UTC toda fecha que sale de una hora del sistema (el día del último avance y el "hoy" del calendario), para que toda la app hable del mismo día que el API.
+- El frontend usa Biome (`@biomejs/biome`, versión fijada) como linter y formateador, con su preset recomendado: `npm run lint` revisa y `npm run lint:fix` aplica los arreglos seguros. El backend sigue con oxlint y prettier.
 - La lista de proyectos no se pagina en esta entrega. La paginación se plantea después, si queda tiempo.
 
 ### Decisiones pendientes

@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 
 import type { DateOnly } from '@/shared/api/types';
+import { formatDateOnly } from '@/shared/format/formatDateOnly';
 import type { CalendarReference } from '@/shared/forms/calendarMarkedDates';
 import { DateField } from '@/shared/forms/DateField';
-import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { FieldMessages } from '@/shared/forms/FieldMessages';
-import { formatDateOnly } from '@/shared/format/formatDateOnly';
+import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { spacing } from '@/shared/theme/spacing';
 
 import { nextDay } from './nextDay';

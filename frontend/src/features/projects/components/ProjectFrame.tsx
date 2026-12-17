@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Edge } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { Id } from '@/shared/api/types';
 import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
@@ -61,7 +61,8 @@ export function ProjectFrame({ projectId, children }: ProjectFrameProps) {
             project === null
               ? undefined
               : {
-                  onEdit: () => router.push({ pathname: EDIT_PROJECT_ROUTE, params: { projectId } }),
+                  onEdit: () =>
+                    router.push({ pathname: EDIT_PROJECT_ROUTE, params: { projectId } }),
                   onMoreActions: () => setIsMenuOpen(true),
                 }
           }

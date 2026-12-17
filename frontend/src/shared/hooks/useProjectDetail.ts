@@ -1,8 +1,7 @@
 import { getProject } from '@/shared/api/projectsApi';
 import type { Id, ProjectDetail } from '@/shared/api/types';
-
-import { useApiQuery } from './useApiQuery';
 import type { ApiQuery } from './useApiQuery';
+import { useApiQuery } from './useApiQuery';
 
 export function useProjectDetail(
   projectId: Id,

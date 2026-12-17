@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Edge } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { updateProject } from '@/shared/api/projectsApi';
 import type { Id, ProjectDetail, ProjectInput } from '@/shared/api/types';
@@ -49,7 +49,11 @@ export function EditProjectScreen({
     return (
       <EditProjectForm
         projectId={projectId}
-        initialValues={{ name: project.name, startDate: project.startDate, endDate: project.endDate }}
+        initialValues={{
+          name: project.name,
+          startDate: project.startDate,
+          endDate: project.endDate,
+        }}
         saveProject={saveProject}
         onReload={reload}
       />

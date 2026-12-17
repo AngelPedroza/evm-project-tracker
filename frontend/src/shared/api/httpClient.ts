@@ -1,5 +1,5 @@
-import { ApiError, NO_RESPONSE_STATUS_CODE } from './ApiError';
 import type { FieldError } from './ApiError';
+import { ApiError, NO_RESPONSE_STATUS_CODE } from './ApiError';
 import { apiConfig } from './config';
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';

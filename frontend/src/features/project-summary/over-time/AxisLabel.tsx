@@ -2,9 +2,8 @@ import { StyleSheet, Text } from 'react-native';
 
 import { colors } from '@/shared/theme/colors';
 import { typography } from '@/shared/theme/typography';
-
-import { AXIS_LABEL_WIDTH } from './timeAxis';
 import type { AxisLabelAlignment } from './timeAxis';
+import { AXIS_LABEL_WIDTH } from './timeAxis';
 
 type AxisLabelProps = {
   text: string;

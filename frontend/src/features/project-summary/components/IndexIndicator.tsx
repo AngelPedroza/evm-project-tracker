@@ -7,8 +7,8 @@ import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
 import { StatusBadge } from '@/shared/ui/StatusBadge';
 
-import { INDEX_THRESHOLD, THRESHOLD_PERCENT, indexMeterPercent } from './indexMeterScale';
-import { TONE_STYLES, indicatorTone } from './projectStatus';
+import { INDEX_THRESHOLD, indexMeterPercent, THRESHOLD_PERCENT } from './indexMeterScale';
+import { indicatorTone, TONE_STYLES } from './projectStatus';
 
 const THRESHOLD_TEXT = String(INDEX_THRESHOLD);
 const THRESHOLD_DESCRIPTION = `El umbral es ${THRESHOLD_TEXT}.`;

@@ -16,7 +16,11 @@ export type DateRange = {
 /** Today in UTC, as `YYYY-MM-DD`: the same day the API uses as the cutoff date. */
 export function todayDateOnly(): string {
   const now = new Date();
-  return toDateOnly({ year: now.getUTCFullYear(), month: now.getUTCMonth() + 1, day: now.getUTCDate() });
+  return toDateOnly({
+    year: now.getUTCFullYear(),
+    month: now.getUTCMonth() + 1,
+    day: now.getUTCDate(),
+  });
 }
 
 /** The first day of the month of `date`. Months are identified by their first day. */

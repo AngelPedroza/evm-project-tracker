@@ -1,14 +1,13 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Edge } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
 import { Toast } from '@/shared/ui/Toast';
-
-import { FormBar } from './FormBar';
 import type { FormBarAction } from './FormBar';
+import { FormBar } from './FormBar';
 
 const SAFE_AREA_EDGES: Edge[] = ['top', 'bottom'];
 

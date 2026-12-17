@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import type { DateOnly, Metrics, PercentOfBac, PlannedValuePoint } from '@/shared/api/types';
 import { formatMoney } from '@/shared/format/formatMoney';

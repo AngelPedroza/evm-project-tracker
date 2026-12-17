@@ -1,6 +1,6 @@
 import type { FieldError } from '@/shared/api/ApiError';
-import { fieldErrorsByName } from '@/shared/forms/fieldErrors';
 import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
+import { fieldErrorsByName } from '@/shared/forms/fieldErrors';
 
 /**
  * What a field says when it is empty or its text is not a number. The form checks only

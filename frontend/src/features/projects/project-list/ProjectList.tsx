@@ -4,9 +4,8 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import type { Id, ProjectSummary } from '@/shared/api/types';
 import { spacing } from '@/shared/theme/spacing';
 import { EmptyState } from '@/shared/ui/EmptyState';
-
-import { ALL_PROJECTS, countProjectsByFilter, filterProjects } from './filterProjects';
 import type { ProjectFilter, StatusFilter } from './filterProjects';
+import { ALL_PROJECTS, countProjectsByFilter, filterProjects } from './filterProjects';
 import { NEW_PROJECT_BUTTON_HEIGHT, NewProjectButton } from './NewProjectButton';
 import { NoResultsState } from './NoResultsState';
 import { ProjectCard } from './ProjectCard';

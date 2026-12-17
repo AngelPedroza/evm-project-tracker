@@ -1,7 +1,7 @@
-import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
-import { NumberField } from '@/shared/forms/NumberField';
 import { CURRENCY_SYMBOL } from '@/shared/format/formatMoney';
 import { PERCENT_SYMBOL } from '@/shared/format/formatPercent';
+import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
+import { NumberField } from '@/shared/forms/NumberField';
 
 import type { ProgressValues } from './readProgressInput';
 

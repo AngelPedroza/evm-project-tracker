@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
+import type { lineDataItem, RulesConfig } from 'react-native-gifted-charts';
 import { LineChart } from 'react-native-gifted-charts';
-import type { RulesConfig, lineDataItem } from 'react-native-gifted-charts';
 
 import type { DateOnly, PercentOfBac, PlannedValuePoint } from '@/shared/api/types';
 import { colors } from '@/shared/theme/colors';
@@ -8,20 +8,20 @@ import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
 
 import { AxisLabel } from './AxisLabel';
-import { CHART_MARKERS, markerLabelText } from './chartMarkers';
 import type { ChartMarker } from './chartMarkers';
-import { MarkerDot, MARKER_DOT_SIZE } from './MarkerDot';
+import { CHART_MARKERS, markerLabelText } from './chartMarkers';
+import { MARKER_DOT_SIZE, MarkerDot } from './MarkerDot';
 import { MarkerLabel } from './MarkerLabel';
+import type { MarkerLabelPosition } from './markerLayout';
 import {
   AXIS_MAX_PERCENT,
-  MARKER_LABEL_HEIGHT,
-  MARKER_LABEL_WIDTH,
   clampToAxis,
   layoutMarkerLabels,
+  MARKER_LABEL_HEIGHT,
+  MARKER_LABEL_WIDTH,
   plotY,
   toLabelShift,
 } from './markerLayout';
-import type { MarkerLabelPosition } from './markerLayout';
 import { CAPTION_GAP, CAPTION_HEIGHT, OVER_TIME_VIEW_HEIGHT } from './overTimeLayout';
 import { findCutoffIndex, pickAxisLabels } from './timeAxis';
 
@@ -42,11 +42,7 @@ const CHART_OVERFLOW_TOP = 30;
 const DRAWING_TOP = CHART_OVERFLOW_TOP + CHART_TOP_PADDING;
 
 const PLOT_HEIGHT =
-  OVER_TIME_VIEW_HEIGHT -
-  CAPTION_HEIGHT -
-  CAPTION_GAP -
-  X_AXIS_LABELS_OFFSET -
-  AXIS_LABEL_HEIGHT;
+  OVER_TIME_VIEW_HEIGHT - CAPTION_HEIGHT - CAPTION_GAP - X_AXIS_LABELS_OFFSET - AXIS_LABEL_HEIGHT;
 
 const AXIS_SECTIONS = 4;
 const AXIS_STEP_PERCENT = AXIS_MAX_PERCENT / AXIS_SECTIONS;

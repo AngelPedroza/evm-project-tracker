@@ -1,5 +1,5 @@
-import { clampToAxis, layoutMarkerLabels, plotY } from './markerLayout';
 import type { LabelArea, MarkerLabelRequest } from './markerLayout';
+import { clampToAxis, layoutMarkerLabels, plotY } from './markerLayout';
 
 /** A plot 100 px high, so a marker at p % sits 100 − p px from the top. */
 const PLOT_HEIGHT = 100;

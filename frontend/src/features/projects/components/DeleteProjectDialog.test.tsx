@@ -27,7 +27,9 @@ describe('DeleteProjectDialog', () => {
     );
     expect(screen.getByText('¿Eliminar «Portal de clientes»?')).toBeOnTheScreen();
     expect(
-      screen.getByText('También se eliminarán sus 4 actividades. Esta acción no se puede deshacer.'),
+      screen.getByText(
+        'También se eliminarán sus 4 actividades. Esta acción no se puede deshacer.',
+      ),
     ).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Eliminar' }));

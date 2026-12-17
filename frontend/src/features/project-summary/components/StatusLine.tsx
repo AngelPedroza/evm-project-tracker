@@ -6,7 +6,7 @@ import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
 
 import { formatShortDate } from './formatShortDate';
-import { TONE_STYLES, projectStatusText, projectTone } from './projectStatus';
+import { projectStatusText, projectTone, TONE_STYLES } from './projectStatus';
 
 const CUTOFF_PREFIX = 'Hoy, ';
 const MARK_SIZE = 18;

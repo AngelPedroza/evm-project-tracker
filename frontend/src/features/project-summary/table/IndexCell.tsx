@@ -5,7 +5,7 @@ import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
 
-import { TONE_STYLES, indicatorTone } from '../components/projectStatus';
+import { indicatorTone, TONE_STYLES } from '../components/projectStatus';
 import { TABULAR_NUMBERS } from './tableLayout';
 
 /** What the mark says to a screen reader, as the design writes it. */

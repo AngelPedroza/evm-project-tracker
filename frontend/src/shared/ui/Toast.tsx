@@ -16,6 +16,7 @@ type ToastProps = {
 };
 
 export function Toast({ message, onDismiss, bottomOffset = DEFAULT_BOTTOM_OFFSET }: ToastProps) {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new message restarts the timer, so it stays on screen for the full duration.
   useEffect(() => {
     const timer = setTimeout(onDismiss, TOAST_DURATION_MS);
     return () => clearTimeout(timer);

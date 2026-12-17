@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 
 import { DateField } from '@/shared/forms/DateField';
-import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { FieldMessages } from '@/shared/forms/FieldMessages';
+import type { FieldErrorMessages } from '@/shared/forms/fieldErrors';
 import { TextField } from '@/shared/forms/TextField';
 import { spacing } from '@/shared/theme/spacing';
 
@@ -54,7 +54,9 @@ export function ProjectForm({ values, errors, onChange }: ProjectFormProps) {
               onChange={(date) => onChange('endDate', date)}
               invalid={Boolean(errors.endDate)}
               minDate={startDate === null ? undefined : nextDay(startDate)}
-              reference={startDate === null ? undefined : { date: startDate, label: START_DATE_LABEL }}
+              reference={
+                startDate === null ? undefined : { date: startDate, label: START_DATE_LABEL }
+              }
             />
           </View>
         </View>

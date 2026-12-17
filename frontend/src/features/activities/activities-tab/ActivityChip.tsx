@@ -1,5 +1,5 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 
 import type { Status } from '@/shared/api/types';
 import { colors } from '@/shared/theme/colors';
@@ -23,13 +23,7 @@ type ActivityChipProps = {
   onLayout: (event: LayoutChangeEvent) => void;
 };
 
-export function ActivityChip({
-  name,
-  status,
-  isSelected,
-  onPress,
-  onLayout,
-}: ActivityChipProps) {
+export function ActivityChip({ name, status, isSelected, onPress, onLayout }: ActivityChipProps) {
   const textColor = isSelected ? colors.textOnInverse : colors.text;
 
   return (

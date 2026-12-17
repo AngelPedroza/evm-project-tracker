@@ -4,7 +4,7 @@ import type { PercentOfBac } from '@/shared/api/types';
 import { formatMoney } from '@/shared/format/formatMoney';
 import { formatPercent } from '@/shared/format/formatPercent';
 import { colors } from '@/shared/theme/colors';
-import { radius, spacing } from '@/shared/theme/spacing';
+import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
 
 const PLANNED_LABEL = 'Planificado';
@@ -76,7 +76,12 @@ export function ActivityProgressBars({
         <View key={label} style={styles.row}>
           <Text style={styles.label}>{label}</Text>
           <View style={styles.track}>
-            <View style={[styles.fill, { width: `${barWidthPercent(percent)}%` as const, backgroundColor: color }]} />
+            <View
+              style={[
+                styles.fill,
+                { width: `${barWidthPercent(percent)}%` as const, backgroundColor: color },
+              ]}
+            />
           </View>
           <Text style={styles.percent}>{formatPercent(percent)}</Text>
           <Text style={styles.value} numberOfLines={1} adjustsFontSizeToFit>

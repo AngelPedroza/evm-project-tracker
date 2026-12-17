@@ -16,7 +16,9 @@ const TODAY = new Date(2026, 11, 16, 12);
 
 async function fillTheForm() {
   await fireEvent.changeText(screen.getByLabelText('Nombre del proyecto'), 'Migración de datos');
-  await fireEvent.press(screen.getByRole('button', { name: 'Fecha de inicio: sin elegir. Cambiar' }));
+  await fireEvent.press(
+    screen.getByRole('button', { name: 'Fecha de inicio: sin elegir. Cambiar' }),
+  );
   await fireEvent.press(screen.getByRole('button', { name: 'Aceptar' }));
   await fireEvent.press(screen.getByRole('button', { name: 'Fecha de fin: sin elegir. Cambiar' }));
   await fireEvent.press(screen.getByRole('button', { name: '30 dic 2026' }));

@@ -9,9 +9,8 @@ import { setNotice } from '@/shared/hooks/pendingNotice';
 import { useApiMutation } from '@/shared/hooks/useApiMutation';
 import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
-
-import { ActivityForm } from '../components/ActivityForm';
 import type { ActivityFormValues } from '../components/ActivityForm';
+import { ActivityForm } from '../components/ActivityForm';
 import { FormLayout } from '../components/FormLayout';
 import { hasChanges } from '../components/hasChanges';
 import { ProjectLoadState } from '../components/ProjectLoadState';
@@ -88,7 +87,8 @@ export function CreateActivityScreen({
   );
   const hideToast = useCallback(() => setToastMessage(null), []);
 
-  const openProject = () => router.replace({ pathname: '/projects/[projectId]', params: { projectId } });
+  const openProject = () =>
+    router.replace({ pathname: '/projects/[projectId]', params: { projectId } });
   const leave = isFirstActivity ? openProject : () => router.back();
 
   function close() {

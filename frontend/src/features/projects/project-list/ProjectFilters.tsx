@@ -3,9 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { colors } from '@/shared/theme/colors';
 import { MIN_TOUCH_TARGET, radius, spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
-
-import { ALL_PROJECTS, PROJECT_FILTERS } from './filterProjects';
 import type { ProjectCountByFilter, ProjectFilter } from './filterProjects';
+import { ALL_PROJECTS, PROJECT_FILTERS } from './filterProjects';
 
 const FILTERS_LABEL = 'Filtrar por estado';
 

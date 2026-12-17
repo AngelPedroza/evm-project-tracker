@@ -3,8 +3,16 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors } from '@/shared/theme/colors';
 import { typography } from '@/shared/theme/typography';
 
-/** Monday first, as the calendar grid starts the week. */
-const WEEKDAY_INITIALS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+/** Monday first, as the calendar grid starts the week. The name tells apart the two "M". */
+const WEEKDAYS = [
+  { name: 'lunes', initial: 'L' },
+  { name: 'martes', initial: 'M' },
+  { name: 'miércoles', initial: 'M' },
+  { name: 'jueves', initial: 'J' },
+  { name: 'viernes', initial: 'V' },
+  { name: 'sábado', initial: 'S' },
+  { name: 'domingo', initial: 'D' },
+];
 
 /**
  * The row of day initials above the grid. It is the calendar's `customHeader`: the month and
@@ -18,8 +26,8 @@ export function CalendarWeekdayNames() {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      {WEEKDAY_INITIALS.map((initial, index) => (
-        <Text key={index} style={styles.initial}>
+      {WEEKDAYS.map(({ name, initial }) => (
+        <Text key={name} style={styles.initial}>
           {initial}
         </Text>
       ))}
