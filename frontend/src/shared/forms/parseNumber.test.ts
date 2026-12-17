@@ -13,6 +13,11 @@ describe('parseNumber', () => {
   it('returns null for empty or invalid text', () => {
     expect(parseNumber('')).toBeNull();
     expect(parseNumber('12a')).toBeNull();
-    expect(parseNumber('12.5')).toBeNull();
+    expect(parseNumber('1.25.0')).toBeNull();
+  });
+
+  it('reads the point of a keyboard that types it as the decimal key', () => {
+    expect(parseNumber('12.5')).toBe(12.5);
+    expect(parseNumber('7.000')).toBe(7000);
   });
 });

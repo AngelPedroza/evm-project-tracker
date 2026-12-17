@@ -1,4 +1,5 @@
 import { DECIMAL_SEPARATOR, formatDecimal } from '@/shared/format/formatDecimal';
+import { decimalKeyToComma } from '@/shared/forms/decimalKeyToComma';
 import { parseNumber } from '@/shared/forms/parseNumber';
 
 const NO_DECIMALS = 0;
@@ -27,5 +28,5 @@ export function formatNumberText(
     return text;
   }
 
-  return `${prefix}${formatDecimal(value, decimalsTyped(text.trim()))}${suffix}`;
+  return `${prefix}${formatDecimal(value, decimalsTyped(decimalKeyToComma(text.trim())))}${suffix}`;
 }
