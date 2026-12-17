@@ -3933,3 +3933,11 @@ Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
 ~~~~
 [Image #16] solo deberia aceptar numeros y si quiere poner un decimal aceptar solamente poner 1 punto, cualquier otro simbolo no hace sentido
 ~~~~
+
+## Prompt 180 — 2026-12-17 07:55:38 -0500
+
+Sesión: `0ff77e1f-2c3c-4c61-9fa5-6311ad5c2e20`
+
+~~~~
+Ya veo el frontend perfecto, ahora vamos a debugear el backend, por favor crea la config para zed
+~~~~
