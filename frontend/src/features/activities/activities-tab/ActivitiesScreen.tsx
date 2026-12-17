@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { Id, ProjectDetail } from '@/shared/api/types';
 import { useProjectDetail } from '@/shared/hooks/useProjectDetail';
+import { useRefetchOnFocus } from '@/shared/hooks/useRefetchOnFocus';
 import { colors } from '@/shared/theme/colors';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { ErrorState } from '@/shared/ui/ErrorState';
@@ -38,6 +39,7 @@ type ActivitiesScreenProps = {
 export function ActivitiesScreen({ projectId, activityId, fetchProject }: ActivitiesScreenProps) {
   const router = useRouter();
   const { data: project, error, reload } = useProjectDetail(projectId, fetchProject);
+  useRefetchOnFocus(reload);
   const [isListOpen, setIsListOpen] = useState(false);
 
   function openNewActivity() {

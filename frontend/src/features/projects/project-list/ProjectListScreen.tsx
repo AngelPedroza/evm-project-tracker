@@ -6,6 +6,7 @@ import type { Edge } from 'react-native-safe-area-context';
 import { listProjects } from '@/shared/api/projectsApi';
 import type { Id, ProjectSummary } from '@/shared/api/types';
 import { useApiQuery } from '@/shared/hooks/useApiQuery';
+import { useRefetchOnFocus } from '@/shared/hooks/useRefetchOnFocus';
 import { colors } from '@/shared/theme/colors';
 import { spacing } from '@/shared/theme/spacing';
 import { typography } from '@/shared/theme/typography';
@@ -32,6 +33,7 @@ type ProjectListScreenProps = {
 export function ProjectListScreen({ fetchProjects = listProjects }: ProjectListScreenProps) {
   const router = useRouter();
   const { data: projects, error, reload } = useApiQuery(fetchProjects);
+  useRefetchOnFocus(reload);
 
   const openNewProject = () => router.push(NEW_PROJECT_ROUTE);
   const openProject = (projectId: Id) =>
