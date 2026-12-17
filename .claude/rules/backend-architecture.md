@@ -80,4 +80,4 @@ backend/test/
 - Ninguna fórmula EVM está fuera de `domain/evm/`.
 - La respuesta de cada endpoint coincide con `docs/openapi.yaml`. Si el endpoint cambia, el contrato cambia en la misma rama.
 - Las importaciones relativas terminan en `.js`: el proyecto usa módulos ES.
-- `npm test`, `npm run lint` y `npm run build` pasan. Si la tarea toca persistencia o HTTP, también `npm run test:e2e`, con MongoDB arriba (`docker compose up -d mongodb`).
+- `npm test`, `npm run lint`, `npm run typecheck` y `npm run build` pasan. `typecheck` es el único que revisa los tipos de las pruebas. Si la tarea toca persistencia o HTTP, también `npm run test:e2e`, con MongoDB arriba (`docker compose up -d mongodb`).

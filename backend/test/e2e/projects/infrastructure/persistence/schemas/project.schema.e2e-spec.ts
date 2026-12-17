@@ -1,11 +1,12 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import { getConnectionToken } from '@nestjs/mongoose';
-import { Connection, Error as MongooseError, Model, Types } from 'mongoose';
+import { Connection, Error as MongooseError, Types } from 'mongoose';
 import { AppModule } from '../../../../../../src/app.module.js';
 import {
   Project,
   ProjectDocument,
+  ProjectModel,
   ProjectSchema,
 } from '../../../../../../src/projects/infrastructure/persistence/schemas/project.schema.js';
 
@@ -35,7 +36,7 @@ const CHANGED_BAC = 9999;
 
 describe('Project schema (e2e)', () => {
   let app: INestApplication;
-  let projectModel: Model<Project>;
+  let projectModel: ProjectModel;
   const createdProjectIds: Types.ObjectId[] = [];
 
   async function saveProjectWithOneActivity(): Promise<Types.ObjectId> {
@@ -58,7 +59,7 @@ describe('Project schema (e2e)', () => {
   }
 
   async function loadProject(id: Types.ObjectId): Promise<ProjectDocument> {
-    return projectModel.findById(id).orFail() as Promise<ProjectDocument>;
+    return projectModel.findById(id).orFail().exec();
   }
 
   beforeAll(async () => {
@@ -70,7 +71,10 @@ describe('Project schema (e2e)', () => {
     await app.init();
 
     const connection = app.get<Connection>(getConnectionToken());
-    projectModel = connection.model<Project>(Project.name, ProjectSchema);
+    projectModel = connection.model<Project, ProjectModel>(
+      Project.name,
+      ProjectSchema,
+    );
   });
 
   afterAll(async () => {
