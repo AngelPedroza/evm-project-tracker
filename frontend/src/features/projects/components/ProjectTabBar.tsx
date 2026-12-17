@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     minHeight: TAB_MIN_HEIGHT,
     justifyContent: 'center',
     borderBottomWidth: ACTIVE_INDICATOR_WIDTH,
-    borderBottomColor: 'transparent',
+    borderBottomColor: colors.transparent,
   },
   activeTab: {
     borderBottomColor: colors.text,

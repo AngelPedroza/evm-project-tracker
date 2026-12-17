@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.sm,
     borderWidth: SEGMENT_BORDER_WIDTH,
-    borderColor: 'transparent',
+    borderColor: colors.transparent,
   },
   selectedSegment: {
     backgroundColor: colors.background,
